@@ -1,7 +1,7 @@
 import {type IClientInfo} from '@/interface/trans'
 import {version} from '../package.json'
 
-export const Mode:'test'|'jest'|'public'|'public_test' = 'public'
+export const Mode:'jest'|'public' = import.meta.env.MODE === 'test' ? 'jest' : 'public'
 /** 发行包的目标商店（发行渠道，非用户浏览器；浏览器由 getClient() 的 _E/_C 后缀区分）。
  *  编译期注入：`VUE_APP_STORE=chrome pnpm build` 或 `pnpm build:chrome`；未指定平台（本地
  *  调试构建，如 `pnpm build`）时为 'debug' —— options 页据此显示 debug 标签（ui/rule-lab）。 */

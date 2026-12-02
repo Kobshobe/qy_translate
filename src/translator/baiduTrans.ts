@@ -336,6 +336,6 @@ export class BaiduTrans extends BaseTrans {
     //生成百度语音播放链接
     getTTSSrc(lang:string, text:string) :string {
         const eLang = this.getELang(lang)
-        return `https://fanyi.baidu.com/gettts?lan=${eLang}&text=${text}&spd=4&source=web`
+        return `https://fanyi.baidu.com/gettts?lan=${eLang}&text=${encodeURIComponent(text)}&spd=4&source=web`
     }
 }

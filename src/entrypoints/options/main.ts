@@ -1,3 +1,4 @@
+import '@/styles/app.scss'
 import { createApp } from 'vue'
 import {createRouter, createWebHashHistory} from 'vue-router'
 import App from './views/App.vue'

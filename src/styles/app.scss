@@ -1,19 +1,5 @@
-
+// Global entry stylesheet: emits the theme CSS once per entrypoint.
+// Variables/mixins for SFC styles come from vars.scss via additionalData,
+// so importing this file never duplicates the theme block.
 @use '@/xxui/styles/base.scss';
-
-$mainColor: #4C8BF5;
-
-$normalBorder: solid 1px var(--xx-border-color);
-
-$normalBoxShadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
-
-$toastBorder: solid 1px #BAD5F9;
-$toastBGC: #E9F3FE;
-$toastColor: #555;
-
-$transEdgePadding: 18px;
-$transTextFontSize: 16px;
-$transRadius: 5px;
-
-/* 改变主题色变量 */
-// $--color-primary: #4C8BF5;
+@forward './vars.scss';

@@ -3,6 +3,7 @@ export default defineContentScript({
   allFrames: true,
   cssInjectionMode: 'manifest',
   async main() {
+    await import('@/styles/app.scss')
     await import('../content/trustedTypesShim')
     const { createApp } = await import('vue')
     const { default: app } = await import('../content/components/app.vue')

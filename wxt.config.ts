@@ -64,7 +64,7 @@ export default defineConfig({
     css: {
       preprocessorOptions: {
         scss: {
-          additionalData: `@use "@/styles/app.scss" as *;`,
+          additionalData: `@use "@/styles/vars.scss" as *;`,
         },
       },
     },
