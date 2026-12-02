@@ -10,21 +10,8 @@
     "zip": "node scripts/zip-dist.js",
     "lint": "eslint src --ext .ts,.vue",
     "postinstall": "wxt prepare",
-    "test": "jest --verbose",
-    "test:watch": "jest --watchAll",
-    "test:marks": "export NODE_ENV=test && jest --watch -f src/test/mark.test.ts",
-    "test:bddl": "jest --watch -f baiduDomainAndLang.test.ts",
-    "test:bdc": "jest baidu_ommon_trans.test.ts",
-    "test:transHook": "jest --watch -f transHook.test.ts",
-    "test:tts": "jest tts.test.ts",
-    "test:bdt": "jest bd_trans.test.ts",
-    "test:bing": "jest bing.test.ts",
-    "test:ping": "jest ping.test.ts"
-  },
-  "test": {
-    "presets": [
-      "@babel/preset-typescript"
-    ]
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@popperjs/core": "^2.11.8",
@@ -34,11 +21,7 @@
     "vue-router": "^4.1.2"
   },
   "devDependencies": {
-    "@babel/core": "^7.18.6",
-    "@babel/preset-env": "^7.18.6",
-    "@babel/preset-typescript": "^7.18.6",
     "@types/chrome": "^0.0.193",
-    "@types/jest": "^28.1.5",
     "@types/node": "^18.0.3",
     "@typescript-eslint/eslint-plugin": "^5.30.6",
     "@typescript-eslint/parser": "^5.30.6",
@@ -47,12 +30,11 @@
     "babel-plugin-import": "^1.13.5",
     "eslint": "8.57.1",
     "eslint-plugin-vue": "^9.2.0",
-    "jest": "^28.1.3",
     "sass": "^1.55.0",
-    "ts-node": "^10.8.2",
     "typescript": "^5.9.3",
     "unplugin-vue-components": "^32.1.0",
     "vite": "^7.3.8",
+    "vitest": "^5.1.2",
     "wxt": "^0.21.5"
   },
   "pnpm": {

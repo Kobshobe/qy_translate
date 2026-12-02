@@ -12,7 +12,7 @@ describe('LLMTrans batch system prompt', () => {
 
   it('omits the batch rule for ordinary single-segment translations', () => {
     const prompt = t.buildSystemPrompt('English', 'Chinese')
-    expect(prompt).toContain('Translate the following text from English to Chinese')
+    expect(prompt).toContain('Translate it from English to Chinese')
     expect(prompt).not.toContain(BATCH_SEP)
     expect(prompt).not.toContain('segments separated')
   })

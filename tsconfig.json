@@ -2,12 +2,14 @@
   "extends": "./.wxt/tsconfig.json",
   "compilerOptions": {
     "types": [
-      "jest",
-      "chrome"
+      "chrome",
+      "vitest/globals"
     ],
     "resolveJsonModule": true,
     "allowJs": true,
     "experimentalDecorators": true,
+    "noUncheckedIndexedAccess": false,
+    "noImplicitOverride": false,
     "baseUrl": ".",
     "paths": {
       "@/*": [
@@ -16,6 +18,7 @@
     }
   },
   "include": [
+    ".wxt/wxt.d.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
     "src/**/*.vue",

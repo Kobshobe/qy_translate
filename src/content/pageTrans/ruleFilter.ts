@@ -5,7 +5,7 @@
  * the same logic can be:
  *   1. run by the engine (behavior-preserving)
  *   2. run by the Rule Lab (options page) against fixture HTML
- *   3. asserted by jest golden tests
+ *   3. asserted by vitest golden tests
  *
  * All functions take an explicit root and never touch globals
  * (document / location / chrome APIs).

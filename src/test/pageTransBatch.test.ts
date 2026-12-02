@@ -7,7 +7,7 @@
 
 import { BATCH_SEP, splitBatchResult } from '@/translator/batch'
 import { PageTransEngine } from '@/content/pageTrans/pageTransEngine'
-import { Paragraph } from '@/content/pageTrans/types'
+import type { Paragraph } from '@/content/pageTrans/types'
 
 // Minimal document stub (RenderEngine injects a stylesheet on construction)
 ;(globalThis as any).document = {
@@ -194,7 +194,6 @@ describe('buildRequestGroups (char budget + batch size)', () => {
 
 describe('translateBatch (batch flow)', () => {
   // Exponential retry backoff (1s+2s+4s) exceeds the default 5s timeout
-  jest.setTimeout(15000)
 
   it('sends one pageTransBatch message for a whole group', async () => {
     const { engine, port } = makeEngine()
