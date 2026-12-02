@@ -6,15 +6,15 @@ tips: After installation, the opened page needs to be refreshed before it can be
 
 ### Select text to translate
 
-* Method 1: select text to be translated with the mouse, right-click the mouse to pop up the menu, and click the Menu button with icon![icon](../images/logo.png), then you can view the translation results.
+* Method 1: select text to be translated with the mouse, right-click the mouse to pop up the menu, and click the Menu button with icon<img src="../images/logo.svg" width="16" align="absmiddle" alt="icon">, then you can view the translation results.
 
-* Method 2: select text to be translated with the mouse, and click the pop-up button near the mouse cursor![icon](../images/logo.png), then you can view the translation results。
+* Method 2: select text to be translated with the mouse, and click the pop-up button near the mouse cursor<img src="../images/logo.svg" width="16" align="absmiddle" alt="icon">, then you can view the translation results。
 
 tips: Switches can be configured for the above functions
 
 ### Word Query
 
-Click the icon![icon](../images/logo.png)in the upper right corner of the browser or use the shortcut key，to input the content you want to query in the input box of the pop-up page, then click the right arrow button or press `Shift + enter` to view the translation results。
+Click the icon<img src="../images/logo.svg" width="16" align="absmiddle" alt="icon">in the upper right corner of the browser or use the shortcut key，to input the content you want to query in the input box of the pop-up page, then click the right arrow button or press `Shift + enter` to view the translation results。
 
 tips: The default shortcut key is' Alt + K ', the MAC system is' command + K', and the 'Shift + Enter' key can be set as the 'Enter'.
 
@@ -49,7 +49,7 @@ In addition to general translation engines like Baidu Translate and Google Trans
 
 Built-in PDF reader can better support the translation of PDF files
 
-Upper right corner of the browser, right-click the![icon](../images/logo.png) PDF reader icon to open it
+Upper right corner of the browser, right-click the<img src="../images/logo.svg" width="16" align="absmiddle" alt="icon"> PDF reader icon to open it
 
 If the current page is browsing a `.pdf` file, the system will automatically type the corresponding PDF file without re-importing. If it is a local file, please give the permission.
 
@@ -65,7 +65,7 @@ tips: Long sentences have richer scenes and can better use the listening trainin
 
 ### Other Options
 
-Right-click the icon![icon](../images/logo.png) in the upper right corner of the browser to open the menu, and click options to enter
+Right-click the icon<img src="../images/logo.svg" width="16" align="absmiddle" alt="icon"> in the upper right corner of the browser to open the menu, and click options to enter
 
 ### Five Star Praise To Support us
 
