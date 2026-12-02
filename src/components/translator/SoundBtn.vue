@@ -1,18 +1,19 @@
 <template>
   <div class="btn-box">
-    <div class="iframeBtn" :id="id"></div>
+    <div class="iframeBtn" ref="btnRef"></div>
     <!-- <SvgIcon type="icon-shengyin-copy" :size="15" /> -->
   </div>
 </template>
 
 <script lang="ts">
-import { defineComponent, onMounted, inject } from "vue";
+import { defineComponent, onMounted, inject, ref } from "vue";
 import type { IBaseHook} from '@/interface/trans'
 import { v4 } from "uuid";
 
 export default defineComponent({
   setup(props) {
     const id = v4();
+    const btnRef = ref<HTMLDivElement | null>(null);
 
     const baseHook = inject("baseHook") as IBaseHook;
 
@@ -47,15 +48,14 @@ export default defineComponent({
 
     onMounted(() => {
       setTimeout(() => {
-        const elem = document.getElementById(id)
-        if (elem) {
-          elem.appendChild(theIframe);
-        }
+        // template ref, not document.getElementById: the UI may live in a shadow root
+        btnRef.value?.appendChild(theIframe);
       });
     });
 
     return {
       id,
+      btnRef,
     };
   },
   components: {
