@@ -63,7 +63,7 @@
 
 <script setup lang="ts">
 import { inject } from 'vue'
-import { IOptionBaseHook } from '@/interface/options'
+import { type IOptionBaseHook } from '@/interface/options'
 import { geti18nMsg } from '@/utils/share'
 
 const hook = inject('baseHook') as IOptionBaseHook

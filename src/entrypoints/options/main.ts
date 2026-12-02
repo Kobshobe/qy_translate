@@ -4,14 +4,14 @@ import App from './views/App.vue'
 import {setUI, handleErrAndWarn} from '@/components/appSetup'
 import {eventToGoogle} from '@/utils/analytics'
 
-import TransOptions from '@/options/views/TransOptions.vue'
-import Collections from '@/options/views/Collections.vue'
-import Settings from '@/options/views/Settings.vue'
-import PageTrans from '@/options/views/PageTrans.vue'
-import Other from '@/options/views/Other.vue'
-import UIExample from '@/options/views/UIExample.vue'
-import LLM from '@/options/views/LLM.vue'
-import RuleLab from '@/options/views/RuleLab.vue'
+import TransOptions from '@/entrypoints/options/views/TransOptions.vue'
+import Collections from '@/entrypoints/options/views/Collections.vue'
+import Settings from '@/entrypoints/options/views/Settings.vue'
+import PageTrans from '@/entrypoints/options/views/PageTrans.vue'
+import Other from '@/entrypoints/options/views/Other.vue'
+import UIExample from '@/entrypoints/options/views/UIExample.vue'
+import LLM from '@/entrypoints/options/views/LLM.vue'
+import RuleLab from '@/entrypoints/options/views/RuleLab.vue'
 
 const routes = [
     {

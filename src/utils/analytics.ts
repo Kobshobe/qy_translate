@@ -1,4 +1,4 @@
-import { IAnalyticEvent } from '@/interface/trans'
+import { type IAnalyticEvent } from '@/interface/trans'
 import { googleAnalytic, client, Mode } from '@/config'
 import { getClientId } from '@/utils/chromeApi'
 

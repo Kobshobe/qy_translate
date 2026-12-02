@@ -17,12 +17,12 @@
 
 <script setup lang="ts">
 import { defineComponent, inject } from "vue";
-import PhraseItem from "@/options/components/PhraseItem.vue";
-import CollFooter from "@/options/components/CollFooter.vue";
-import CollSide from "@/options/components/CollSide.vue";
-import LoadStatus from "@/options/components/LoadStatus.vue";
+import PhraseItem from "@/entrypoints/options/components/PhraseItem.vue";
+import CollFooter from "@/entrypoints/options/components/CollFooter.vue";
+import CollSide from "@/entrypoints/options/components/CollSide.vue";
+import LoadStatus from "@/entrypoints/options/components/LoadStatus.vue";
 import ContentTrans from '@/components/translator/ContentTrans.vue'
-import {IOptionBaseHook} from '@/interface/options'
+import {type IOptionBaseHook} from '@/interface/options'
 
 const hook = inject('baseHook') as IOptionBaseHook;
 hook.coll.initColl()

@@ -1,8 +1,8 @@
 import { onMounted, reactive, markRaw } from 'vue';
 import { getOptionOpenParmas, getTransConf } from '@/utils/chromeApi';
 import { eventToGoogle } from '@/utils/analytics';
-import { IConfHook, IOptionBaseHook, ICollHook, ICollection } from '@/interface/options'
-import { IAllStorage } from '@/interface/trans'
+import { type IConfHook, type IOptionBaseHook, type ICollHook, type ICollection } from '@/interface/options'
+import { type IAllStorage } from '@/interface/trans'
 import { getPhraseList, moveToOtherColl, mulDelete, getCollList, addCollection, renameCollection, deleteCollection } from "@/api/api";
 import { TTS } from '@/translator/tts';
 import { geti18nMsg } from '@/utils/share'

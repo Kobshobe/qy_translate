@@ -1,4 +1,4 @@
-import {IMarkInfo} from '@/interface/trans'
+import {type IMarkInfo} from '@/interface/trans'
 
 export function newMarkManager(mark:number[], marksList:number[][]) :IMarkInfo {
     const newMarksList = []

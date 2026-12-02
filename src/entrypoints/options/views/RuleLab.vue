@@ -279,7 +279,7 @@
               <section class="forum-post">
                 <h2>Forum Post (br-separated text in a bare div)</h2>
                 <div class="content">Hello and welcome to our community forum.<br>
-                <img src="images/smilies/icon_mrgreen.gif" alt=":mrgreen:">
+                <img :src="'images/smilies/icon_mrgreen.gif'" alt=":mrgreen:">
                 <br>
                 This post body is rendered as raw text nodes separated by line breaks instead of paragraph elements, which is the classic phpBB layout.<br>
                 We hope you enjoy your stay and introduce yourself to the other members.<br>
@@ -460,8 +460,8 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, nextTick } from 'vue'
 import {
-  FilterDecision,
-  FilterReason,
+  type FilterDecision,
+  type FilterReason,
   filterParagraphs,
 } from '@/content/pageTrans/ruleFilter'
 

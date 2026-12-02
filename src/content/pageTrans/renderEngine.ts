@@ -8,9 +8,9 @@
  * 4. 恢复原文时移除所有注入节点
  */
 import {
-  Paragraph,
-  TransDisplayMode,
-  TransStyle,
+  type Paragraph,
+  type TransDisplayMode,
+  type TransStyle,
   ATTR,
   CLS,
 } from './types'

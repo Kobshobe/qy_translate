@@ -1,5 +1,5 @@
 import {BaseTrans} from '@/translator/share';
-import {ITransResult, IWrapTransInfo, ILLMConfig} from '@/interface/trans';
+import {type ITransResult, type IWrapTransInfo, type ILLMConfig} from '@/interface/trans';
 import { Context } from '@/api/context';
 import { SToGoogle, languages } from '@/translator/trans_base';
 import { BATCH_SEP } from '@/translator/batch';

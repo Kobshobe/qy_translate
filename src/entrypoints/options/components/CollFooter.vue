@@ -65,8 +65,8 @@
 
 <script setup lang="ts">
 import { inject, ref } from "vue";
-import { IOptionBaseHook } from "@/interface/options";
-import PhraseTool from '@/options/components/PhraseTool.vue'
+import { type IOptionBaseHook } from "@/interface/options";
+import PhraseTool from '@/entrypoints/options/components/PhraseTool.vue'
 import {geti18nMsg} from '@/utils/share'
 
 const hook = inject("baseHook") as IOptionBaseHook;

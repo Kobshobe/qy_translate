@@ -9,12 +9,12 @@
  */
 import { v4 as uuid } from 'uuid'
 import {
-  Paragraph,
-  EngineStatus,
-  PageTransConfig,
+  type Paragraph,
+  type EngineStatus,
+  type PageTransConfig,
   defaultPageTransConfig,
-  TransStyle,
-  TransDisplayMode,
+  type TransStyle,
+  type TransDisplayMode,
   ATTR,
 } from './types'
 import { RenderEngine } from './renderEngine'

@@ -1,4 +1,4 @@
-import { IPhraseInfo, ICollection } from '@/interface/options'
+import { type IPhraseInfo, type ICollection } from '@/interface/options'
 
 const COUNTER_KEY = 'localColl_counter'
 const COLLECTIONS_KEY = 'localColl_collections'

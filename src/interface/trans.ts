@@ -1,5 +1,5 @@
-import {Ref} from 'vue'
-import { Context,IDialogMsg,IToastMsg } from '@/api/context'
+import {type Ref} from 'vue'
+import { Context,type IDialogMsg,type IToastMsg } from '@/api/context'
 
 export declare type ITransMode = 'popup'|'contentInject'|'pdf'
 

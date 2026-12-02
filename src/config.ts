@@ -1,5 +1,5 @@
-import {IClientInfo} from '@/interface/trans'
-import manifest from '@/background/manifest.json'
+import {type IClientInfo} from '@/interface/trans'
+import {version} from '../package.json'
 
 export const Mode:'test'|'jest'|'public'|'public_test' = 'public'
 /** 发行包的目标商店（发行渠道，非用户浏览器；浏览器由 getClient() 的 _E/_C 后缀区分）。
@@ -11,7 +11,7 @@ export const platform:'chrome'|'edge'|'debug' =
     : process.env.VUE_APP_STORE === 'edge'
       ? 'edge'
       : 'debug'
-export const clientVersion = manifest.version
+export const clientVersion = version
 
 /** 默认翻译引擎（单一来源，设置页显示与实际翻译回退保持一致） */
 export const defaultTransEngine = 'bing__common'

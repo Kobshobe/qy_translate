@@ -1,4 +1,4 @@
-import {IWrapTransInfo} from '@/interface/trans'
+import {type IWrapTransInfo} from '@/interface/trans'
 import {BaiduTrans} from '@/translator/baiduTrans'
 import {BingTrans} from '@/translator/bingTrans'
 import {getFromeStorage} from '@/utils/chromeApi'

@@ -44,7 +44,7 @@
 import { inject } from "vue";
 import Loading from "../base/Loading.vue";
 import SubTransResult from "./SubTransResult.vue";
-import {IBaseHook} from '@/interface/trans'
+import type { IBaseHook} from '@/interface/trans'
 
 const baseHook = inject("baseHook") as IBaseHook
 

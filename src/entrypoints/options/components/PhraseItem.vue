@@ -34,7 +34,7 @@
 <script lang="ts">
 import { defineComponent, inject, ref, watchEffect } from "vue";
 import { getMarkHtmlFromStr } from "@/utils/mark";
-import { IOptionBaseHook, IPhraseInfo } from "@/interface/options";
+import { type IOptionBaseHook, type IPhraseInfo } from "@/interface/options";
 import SvgIcon from "@/components/base/SvgIcon.vue";
 
 export default defineComponent({

@@ -21,7 +21,7 @@ import TransResult from "./TransResult.vue"
 import TransTopBar from "./TransTopBar.vue"
 import TransDialog from "./TransDialog.vue"
 import TransToast from "./TransToast.vue"
-import { IBaseHook } from "@/interface/trans"
+import type { IBaseHook } from "@/interface/trans"
 
 const baseHook = inject("baseHook") as IBaseHook;
 

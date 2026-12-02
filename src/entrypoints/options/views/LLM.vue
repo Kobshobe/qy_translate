@@ -155,7 +155,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
-import { ILLMConfig, ILLMModels } from '@/interface/trans'
+import { type ILLMConfig, type ILLMModels } from '@/interface/trans'
 import { v4 as uuidv4 } from 'uuid'
 import { XMessage } from '@/xxui/index'
 import { geti18nMsg } from '@/utils/share'

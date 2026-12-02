@@ -96,7 +96,7 @@ import Options from "./Options.vue";
 import SubTranslator from "./SubTranslator.vue";
 import FindText from "./FindText.vue";
 import Divider from "./Divider.vue";
-import { IBaseHook } from "@/interface/trans";
+import type { IBaseHook } from "@/interface/trans";
 import {languages, getTransEngineIcon, getLLMProviderIconType} from '@/translator/trans_base'
 
 const baseHook = inject("baseHook") as IBaseHook;

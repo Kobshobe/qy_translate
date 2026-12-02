@@ -1,8 +1,8 @@
 import {BaseTrans} from '@/translator/share'
-import {IWrapTransInfo, ITransResult} from '@/interface/trans'
+import {type IWrapTransInfo, type ITransResult} from '@/interface/trans'
 import {SToBaidu} from '@/translator/trans_base'
 import { Context } from '@/api/context'
-import { baseRequest, IBaseResp } from '@/api/request'
+import { baseRequest, type IBaseResp } from '@/api/request'
 
 export class BaiduTrans extends BaseTrans {
     SLangToELang = new Map(SToBaidu)

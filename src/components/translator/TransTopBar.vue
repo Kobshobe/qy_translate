@@ -21,7 +21,7 @@
 
 <script setup lang="ts">
 import { defineComponent, inject } from "vue";
-import {IBaseHook} from '@/interface/trans';
+import type { IBaseHook} from '@/interface/trans';
 import IconBtn from "../base/IconBtn.vue";
 
 const baseHook = inject('baseHook') as IBaseHook;

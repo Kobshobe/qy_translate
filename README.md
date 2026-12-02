@@ -23,7 +23,7 @@ A minimalistic, efficient translation extension for Chrome.
 
 ## Development
 
-Built with **Vue 3** and **TypeScript**.
+Built with **Vue 3**, **TypeScript** and **[WXT](https://wxt.dev)**.
 
 ### Setup
 
@@ -31,23 +31,28 @@ Built with **Vue 3** and **TypeScript**.
 pnpm install
 ```
 
+### Development mode
+
+```bash
+pnpm dev
+```
+
+WXT starts a dev server and opens a browser with the extension loaded, with hot reload.
+
 ### Build for production
 
 ```bash
 pnpm build
 ```
 
-### Development mode
+Then load the `.output/chrome-mv3` folder as an unpacked extension in `chrome://extensions`.
+
+### Store packages
 
 ```bash
-# Watch frontend sources
-pnpm watch
-
-# Watch background.js
-pnpm bg:watch
+pnpm build:chrome   # builds and zips to tmp/qy-chrome-{version}.zip
+pnpm build:edge     # builds and zips to tmp/qy-edge-{version}.zip
 ```
-
-Then load the `dist` folder as an unpacked extension in `chrome://extensions`.
 
 ## Contact
 

@@ -34,7 +34,7 @@ import { provide } from "vue";
 import { optionBaseHook } from "@/hook/optionPageHook";
 
 import {geti18nMsg} from '@/utils/share';
-import {IOptionBaseHook} from '@/interface/options';
+import {type IOptionBaseHook} from '@/interface/options';
 import {Mode, platform} from '@/config'
 import {useQyDarkWithChangeToBody} from '@/hook/use-qy-dark'
 import {useDark} from '@/xxuse/useDark'

@@ -1,4 +1,5 @@
-import {reactive, provide, watch, nextTick, ref, Ref, toRef, computed, onBeforeMount} from 'vue'
+import {reactive, provide, watch, nextTick, ref, toRef, computed, onBeforeMount} from 'vue'
+import type { Ref } from 'vue'
 import { UpdateModelValue, SelectKey, EventChange } from '../../consts/constants'
 import { useZIndex } from '@/xxui/hook/useZIndex'
 

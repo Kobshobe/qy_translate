@@ -1,7 +1,7 @@
 import {BaseTrans} from '@/translator/share';
-import {ITransResult, IWrapTransInfo} from '@/interface/trans';
+import {type ITransResult, type IWrapTransInfo} from '@/interface/trans';
 import { Context } from '@/api/context';
-import { IBaseResp, baseRequest } from '@/api/request';
+import { type IBaseResp, baseRequest } from '@/api/request';
 import { LangSysToBing } from './trans_base';
 import {wrapTranslator} from '@/translator/transWrap'
 import splitLongText from '@/translator/splitLongText'

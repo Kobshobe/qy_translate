@@ -17,7 +17,7 @@
 
 <script setup lang="ts">
 import { inject } from "vue";
-import { IBaseHook } from "@/interface/trans";
+import type { IBaseHook } from "@/interface/trans";
 
 const baseHook = inject("baseHook") as IBaseHook;
 const transExampleMsg = chrome.i18n.getMessage("transExampple");

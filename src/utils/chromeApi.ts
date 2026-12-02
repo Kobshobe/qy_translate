@@ -1,4 +1,4 @@
-import { IAllStorage } from '@/interface/trans'
+import { type IAllStorage } from '@/interface/trans'
 import { v4 } from "uuid";
 import { eventToGoogle } from './analytics'
 import { languages } from '@/translator/trans_base'

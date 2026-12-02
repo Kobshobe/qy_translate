@@ -1,6 +1,6 @@
 // import {TTS} from './translator'
 
-import { IAllStorage } from "./trans";
+import { type IAllStorage } from "./trans";
 import { Context } from "@/api/context";
 
 export interface IOptionBaseHook {

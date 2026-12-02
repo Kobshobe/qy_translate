@@ -1,8 +1,8 @@
-import { IWrapTransInfo } from '@/interface/trans'
+import { type IWrapTransInfo } from '@/interface/trans'
 import { getFromeStorage } from '@/utils/chromeApi'
 import { eventToGoogle } from '@/utils/analytics'
 import { Context } from '@/api/context'
-import {IBaseResp} from '@/api/request'
+import {type IBaseResp} from '@/api/request'
 
 export class BaseTrans {
   maxLenght: number = 2000

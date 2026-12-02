@@ -74,7 +74,7 @@
 import IconBtn from "@/components/base/IconBtn.vue";
 import { inject } from "vue";
 import { languages } from "@/translator/trans_base";
-import { IBaseHook } from "@/interface/trans";
+import type { IBaseHook } from "@/interface/trans";
 import { getLocaleLang } from "@/utils/share";
 
 const baseHook = inject("baseHook") as IBaseHook;

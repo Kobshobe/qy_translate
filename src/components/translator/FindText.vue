@@ -66,7 +66,7 @@
 
 <script setup lang="ts">
 import { defineComponent, inject, watch, ref } from "vue";
-import { IBaseHook } from "@/interface/trans";
+import type { IBaseHook } from "@/interface/trans";
 
 const props = defineProps({
   mode: String, // foundText, resultText

@@ -1,11 +1,11 @@
 import {BaseTrans} from '@/translator/share'
 import {SToGoogle} from '@/translator/trans_base'
-import {ITransResult,IWrapTransInfo} from '@/interface/trans'
+import {type ITransResult,type IWrapTransInfo} from '@/interface/trans'
 import {calcHash} from '@/translator/tk'
 import {baseRequest} from '@/api/request'
 import {Context} from '@/api/context'
 import {wrapTranslator} from '@/translator/transWrap'
-import { IBaseResp } from '@/api/request'
+import { type IBaseResp } from '@/api/request'
 
 class TkAndClient {
   // edge ttk: 434217.1534559001

@@ -9,7 +9,7 @@
 
 <script setup lang="ts">
 import { inject } from 'vue'
-import {IOptionBaseHook} from '@/interface/options'
+import {type IOptionBaseHook} from '@/interface/options'
 import IconBtn from "@/components/base/IconBtn.vue";
 
 const hook = inject('baseHook') as IOptionBaseHook;

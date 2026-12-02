@@ -146,10 +146,10 @@
 <script setup lang="ts">
 import { inject, ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
-import OptionItem from "@/options/components/OptionItem.vue";
+import OptionItem from "@/entrypoints/options/components/OptionItem.vue";
 import { languages, engines } from "@/translator/trans_base";
-import { IOptionBaseHook } from "@/interface/options";
-import { ILLMConfig } from "@/interface/trans";
+import { type IOptionBaseHook } from "@/interface/options";
+import { type ILLMConfig } from "@/interface/trans";
 import { getLocaleLang, geti18nMsg } from "@/utils/share";
 
 const hook = inject("baseHook") as IOptionBaseHook;

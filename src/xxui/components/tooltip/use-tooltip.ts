@@ -1,4 +1,5 @@
-import { ref, computed, Ref, nextTick } from "vue"
+import type { Ref } from 'vue'
+import { ref, computed, nextTick } from "vue"
 import {createPopper} from '@popperjs/core'
 import { useZIndex } from "../../hook/useZIndex"
 

@@ -1,44 +1,33 @@
 {
+  "extends": "./.wxt/tsconfig.json",
   "compilerOptions": {
-    "target": "esnext",
-    "module": "esnext",
-    "strict": true,
-    "jsx": "preserve",
-    "importHelpers": true,
-    "moduleResolution": "node",
-    "experimentalDecorators": true,
-    "allowJs": true,
-    "skipLibCheck": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "resolveJsonModule": true,
-    "sourceMap": true,
-    "baseUrl": ".",
     "types": [
-      "webpack-env",
       "jest",
-      "chrome",
+      "chrome"
     ],
+    "resolveJsonModule": true,
+    "allowJs": true,
+    "experimentalDecorators": true,
+    "baseUrl": ".",
     "paths": {
       "@/*": [
         "src/*"
       ]
-    },
-    "lib": [
-      "esnext",
-      "dom",
-      "dom.iterable",
-      "scripthost"
-    ]
+    }
   },
   "include": [
     "src/**/*.ts",
     "src/**/*.tsx",
     "src/**/*.vue",
-    "tests/**/*.ts",
-    "tests/**/*.tsx"
-, "src/utils/chromeMock.js", "shims.d.ts", "src/api/test.msj"  ],
+    "src/**/*.js",
+    "wxt.config.ts",
+    "jest.config.ts",
+    "jest.setup.ts"
+  ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "src/public",
+    "dist",
+    ".output"
   ]
 }

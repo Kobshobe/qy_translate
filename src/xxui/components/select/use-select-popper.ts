@@ -1,5 +1,6 @@
+import type { Ref } from 'vue'
 import { SelectKey } from "@/xxui/consts/constants";
-import { inject, onMounted, Ref, watch, toRefs, nextTick } from "vue";
+import { inject, onMounted, watch, toRefs, nextTick } from "vue";
 
 export function useSelectPopper(popperContent:Ref<HTMLElement|undefined>, props:any) {
     const {isShowPopper, popperStyle, calcPopperGeometry, isEmpty} = toRefs(inject<any>(SelectKey))

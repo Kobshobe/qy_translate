@@ -18,7 +18,7 @@
 
 <script lang="ts">
 import { defineComponent, inject } from "vue";
-import {IBaseHook} from '@/interface/trans'
+import type { IBaseHook} from '@/interface/trans'
 
 export default defineComponent({
   setup() {

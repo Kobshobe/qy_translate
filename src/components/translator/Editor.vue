@@ -80,7 +80,7 @@ import {
 import IconBtn from "../base/IconBtn.vue";
 import Loading from "../base/Loading.vue";
 import LangController from "./LangController.vue";
-import {IBaseHook} from '@/interface/trans';
+import type { IBaseHook} from '@/interface/trans';
 
 const baseHook = inject("baseHook") as IBaseHook;
 const editorDOM = ref<any | null>(null);

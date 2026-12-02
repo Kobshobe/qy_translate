@@ -1,7 +1,7 @@
 const fs = require('fs');
 import {apiWrap} from './src/utils/apiWithPort'
 
-const rawdata = fs.readFileSync('src/_locales/zh_CN/messages.json');
+const rawdata = fs.readFileSync('src/public/_locales/zh_CN/messages.json');
 const locale = JSON.parse(rawdata)
 
 const storage = new Map()

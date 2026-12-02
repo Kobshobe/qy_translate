@@ -12,7 +12,7 @@
 
 <script lang="ts">
 import { defineComponent, inject } from "vue";
-import CollItem from "@/options/components/CollItem.vue";
+import CollItem from "@/entrypoints/options/components/CollItem.vue";
 
 export default defineComponent({
   setup() {

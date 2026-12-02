@@ -30,3 +30,6 @@ tmp/
 .playwright-cli/
 pi-session-*.html
 .workbuddy/
+# WXT
+.output/
+.wxt/

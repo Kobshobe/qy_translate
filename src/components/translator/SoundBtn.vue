@@ -7,7 +7,7 @@
 
 <script lang="ts">
 import { defineComponent, onMounted, inject } from "vue";
-import {IBaseHook} from '@/interface/trans'
+import type { IBaseHook} from '@/interface/trans'
 import { v4 } from "uuid";
 
 export default defineComponent({
