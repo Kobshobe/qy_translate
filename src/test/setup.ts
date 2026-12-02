@@ -20,7 +20,8 @@ type MessageCallback = (msg: any) => void
 const chrome = {
     i18n: {
         getMessage(message: string) {
-            return locale[message].message
+            if (message === '@@ui_locale') return 'zh_CN'
+            return locale[message]?.message ?? ''
         },
     },
     storage: {
