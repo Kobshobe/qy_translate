@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>QY Translate PDF</title>
+  <script type="module" src="./main.ts"></script>
+</head>
+
+<body>
+  <div id="toolbar">
+    <button id="prev">‹</button>
+    <input id="pageNumber" type="number" min="1" value="1">
+    <span id="numPages"></span>
+    <button id="next">›</button>
+    <span class="sep"></span>
+    <button id="zoomOut">−</button>
+    <span id="scaleValue">100%</span>
+    <button id="zoomIn">+</button>
+    <span class="sep"></span>
+    <button id="open-link">Open URL</button>
+    <div id="pdf"></div>
+  </div>
+  <div id="viewerContainer">
+    <div id="viewer" class="pdfViewer"></div>
+  </div>
+</body>
+
+</html>

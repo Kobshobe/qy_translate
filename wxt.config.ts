@@ -1,5 +1,6 @@
 import { defineConfig } from 'wxt'
 import Components from 'unplugin-vue-components/vite'
+import pdfjsAssets from './scripts/vite-plugin-pdfjs'
 
 export default defineConfig({
   srcDir: 'src',
@@ -56,6 +57,7 @@ export default defineConfig({
         dirs: ['src/components'],
         dts: 'components.d.ts',
       }),
+      pdfjsAssets(),
     ],
     // Keep the compile-time store channel injection used by src/config.ts
     define: {

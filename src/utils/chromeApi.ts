@@ -181,7 +181,7 @@ export function bgInit() {
 }
 
 export async function openPDFReader(scene: "option" | "actionMenu" | "openLink", link: string = '') {
-    let url = chrome.runtime.getURL("pdf_viewer/web/index.html")
+    let url = chrome.runtime.getURL("pdf-viewer.html")
     let openType = "none"
     if (scene === 'actionMenu') {
         link = await getCurrentTabUrl()
