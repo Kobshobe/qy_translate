@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useTeleportContainer } from '../../container'
+const teleportTo = useTeleportContainer()
 import { ref, defineComponent } from 'vue'
 import { selectProps, useSelect } from './use-select'
 import { EventChange, UpdateModelValue } from '../../consts/constants'
@@ -28,7 +30,7 @@ defineComponent({name: 'x-select'})
                 <XSvgIcon icon="arrow" size="14px" color="var(--xx-text-color-regular)" />
             </div>
         </label>
-        <teleport to='body'>
+        <teleport :to="teleportTo">
             <XSelectPopper>
                 <slot></slot>
             </XSelectPopper>

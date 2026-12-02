@@ -19,10 +19,15 @@ fields.forEach((field:any) => {
     }
 })
 
+let mountRoot: HTMLElement = document.body
+export function setMessageBoxMountRoot(el: HTMLElement) {
+    mountRoot = el
+}
+
 function showMessageBox(app:any, {resolve, reject}:any) :any {
     const fragment = document.createDocumentFragment()
     const vm = app.mount(fragment);
-    document.body.appendChild(fragment)
+    mountRoot.appendChild(fragment)
     vm.setVisible(true)
     watch(()=>vm.state.visible, (val:any) => {
         if (!val) {

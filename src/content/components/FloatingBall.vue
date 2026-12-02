@@ -286,7 +286,9 @@ function onDragStart(e: MouseEvent): void {
   const offsetX = e.clientX - rect.left
   const offsetY = e.clientY - rect.top
 
-  document.body.classList.add('qyt-fb-dragging-active')
+  // inline style on the page body: a shadow-root stylesheet cannot target it
+  document.body.style.userSelect = 'none'
+  ;(document.body.style as any).webkitUserSelect = 'none'
 
   function onMove(ev: MouseEvent) {
     if (Math.abs(ev.clientX - startX) > 3 || Math.abs(ev.clientY - startY) > 3) {
@@ -301,7 +303,8 @@ function onDragStart(e: MouseEvent): void {
   function onUp() {
     document.removeEventListener('mousemove', onMove)
     document.removeEventListener('mouseup', onUp)
-    document.body.classList.remove('qyt-fb-dragging-active')
+    document.body.style.userSelect = ''
+    ;(document.body.style as any).webkitUserSelect = ''
     snapToSide()
   }
 
@@ -508,13 +511,5 @@ function snapToSide(): void {
   .qyt-fb-tip {
     opacity: 0 !important;
   }
-}
-</style>
-
-<!-- Global style: prevent text selection while dragging -->
-<style lang="scss">
-body.qyt-fb-dragging-active {
-  user-select: none !important;
-  -webkit-user-select: none !important;
 }
 </style>

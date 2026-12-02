@@ -79,7 +79,13 @@ const foundScrollDOM = ref<any | null>(null);
 markHtml.value = baseHook.T.getMarkHtml();
 
 const findTextMouseup = (e: any) => {
-  const sel: any = window.getSelection();
+  // Inside a shadow root, document.getSelection() is retargeted on mouseup and
+  // its offsets no longer point into the text node; use the shadow's own selection.
+  const root = (e.target as Node)?.getRootNode?.()
+  const sel: any =
+    root instanceof ShadowRoot && typeof (root as any).getSelection === "function"
+      ? (root as any).getSelection()
+      : window.getSelection();
   if (sel.toString().replace(/[\s|\n]/g, "") !== "") {
     baseHook.T.subTranslator.top =
       e.offsetY - foundScrollDOM.value.scrollTop + 15;

@@ -20,11 +20,16 @@ Object.values(types).forEach(type => {
     }
 })
 
+let mountRoot: HTMLElement = document.body
+export function setMessageMountRoot(el: HTMLElement) {
+    mountRoot = el
+}
+
 function showMessage(app:any, duration:number) {
     const fragment = document.createDocumentFragment()
     const vm = app.mount(fragment) 
     messageArr.value.push(vm)
-    document.body.appendChild(fragment)
+    mountRoot.appendChild(fragment)
 
     setTop(vm)
     vm.setVisible(true)

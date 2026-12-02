@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useTeleportContainer } from '../../container'
+const teleportTo = useTeleportContainer()
 import { defineComponent, ref, computed } from 'vue';
 import {useTooltip} from './use-tooltip'
 import { useQyDarkWithClassNames } from '@/hook/use-qy-dark';
@@ -31,7 +33,7 @@ defineComponent({
         <div ref="referenceRef" class="xx-tooltip__position" @mouseenter="handleShow" @mouseleave="handleHide">
             <slot></slot>
         </div>
-        <teleport to="body">
+        <teleport :to="teleportTo">
             <span v-if="isShowTip" ref="tipRef" :style="zIndex" :class="classNames">{{ props.content }}</span>
         </teleport>
     </div>
