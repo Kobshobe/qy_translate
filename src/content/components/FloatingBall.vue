@@ -1,14 +1,20 @@
 <template>
   <ThemeElement>
-    <button
-    v-show="showBall"
-    id="qyt-floating-ball"
-    ref="ballRef"
-    :class="['qyt-fb-ball', sideClass, { 'qyt-fb-dragging': isDragging }]"
-    :style="ballStyle"
-    @click.prevent="onClick"
-    @mousedown.prevent="onDragStart"
-  >
+    <!-- outer element must not be a native button: settings/feedback buttons
+         live inside it, and <button> cannot nest <button> -->
+    <div
+      v-show="showBall"
+      id="qyt-floating-ball"
+      ref="ballRef"
+      role="button"
+      tabindex="0"
+      :class="['qyt-fb-ball', sideClass, { 'qyt-fb-dragging': isDragging }]"
+      :style="ballStyle"
+      @click.prevent="onClick"
+      @mousedown.prevent="onDragStart"
+      @keydown.enter.prevent="onClick"
+      @keydown.space.prevent="onClick"
+    >
     <img
       :src="logoUrl"
       alt="QY Translate"
@@ -37,7 +43,7 @@
     >
       <SvgIcon type="icon-fankui" :size="12" color="currentColor" />
     </button>
-  </button>
+    </div>
   </ThemeElement>
 </template>
 
@@ -62,7 +68,7 @@ const finishUrl = chrome.runtime.getURL('assets/images/finish.svg')
 /* ============================================================
    Reactive state
    ============================================================ */
-const ballRef = ref<HTMLButtonElement | null>(null)
+const ballRef = ref<HTMLDivElement | null>(null)
 const isDragging = ref(false)
 const visible = ref(true)
 const side = ref<'left' | 'right'>('right')
