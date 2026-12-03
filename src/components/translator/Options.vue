@@ -74,7 +74,7 @@
 </template>
 
 <script setup lang="ts">
-import { defineComponent, inject, ref, watch } from "vue";
+import { inject, ref, watch } from "vue";
 import IconBtn from "../base/IconBtn.vue";
 import { languages, engines } from "@/translator/trans_base";
 import type { IBaseHook, ILLMConfig } from "@/interface/trans";

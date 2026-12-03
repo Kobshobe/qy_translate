@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import { defineComponent, inject } from "vue";
+import { inject } from "vue";
 import type { IBaseHook} from '@/interface/trans';
 import IconBtn from "../base/IconBtn.vue";
 

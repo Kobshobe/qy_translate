@@ -5,7 +5,7 @@
 </template>
 
 <script setup>
-import { defineComponent, reactive, computed } from 'vue'
+import { reactive, computed } from 'vue'
 import SvgIcon from './SvgIcon.vue'
 
 const props = defineProps({

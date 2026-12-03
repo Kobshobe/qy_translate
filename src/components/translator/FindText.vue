@@ -65,7 +65,7 @@
 </template>
 
 <script setup lang="ts">
-import { defineComponent, inject, watch, ref } from "vue";
+import { inject, watch, ref } from "vue";
 import type { IBaseHook } from "@/interface/trans";
 
 const props = defineProps({
