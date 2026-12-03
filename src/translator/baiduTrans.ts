@@ -1,5 +1,5 @@
 import {BaseTrans} from '@/translator/share'
-import {type IWrapTransInfo, type ITransResult} from '@/interface/trans'
+import {type ITransResult} from '@/interface/trans'
 import {SToBaidu} from '@/translator/trans_base'
 import { Context } from '@/api/context'
 import { baseRequest, type IBaseResp } from '@/api/request'
@@ -21,84 +21,13 @@ export class BaiduTrans extends BaseTrans {
 
 
 
-    //通用翻译
+    // Retired engine: fail fast so the caller offers another engine, never relabel the request.
     async CTrans(c:Context) :Promise<Context> {
-        const info:IWrapTransInfo = c.req
-        info.engine = 'bing__common'
-        let tipsMessages = []
-        let dialogMsg = undefined
-
-        if (info.extraMsg) {
-            if(info.extraMsg.get('__noRice__')) {
-                dialogMsg = info.extraMsg.get('__noRice__')
-            }
-            if(info.extraMsg.has('tipsMessages')) {
-                tipsMessages = info.extraMsg.get('tipsMessages')
-            }
+        c.err = '__transReqErr__'
+        c.dialogMsg = {
+            message: '__transReqErr__',
+            type: 'i18n'
         }
-
-        if (!info.isDetectedLang) {
-            const err = await this.setLangCode(c)
-            if(err) {
-                return c
-            }
-        }
-
-        const trans:any = async () :Promise<IBaseResp> => {
-            this.startTiming()
-            const resp = await baseRequest({
-                url: `${this.CHOST}/v2transapi`,
-                method: "POST",
-                headers: this.CHEADERS,
-                query: {
-                    from: info.fromCode,
-                    to: info.toCode,
-                    query: info.text,
-                    transtype: "realtime",
-                    simple_means_flag: 3,
-                    sign: this.generateSign(info.text, this.CGTK),
-                    token: this.CTOKEN,
-                    domain: "common",
-                }
-            });
-
-            if (!resp.data.errno) {
-                resp.res = {data: this.parse(this.parseResult(resp.data), c)}
-                return resp
-            }
-            await this.getTokenGtk();
-            resp.err = '__transReqErr__'
-            c.err = resp.err
-            c.dialogMsg = {
-                message: '__transReqErr__',
-                type: 'i18n'
-            }
-            return resp
-        };
-
-        if (!(this.CTOKEN && this.CGTK)) {
-            await this.getTokenGtk();
-        }
-
-        let resp:any = await trans();
-
-        if(resp.err) {
-            await this.getTokenGtk();
-            resp = await trans()
-        }
-
-        this.getCost(c)
-        c.tipsMessages = tipsMessages
-        c.dialogMsg = dialogMsg
-
-        if (!resp.errMsg) {
-            this.transOKToAnalytic(c, resp)
-        } else {
-            this.transErrToAnalytic(c, resp)
-        }
-
-        c.res = resp.res.data
-        
         return c
     }
 

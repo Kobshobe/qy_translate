@@ -1,4 +1,6 @@
 import { llmProviderIconTypes, inferLLMProviderFromUrl } from './llmProviders'
+import { defaultTransEngine } from '@/config'
+import type { ITransEngine, ILLMConfig } from '@/interface/trans'
 
 export const engines:any = [
   {
@@ -17,6 +19,28 @@ export const engines:any = [
     engines: {}
   }
 ]
+
+function isSupportedEngine(engine: string, llmConfigs: ILLMConfig[]): boolean {
+  if (engine.startsWith('llm__')) {
+    return llmConfigs.some(cfg => 'llm__' + cfg.id === engine)
+  }
+  return engines.some((group: any) =>
+    Object.values(group.engines).some((e: any) => e.code === engine)
+  )
+}
+
+// Engines dropped by an upgrade stay in sync storage, so the fix is persisted to keep reports clean.
+export async function resolveTransEngine(): Promise<ITransEngine> {
+  const conf = await new Promise<Record<string, any>>(resolve =>
+    chrome.storage.sync.get(['transEngine', 'llmConfigs'], resolve)
+  )
+  const engine: string = conf.transEngine
+  if (engine && isSupportedEngine(engine, conf.llmConfigs || [])) {
+    return engine as ITransEngine
+  }
+  chrome.storage.sync.set({ transEngine: defaultTransEngine })
+  return defaultTransEngine
+}
 
 export function getTransEngineIcon(engine:string) :string {
   switch (engine) {

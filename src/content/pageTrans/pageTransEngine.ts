@@ -22,6 +22,7 @@ import { TranslationCache, translationCacheKey } from './translationCache'
 import { getSiteRule, extractWithSiteRule } from './siteRules'
 import { Context } from '@/api/context'
 import { defaultTransEngine } from '@/config'
+import { resolveTransEngine } from '@/translator/trans_base'
 import { BATCH_SEP } from '@/translator/batch'
 import {
   shouldTranslateText,
@@ -307,9 +308,7 @@ export class PageTransEngine {
   /* ---- Resolve the default translation engine ---- */
   private async resolveDefaultEngine(): Promise<string> {
     try {
-      const conf = await chrome.storage.sync.get(['transEngine'])
-      // Keep consistent with the settings page (getTransConf)
-      return conf.transEngine || defaultTransEngine
+      return await resolveTransEngine()
     } catch {
       return defaultTransEngine
     }

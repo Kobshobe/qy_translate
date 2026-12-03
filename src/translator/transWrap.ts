@@ -1,11 +1,10 @@
 import {type IWrapTransInfo} from '@/interface/trans'
 import {BaiduTrans} from '@/translator/baiduTrans'
 import {BingTrans} from '@/translator/bingTrans'
-import {getFromeStorage} from '@/utils/chromeApi'
 import {Context} from '@/api/context'
 import { GoogleTrans } from './google'
 import { LLMTrans } from './llmTrans'
-import { defaultTransEngine } from '@/config'
+import { resolveTransEngine } from '@/translator/trans_base'
 
 class WrapTranslator {
     baidu: BaiduTrans
@@ -37,27 +36,16 @@ class WrapTranslator {
       
       this.lastTrans = now;
       
-      if (!info.engine) {
-        const conf = await getFromeStorage(['transEngine'])
-        info.engine = conf.transEngine
-        info.engine || (info.engine = defaultTransEngine)
-      }
-      
-      const engineInfo = info.engine ? info.engine.split("__") : undefined
-      if(!engineInfo) {
-        debugger
-        return await this.baidu.CTrans(c)
-      }
+      const engine = info.engine || await resolveTransEngine()
+      info.engine = engine
 
-      switch (engineInfo[0]) {
-        case 'bing':
-          return await this.bing.CTrans(c)
+      switch (engine.split("__")[0]) {
         case 'ggTrans':
           return this.google.trans(c)
         case 'llm':
           return await this.llm.CTrans(c)
         default:
-          return await this.baidu.CTrans(c)
+          return await this.bing.CTrans(c)
       }
     }
 

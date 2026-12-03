@@ -1,8 +1,8 @@
 import { type IAllStorage } from '@/interface/trans'
 import { v4 } from "uuid";
 import { eventToGoogle } from './analytics'
-import { languages } from '@/translator/trans_base'
-import { defaultTransEngine, getUninstallUrl, clientVersion } from '@/config'
+import { languages, resolveTransEngine } from '@/translator/trans_base'
+import { getUninstallUrl, clientVersion } from '@/config'
 
 export async function getTransConf(): Promise<IAllStorage> {
     const conf: IAllStorage = await getFromeStorage([
@@ -21,7 +21,7 @@ export async function getTransConf(): Promise<IAllStorage> {
     conf.fromLang || (conf.fromLang = 'auto');
     conf.toLang || (conf.toLang = '__auto__');
     conf.mode || (conf.mode = 'profession');
-    conf.transEngine || (conf.transEngine = defaultTransEngine);
+    conf.transEngine = await resolveTransEngine();
     conf.keyDownTrans || (conf.keyDownTrans = 'Enter');
     if (!conf.mainLang) {
         [conf.mainLang, conf.secondLang] = setLang();
