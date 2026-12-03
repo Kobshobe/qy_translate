@@ -105,6 +105,14 @@ export interface ITranslatorHook {
         setLang():void
     }
     handleWebErr(msg: Context): void
+    fail: {
+        show: boolean
+        info: ITransMsg | null
+        engine: ITransEngine
+        persist: boolean
+        hide(): void
+        choose(): void
+    }
     getMarkHtml(): string
     updateMark({ success, fail, info }: { success: Function, fail: Function, info: {marks: string, tid: number } }): void
     reduceCollect(): void
@@ -274,6 +282,7 @@ export interface ITransMsg {
     findStatus: ITransFindStatus
     engine?: string
     id?: number
+    retried?: boolean
 }
 
 export interface IPortHandler {

@@ -30,6 +30,7 @@ declare module 'vue' {
     SvgIcon: typeof import('./src/components/base/SvgIcon.vue')['default']
     ThemeElement: typeof import('./src/components/base/ThemeElement.vue')['default']
     TransDialog: typeof import('./src/components/translator/TransDialog.vue')['default']
+    TransFail: typeof import('./src/components/translator/TransFail.vue')['default']
     Translator: typeof import('./src/components/translator/Translator.vue')['default']
     TransResult: typeof import('./src/components/translator/TransResult.vue')['default']
     TransToast: typeof import('./src/components/translator/TransToast.vue')['default']

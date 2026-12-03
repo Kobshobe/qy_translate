@@ -6,6 +6,7 @@
         <Editor v-if="baseHook.status === 'editing'" />
         <TransResult v-if="baseHook.isResultInit" />
       </div>
+      <TransFail v-if="baseHook.T && baseHook.T.fail.show" />
     </div>
     <TransDialog />
     <TransToast />
@@ -21,6 +22,7 @@ import TransResult from "./TransResult.vue"
 import TransTopBar from "./TransTopBar.vue"
 import TransDialog from "./TransDialog.vue"
 import TransToast from "./TransToast.vue"
+import TransFail from "./TransFail.vue"
 import type { IBaseHook } from "@/interface/trans"
 
 const baseHook = inject("baseHook") as IBaseHook;

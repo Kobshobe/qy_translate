@@ -323,6 +323,15 @@
     "__changeSuccess__": {
         "message": "Changé"
     },
+    "__transFailed__": {
+        "message": "Échec de la traduction, veuillez réessayer"
+    },
+    
+    
+    "__setAsDefaultEngine__": {
+        "message": "Définir comme moteur par défaut"
+    },
+    
     "__giveFiveStar__": {
         "message": "<div>Si cette application vous est utile, cliquez ici pour donner une note de <span> 5 étoiles </span> sur l'App Store.</div>"
     },

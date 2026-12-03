@@ -323,6 +323,15 @@
     "__changeSuccess__": {
         "message": "Converted"
     },
+    "__transFailed__": {
+        "message": "Translation failed, please retry"
+    },
+    
+    
+    "__setAsDefaultEngine__": {
+        "message": "Set as default engine"
+    },
+    
     "__giveFiveStar__": {
         "message": "<div>If this application is helpful to you, click here to the app store to give <span> 5 stars </span> ratings, let more people know this application.</div>"
     },
