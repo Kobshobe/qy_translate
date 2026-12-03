@@ -10,6 +10,10 @@ behavior in a real browser. Designed for the ego-browser tooling (see
   `.output/chrome-mv3-dev`, whose pages reference `localhost:3000`. Without the
   dev server the popup renders an empty DOM and logs nothing — easy to misread
   as a code bug.
+- Background dev servers are killed at the session timeout. A zombie process
+  can keep port 3000 answering 404 while serving nothing, which also produces a
+  blank popup. Confirm by loading the popup, and kill the port holder before
+  restarting the dev server.
 - `pnpm build` output lives in `.output/chrome-mv3` — a separate, self-contained
   copy. Code edits reach the loaded extension only through the dev server;
   after code changes, reload the extension (see below).
@@ -62,15 +66,15 @@ Wrap `chrome.runtime.connect` in the page and log `postMessage` on ports named
 issues, add a request-count circuit breaker (swallow `postMessage` past the
 cap) so a request storm cannot hang the page before you can inspect it.
 
-## transFlow constraints
+## transFlow changes
 
-The watchEffect in `translatorHook` calls `translateFromEdit → trans()` while
-`findStatus === 'editLoading'`, and `trans()` itself writes `findStatus` and
-`options.engine`. Any re-issued request that goes back through `trans()` can
-interleave with that watchEffect and produce a request storm. Re-sends must
-re-dispatch the identical request payload with a `retried` flag on the request
-body, bypassing the state machine (see `src/hook/translator/transFlow.ts`).
+After touching transFlow, verify in the browser: the number of translate
+requests triggered by one Enter press stays finite, and the fail panel shows
+and hides correctly.
 
-After touching transFlow, always verify: the number of translate requests
-triggered by one Enter press stays finite, and the fail panel shows and hides
-correctly.
+## Automation gotchas
+
+- `page.press()` targets an element; use `page.keyboard.press()` for global
+  keys such as Enter in the editor.
+- Assert results after an observable condition (`waitForFunction`), not a
+  fixed delay — translation latency varies and early checks read stale state.

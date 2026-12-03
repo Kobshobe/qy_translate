@@ -12,6 +12,11 @@ After completing a task, always:
 1. **Build** — run `pnpm build` to ensure the project compiles without errors.
 2. **Test** — if the change affects the extension's UI or behavior, verify it in the browser with ego-browser. See [docs/extension-e2e-testing.md](docs/extension-e2e-testing.md).
 
+## Docs
+
+- [docs/architecture.md](docs/architecture.md) — translator runtime facts.
+- [docs/conventions.md](docs/conventions.md) — development and UI rules.
+
 ## Preview the Extension
 
 Use the project skill at `.agents/skills/ego-browser/` for all browser work.
