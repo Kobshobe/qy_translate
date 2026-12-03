@@ -10,36 +10,13 @@
 After completing a task, always:
 
 1. **Build** — run `pnpm build` to ensure the project compiles without errors.
-2. **Test** — if the change affects the extension's UI or behavior, use `playwright-cli` to verify it works in the browser.
+2. **Test** — if the change affects the extension's UI or behavior, verify it in the browser with ego-browser. See [docs/extension-e2e-testing.md](docs/extension-e2e-testing.md).
 
 ## Preview the Extension
 
-```bash
-playwright-cli open "chrome://extensions/" --headed --persistent
-```
+Use the project skill at `.agents/skills/ego-browser/` for all browser work.
 
-If the extension is not loaded, prompt the user to manually load it.
+Open `chrome://extensions/` and locate the extension by name: **"轻氧翻译" (QY
+Translate)**. If it is not loaded, prompt the user to load it manually.
 
-### Extension name
-
-The extension is named **"轻氧翻译" (QY Translate)** — locate it by name in the
-snapshot when working on `chrome://extensions/`.
-
-## playwright-cli
-Always use the default session — never pass `-s`/`-session`;
-run commands like `playwright-cli open`, `playwright-cli goto`, `playwright-cli eval`
-without a session flag so they target the default session.
-
-## ❗ Browser Preview — Keep Open
-
-Do **NOT** run `close` or `close-all` on the browser opened by `playwright-cli open`.
-It is left open for manual visual review. Only close stale headless sessions if a new
-one was spawned.
-
-```bash
-# ✅ Correct: leave browser open after actions
-playwright-cli goto "http://..."
-
-# ❌ Wrong: do not close
-playwright-cli close
-```
+Keep the preview browser open after your actions for manual visual review.
