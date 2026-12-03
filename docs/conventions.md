@@ -12,6 +12,10 @@ Rules distilled from past regressions. Architecture facts:
   produce request storms.
 - Error-UI branches must not be gated on state that the same handler assigns
   earlier — the legacy engine-switch dialog died exactly this way.
+- Inside the `editLoading` watchEffect call chain, do not write reactive state
+  the effect reads (including `++` on tracked counters): self-invalidation
+  re-runs the effect and duplicates requests. Use local values, or `toRaw`
+  for unavoidable writes.
 - After changing transFlow, verify request counts and fail-panel show/hide in
   the browser (see the testing doc).
 

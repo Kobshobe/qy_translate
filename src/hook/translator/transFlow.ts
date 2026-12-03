@@ -2,6 +2,7 @@ import type { ITranslatorHook, ITransMsg } from '@/interface/trans'
 import { Find } from '@/interface/trans'
 import { Context } from '@/api/context'
 import { usePort } from '@/xxuse/usePort'
+import { toRaw } from 'vue'
 
 // An engine-level failure carries this dialogMsg; the first hit re-issues the
 // request once, the second opens the fail panel to pick another engine.
@@ -99,7 +100,9 @@ export function createTransFlow(hook: ITranslatorHook) {
             }
         },
         async trans(info: ITransMsg) {
-            hook.options.engine || (hook.options.engine = hook.base.C.transEngine!)
+            // read-only here: writing options.engine would invalidate the
+            // editLoading watchEffect that called us and duplicate the request
+            const engine = hook.options.engine || hook.base.C.transEngine!
             const t = info.text
             if (!t || t.replace(/\s+|[\r\n]+/g, '').length === 0) {
                 return
@@ -127,7 +130,7 @@ export function createTransFlow(hook: ITranslatorHook) {
 
             const payload = {
                 text: find.text, from: info.from, to: info.to, type: info.type,
-                mode: hook.base.mode, engine: hook.options.engine,
+                mode: hook.base.mode, engine,
                 findStatus: info.findStatus, retried: !!info.retried
             }
 
@@ -181,7 +184,9 @@ export function createTransFlow(hook: ITranslatorHook) {
 
             await usePort({
                 name: 'translate',
-                message: new Context({ ...payload, id: ++hook.base.transID }),
+                // increment on the raw object: tracking transID inside the
+                // editLoading watchEffect would re-trigger it per request
+                message: new Context({ ...payload, id: ++toRaw(hook.base).transID }),
                 callback
             })
         },

@@ -10,7 +10,9 @@
 After completing a task, always:
 
 1. **Build** — run `pnpm build` to ensure the project compiles without errors.
-2. **Test** — if the change affects the extension's UI or behavior, verify it in the browser with ego-browser. See [docs/extension-e2e-testing.md](docs/extension-e2e-testing.md).
+2. **Unit tests** — run `pnpm test`; the transFlow regression suite guards the
+   failure/retry invariants.
+3. **Test** — if the change affects the extension's UI or behavior, verify it in the browser with ego-browser. See [docs/extension-e2e-testing.md](docs/extension-e2e-testing.md).
 
 ## Docs
 
