@@ -310,6 +310,72 @@
     "__transItemDisplay__": {
         "message": "翻訳結果の表示"
     },
+    "__pdfLocalFileHint__": {
+        "message": "ブラウザは拡張機能ページから file:// リンクの直接読み取りを禁止しています。ツールバーの「ローカルファイルを開く」ボタンでファイルを選択してください。"
+    },
+    "__pdfToggleSidebar__": {
+        "message": "サイドバーの切り替え"
+    },
+    "__pdfThumbnails__": {
+        "message": "サムネイル"
+    },
+    "__pdfOutline__": {
+        "message": "アウトライン"
+    },
+    "__pdfNoOutline__": {
+        "message": "アウトラインなし"
+    },
+    "__pdfFind__": {
+        "message": "文書内を検索"
+    },
+    "__pdfFindPrevious__": {
+        "message": "前の一致"
+    },
+    "__pdfFindNext__": {
+        "message": "次の一致"
+    },
+    "__pdfCloseFind__": {
+        "message": "検索バーを閉じる"
+    },
+    "__pdfPrint__": {
+        "message": "印刷"
+    },
+    "__pdfDownload__": {
+        "message": "ダウンロード"
+    },
+    "__pdfOpenFile__": {
+        "message": "ローカルファイルを開く"
+    },
+    "__pdfRotateCcw__": {
+        "message": "反時計回りに回転"
+    },
+    "__pdfRotateCw__": {
+        "message": "時計回りに回転"
+    },
+    "__pdfZoomAuto__": {
+        "message": "自動ズーム"
+    },
+    "__pdfZoomActual__": {
+        "message": "実際のサイズ"
+    },
+    "__pdfZoomFit__": {
+        "message": "ページに合わせる"
+    },
+    "__pdfZoomWidth__": {
+        "message": "幅に合わせる"
+    },
+    "__pdfPreviousPage__": {
+        "message": "前のページ"
+    },
+    "__pdfNextPage__": {
+        "message": "次のページ"
+    },
+    "__pdfZoomIn__": {
+        "message": "拡大"
+    },
+    "__pdfZoomOut__": {
+        "message": "縮小"
+    },
     "__openRemotePDF__": {
         "message": "リモートPDFファイルを開く"
     },

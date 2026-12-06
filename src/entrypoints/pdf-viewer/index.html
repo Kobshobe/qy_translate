@@ -11,21 +11,79 @@
 
 <body>
   <div id="toolbar">
-    <button id="prev">‹</button>
+    <button id="sidebarToggle" class="icon"></button>
+    <span class="sep"></span>
+    <button id="viewFind" class="icon"></button>
+    <span class="sep"></span>
+    <button id="prev" class="icon"></button>
     <input id="pageNumber" type="number" min="1" value="1">
     <span id="numPages"></span>
-    <button id="next">›</button>
+    <button id="next" class="icon"></button>
     <span class="sep"></span>
-    <button id="zoomOut">−</button>
-    <span id="scaleValue">100%</span>
-    <button id="zoomIn">+</button>
+    <button id="zoomOut" class="icon"></button>
+    <select id="scaleSelect">
+      <option value="auto"></option>
+      <option value="page-actual"></option>
+      <option value="page-fit"></option>
+      <option value="page-width"></option>
+      <option value="0.5">50%</option>
+      <option value="0.75">75%</option>
+      <option value="1">100%</option>
+      <option value="1.25">125%</option>
+      <option value="1.5">150%</option>
+      <option value="2">200%</option>
+      <option value="3">300%</option>
+      <option value="4">400%</option>
+      <option id="customScaleOption" value="custom" disabled hidden></option>
+    </select>
+    <button id="zoomIn" class="icon"></button>
     <span class="sep"></span>
-    <button id="open-link">Open URL</button>
+    <button id="rotateCcw">⟲</button>
+    <button id="rotateCw">⟳</button>
+    <span class="sep"></span>
+    <button id="openFile" class="icon"></button>
+    <button id="open-link">
+      <svg viewBox="0 0 1024 1024" width="16" height="16" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M512 22.4a489.6 489.6 0 1 0 0 979.2A489.6 489.6 0 0 0 512 22.4z m0 83.2a406.4 406.4 0 1 1 0 812.8 406.4 406.4 0 0 1 0-812.8z"
+          fill="currentColor"></path>
+        <path
+          d="M512 22.4C373.376 22.4 278.4 243.968 278.4 512c0 268.032 94.976 489.6 233.6 489.6s233.6-221.568 233.6-489.6C745.6 243.968 650.624 22.4 512 22.4z m0 83.2c73.408 0 150.4 179.584 150.4 406.4 0 226.816-76.992 406.4-150.4 406.4S361.6 738.816 361.6 512c0-226.816 76.992-406.4 150.4-406.4z"
+          fill="currentColor"></path>
+        <path d="M960 470.4v83.2H64v-83.2z" fill="currentColor"></path>
+      </svg>
+    </button>
+    <button id="print" class="icon"></button>
+    <button id="download" class="icon"></button>
     <div id="pdf"></div>
   </div>
-  <div id="viewerContainer">
-    <div id="viewer" class="pdfViewer"></div>
+  <div id="loadingBar">
+    <div class="progress"></div>
   </div>
+  <div id="findbar" hidden>
+    <input id="findInput" type="text">
+    <span id="findCount"></span>
+    <button id="findPrev" class="icon"></button>
+    <button id="findNext" class="icon"></button>
+    <button id="findClose">×</button>
+  </div>
+  <div id="main">
+    <div id="sidebar" hidden>
+      <div id="sidebarTabs">
+        <button id="tabThumbnails" class="icon active"></button>
+        <button id="tabOutline" class="icon"></button>
+      </div>
+      <div id="thumbnailView"></div>
+      <div id="outlineView" hidden></div>
+    </div>
+    <div id="viewerWrap">
+      <div id="viewerContainer">
+        <div id="viewer" class="pdfViewer"></div>
+      </div>
+    </div>
+  </div>
+  <div id="printContainer"></div>
+  <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
 </body>
 
 </html>

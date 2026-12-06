@@ -310,6 +310,72 @@
     "__transItemDisplay__": {
         "message": "Translation Results Item Display"
     },
+    "__pdfLocalFileHint__": {
+        "message": "The browser blocks extension pages from reading file:// links. Use the toolbar's \"Open local file\" button to pick the file."
+    },
+    "__pdfToggleSidebar__": {
+        "message": "Toggle Sidebar"
+    },
+    "__pdfThumbnails__": {
+        "message": "Thumbnails"
+    },
+    "__pdfOutline__": {
+        "message": "Outline"
+    },
+    "__pdfNoOutline__": {
+        "message": "No outline"
+    },
+    "__pdfFind__": {
+        "message": "Find in document"
+    },
+    "__pdfFindPrevious__": {
+        "message": "Previous match"
+    },
+    "__pdfFindNext__": {
+        "message": "Next match"
+    },
+    "__pdfCloseFind__": {
+        "message": "Close find bar"
+    },
+    "__pdfPrint__": {
+        "message": "Print"
+    },
+    "__pdfDownload__": {
+        "message": "Download"
+    },
+    "__pdfOpenFile__": {
+        "message": "Open local file"
+    },
+    "__pdfRotateCcw__": {
+        "message": "Rotate counterclockwise"
+    },
+    "__pdfRotateCw__": {
+        "message": "Rotate clockwise"
+    },
+    "__pdfZoomAuto__": {
+        "message": "Automatic zoom"
+    },
+    "__pdfZoomActual__": {
+        "message": "Actual size"
+    },
+    "__pdfZoomFit__": {
+        "message": "Page fit"
+    },
+    "__pdfZoomWidth__": {
+        "message": "Page width"
+    },
+    "__pdfPreviousPage__": {
+        "message": "Previous page"
+    },
+    "__pdfNextPage__": {
+        "message": "Next page"
+    },
+    "__pdfZoomIn__": {
+        "message": "Zoom in"
+    },
+    "__pdfZoomOut__": {
+        "message": "Zoom out"
+    },
     "__openRemotePDF__": {
         "message": "Open The Remote PDF File"
     },

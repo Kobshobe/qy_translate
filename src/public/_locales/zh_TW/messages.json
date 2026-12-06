@@ -310,6 +310,72 @@
     "__transItemDisplay__": {
         "message": "翻譯結果顯示"
     },
+    "__pdfLocalFileHint__": {
+        "message": "瀏覽器不允許擴充功能頁直接讀取 file:// 連結。請點工具列的「開啟本機檔案」按鈕選擇該檔案。"
+    },
+    "__pdfToggleSidebar__": {
+        "message": "切換側欄"
+    },
+    "__pdfThumbnails__": {
+        "message": "縮圖"
+    },
+    "__pdfOutline__": {
+        "message": "目錄"
+    },
+    "__pdfNoOutline__": {
+        "message": "無目錄"
+    },
+    "__pdfFind__": {
+        "message": "在文件中尋找"
+    },
+    "__pdfFindPrevious__": {
+        "message": "上一個相符項目"
+    },
+    "__pdfFindNext__": {
+        "message": "下一個相符項目"
+    },
+    "__pdfCloseFind__": {
+        "message": "關閉尋找列"
+    },
+    "__pdfPrint__": {
+        "message": "列印"
+    },
+    "__pdfDownload__": {
+        "message": "下載"
+    },
+    "__pdfOpenFile__": {
+        "message": "開啟本機檔案"
+    },
+    "__pdfRotateCcw__": {
+        "message": "逆時針旋轉"
+    },
+    "__pdfRotateCw__": {
+        "message": "順時針旋轉"
+    },
+    "__pdfZoomAuto__": {
+        "message": "自動縮放"
+    },
+    "__pdfZoomActual__": {
+        "message": "實際大小"
+    },
+    "__pdfZoomFit__": {
+        "message": "符合頁面"
+    },
+    "__pdfZoomWidth__": {
+        "message": "符合頁寬"
+    },
+    "__pdfPreviousPage__": {
+        "message": "上一頁"
+    },
+    "__pdfNextPage__": {
+        "message": "下一頁"
+    },
+    "__pdfZoomIn__": {
+        "message": "放大"
+    },
+    "__pdfZoomOut__": {
+        "message": "縮小"
+    },
     "__openRemotePDF__": {
         "message": "打開網絡PDF文件"
     },

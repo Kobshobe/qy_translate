@@ -310,6 +310,72 @@
     "__transItemDisplay__": {
         "message": "Affichage des résultats de traduction"
     },
+    "__pdfLocalFileHint__": {
+        "message": "Le navigateur interdit aux pages d'extension de lire les liens file://. Utilisez le bouton « Ouvrir un fichier local » de la barre d'outils pour sélectionner le fichier."
+    },
+    "__pdfToggleSidebar__": {
+        "message": "Afficher/masquer le panneau"
+    },
+    "__pdfThumbnails__": {
+        "message": "Vignettes"
+    },
+    "__pdfOutline__": {
+        "message": "Plan"
+    },
+    "__pdfNoOutline__": {
+        "message": "Aucun plan"
+    },
+    "__pdfFind__": {
+        "message": "Rechercher dans le document"
+    },
+    "__pdfFindPrevious__": {
+        "message": "Occurrence précédente"
+    },
+    "__pdfFindNext__": {
+        "message": "Occurrence suivante"
+    },
+    "__pdfCloseFind__": {
+        "message": "Fermer la barre de recherche"
+    },
+    "__pdfPrint__": {
+        "message": "Imprimer"
+    },
+    "__pdfDownload__": {
+        "message": "Télécharger"
+    },
+    "__pdfOpenFile__": {
+        "message": "Ouvrir un fichier local"
+    },
+    "__pdfRotateCcw__": {
+        "message": "Rotation antihoraire"
+    },
+    "__pdfRotateCw__": {
+        "message": "Rotation horaire"
+    },
+    "__pdfZoomAuto__": {
+        "message": "Zoom automatique"
+    },
+    "__pdfZoomActual__": {
+        "message": "Taille réelle"
+    },
+    "__pdfZoomFit__": {
+        "message": "Page entière"
+    },
+    "__pdfZoomWidth__": {
+        "message": "Largeur de page"
+    },
+    "__pdfPreviousPage__": {
+        "message": "Page précédente"
+    },
+    "__pdfNextPage__": {
+        "message": "Page suivante"
+    },
+    "__pdfZoomIn__": {
+        "message": "Zoom avant"
+    },
+    "__pdfZoomOut__": {
+        "message": "Zoom arrière"
+    },
     "__openRemotePDF__": {
         "message": "Ouvrir le fichier PDF distant"
     },

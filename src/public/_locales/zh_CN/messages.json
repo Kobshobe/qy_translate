@@ -310,6 +310,72 @@
     "__transItemDisplay__": {
         "message": "翻译结果显示"
     },
+    "__pdfLocalFileHint__": {
+        "message": "浏览器不允许扩展页直接读取 file:// 链接。请点工具栏的「打开本地文件」按钮选择该文件。"
+    },
+    "__pdfToggleSidebar__": {
+        "message": "切换侧栏"
+    },
+    "__pdfThumbnails__": {
+        "message": "缩略图"
+    },
+    "__pdfOutline__": {
+        "message": "目录"
+    },
+    "__pdfNoOutline__": {
+        "message": "无目录"
+    },
+    "__pdfFind__": {
+        "message": "在文档中查找"
+    },
+    "__pdfFindPrevious__": {
+        "message": "上一个匹配"
+    },
+    "__pdfFindNext__": {
+        "message": "下一个匹配"
+    },
+    "__pdfCloseFind__": {
+        "message": "关闭查找栏"
+    },
+    "__pdfPrint__": {
+        "message": "打印"
+    },
+    "__pdfDownload__": {
+        "message": "下载"
+    },
+    "__pdfOpenFile__": {
+        "message": "打开本地文件"
+    },
+    "__pdfRotateCcw__": {
+        "message": "逆时针旋转"
+    },
+    "__pdfRotateCw__": {
+        "message": "顺时针旋转"
+    },
+    "__pdfZoomAuto__": {
+        "message": "自动缩放"
+    },
+    "__pdfZoomActual__": {
+        "message": "实际大小"
+    },
+    "__pdfZoomFit__": {
+        "message": "适合页面"
+    },
+    "__pdfZoomWidth__": {
+        "message": "适合页宽"
+    },
+    "__pdfPreviousPage__": {
+        "message": "上一页"
+    },
+    "__pdfNextPage__": {
+        "message": "下一页"
+    },
+    "__pdfZoomIn__": {
+        "message": "放大"
+    },
+    "__pdfZoomOut__": {
+        "message": "缩小"
+    },
     "__openRemotePDF__": {
         "message": "打开网络PDF文件"
     },

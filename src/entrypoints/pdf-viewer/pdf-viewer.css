@@ -13,13 +13,16 @@ body {
 #toolbar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
   padding: 6px 10px;
   background: #333;
   color: #fff;
 }
 
-#toolbar button {
+#toolbar > button,
+#findbar button,
+#sidebarTabs button {
   background: #555;
   color: #fff;
   border: none;
@@ -28,8 +31,54 @@ body {
   cursor: pointer;
 }
 
-#toolbar input {
+#toolbar > button:hover,
+#findbar button:hover,
+#sidebarTabs button:hover {
+  background: #666;
+}
+
+#toolbar > button.icon,
+#findbar button.icon,
+#sidebarTabs button.icon {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#toolbar > button.icon::before,
+#findbar button.icon::before,
+#sidebarTabs button.icon::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / 16px 16px no-repeat;
+  mask: var(--icon) center / 16px 16px no-repeat;
+}
+
+#open-link {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#toolbar > input {
   width: 48px;
+}
+
+#toolbar > select {
+  background: #555;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 6px;
+  max-width: 110px;
 }
 
 #toolbar .sep {
@@ -43,9 +92,191 @@ body {
   margin-left: auto;
 }
 
-#viewerContainer {
+#loadingBar {
+  position: relative;
+  height: 4px;
+  background: #2a2a2a;
+}
+
+#loadingBar.hidden {
+  visibility: hidden;
+}
+
+#loadingBar .progress {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--progressBar-percent, 0%);
+  background: #4c8bf5;
+  transition: width 0.2s;
+}
+
+#loadingBar.indeterminate .progress {
+  width: 100%;
+  opacity: 0.4;
+}
+
+#findbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: #3d3d3d;
+  color: #fff;
+}
+
+#findbar[hidden] {
+  display: none;
+}
+
+#findbar input {
+  width: 240px;
+  padding: 4px 8px;
+  border: 1px solid #666;
+  border-radius: 4px;
+  background: #2a2a2a;
+  color: #fff;
+}
+
+#findbar input.not-found {
+  border-color: #d66;
+}
+
+#findCount {
+  min-width: 60px;
+  font-size: 12px;
+  color: #ccc;
+}
+
+#main {
   flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+#sidebar {
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  background: #3d3d3d;
+  border-right: 1px solid #2a2a2a;
+}
+
+#sidebar[hidden] {
+  display: none;
+}
+
+#sidebarTabs {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+}
+
+#sidebarTabs button.active {
+  background: #4c8bf5;
+}
+
+#thumbnailView,
+#outlineView {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px;
+}
+
+#thumbnailView[hidden],
+#outlineView[hidden] {
+  display: none;
+}
+
+.thumbnail {
+  margin: 0 auto 12px;
+  width: 160px;
+  cursor: pointer;
+  text-align: center;
+  color: #ccc;
+  font-size: 12px;
+}
+
+.thumbnail canvas {
+  display: block;
+  width: 160px;
+  background: #fff;
+  border: 1px solid #2a2a2a;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.thumbnail.active canvas {
+  border-color: #4c8bf5;
+  box-shadow: 0 0 0 2px #4c8bf5;
+}
+
+.thumbnail .thumb-label {
+  padding-top: 4px;
+}
+
+#outlineView ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 14px;
+}
+
+#outlineView > ul {
+  padding-left: 0;
+}
+
+#outlineView a {
+  display: block;
+  padding: 3px 4px;
+  color: #ddd;
+  font-size: 13px;
+  text-decoration: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+#outlineView a:hover {
+  background: #555;
+  color: #fff;
+}
+
+#outlineView .empty {
+  color: #999;
+  font-size: 13px;
+  padding: 4px;
+}
+
+#viewerWrap {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+
+/* PDFViewer's constructor rejects any container that is not absolutely positioned. */
+#viewerContainer {
+  position: absolute;
+  inset: 0;
   overflow: auto;
   background: #525659;
-  position: relative;
+}
+
+#printContainer {
+  display: none;
+}
+
+@media print {
+  body > *:not(#printContainer) {
+    display: none !important;
+  }
+
+  #printContainer {
+    display: block;
+  }
+
+  #printContainer canvas {
+    display: block;
+    page-break-after: always;
+  }
 }
