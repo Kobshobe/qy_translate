@@ -1,7 +1,7 @@
 <template>
   <div class="fail-overlay" @click="baseHook.T.fail.hide">
     <div class="fail-card" @click.stop="">
-      <div class="fail-title">{{ failTitleMsg }}</div>
+      <div class="fail-title">{{ titleMsg }}</div>
       <div class="fail-engine-list">
         <template v-for="group in engineGroups" :key="group.code">
           <div class="fail-group-label">{{ group.label }}</div>
@@ -35,7 +35,12 @@ import type { IBaseHook } from "@/interface/trans";
 const baseHook = inject("baseHook") as IBaseHook;
 
 const failTitleMsg = chrome.i18n.getMessage("__transFailed__");
+const selectEngineMsg = chrome.i18n.getMessage("__selectEngine__");
 const persistMsg = chrome.i18n.getMessage("__setAsDefaultEngine__");
+
+const titleMsg = computed(() =>
+  baseHook.T.fail.mode === 'picker' ? selectEngineMsg : failTitleMsg
+);
 
 const engineGroups = ref<EngineGroup[]>([])
 

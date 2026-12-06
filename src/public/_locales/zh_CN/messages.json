@@ -326,6 +326,9 @@
     "__transFailed__": {
         "message": "翻译失败，请重试"
     },
+    "__selectEngine__": {
+        "message": "选择翻译引擎"
+    },
     
     
     "__setAsDefaultEngine__": {

@@ -180,19 +180,16 @@ export function bgInit() {
     })
 }
 
-export async function openPDFReader(scene: "option" | "actionMenu" | "openLink", link: string = '') {
+export async function openPDFReader(scene: "option" | "actionMenu" | "openLink" | "popup", link: string = '') {
     let url = chrome.runtime.getURL("pdf-viewer.html")
     let openType = "none"
-    if (scene === 'actionMenu') {
+    if (scene === 'actionMenu' || scene === 'popup') {
         link = await getCurrentTabUrl()
     }
-    const len = link.length
 
-    if (len > 4) {
-        if (scene === 'openLink') {
-            url = url + "?url=" + link
-        } else if (link.substr(len - 4) === ".pdf") {
-            url = url + "?url=" + link
+    if (link.length > 4) {
+        if (scene === 'openLink' || isPdfUrl(link)) {
+            url = url + "?url=" + encodeURIComponent(link)
         }
         const s = link.split('://')
         if (s.length > 1) {
@@ -207,6 +204,14 @@ export async function openPDFReader(scene: "option" | "actionMenu" | "openLink",
     }
 
     eventToGoogle({ name: "open_pdf_reader", params: { scene, openType } })
+}
+
+function isPdfUrl(link: string): boolean {
+    try {
+        return new URL(link).pathname.toLowerCase().endsWith('.pdf')
+    } catch {
+        return false
+    }
 }
 
 function getCurrentTabUrl(): Promise<string> {

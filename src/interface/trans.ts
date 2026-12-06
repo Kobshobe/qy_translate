@@ -110,6 +110,7 @@ export interface ITranslatorHook {
         info: ITransMsg | null
         engine: ITransEngine
         persist: boolean
+        mode: 'retry' | 'picker'
         hide(): void
         choose(): void
     }

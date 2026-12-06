@@ -49,8 +49,7 @@ export function getTransEngineIcon(engine:string) :string {
     case 'bing__common':
       return 'bing_engine'
     default:
-      if (engine?.startsWith('llm__')) return 'icon-gengduo1'
-      return 'icon-gengduo1'
+      return 'default_engine'
   }
 }
 

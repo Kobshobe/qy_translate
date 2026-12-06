@@ -30,26 +30,34 @@ export function createTransFlow(hook: ITranslatorHook) {
             info: null as ITransMsg | null,
             engine: '' as ITranslatorHook['fail']['engine'],
             persist: false,
+            mode: 'retry' as 'retry' | 'picker',
             hide() {
                 hook.fail.show = false
                 hook.fail.info = null
                 hook.fail.engine = ''
+                hook.fail.mode = 'retry'
             },
             choose() {
-                if (!hook.fail.info || !hook.fail.engine) return
+                if (!hook.fail.engine) return
                 const engine = hook.fail.engine
-                const info = { ...hook.fail.info }
+                const info = hook.fail.info ? { ...hook.fail.info } : null
+                const isPicker = hook.fail.mode === 'picker'
+                const persist = hook.fail.persist
                 hook.fail.hide()
                 if (engine === '__add_more__') {
                     hook.base.openOptionsPage('resultOption')
                     return
                 }
-                if (hook.fail.persist) {
-                    chrome.storage.sync.set({ transEngine: engine })
+                if (isPicker || persist) {
                     hook.base.C.transEngine = engine
                 }
+                if (persist) {
+                    chrome.storage.sync.set({ transEngine: engine })
+                }
                 hook.options.engine = engine
-                reTransFailed(info)
+                if (!isPicker && info) {
+                    reTransFailed(info)
+                }
             }
         },
         handleWebErr(context: Context) {
@@ -85,6 +93,7 @@ export function createTransFlow(hook: ITranslatorHook) {
                             findStatus: context.req.findStatus || 'reLoading',
                             retried: true
                         }
+                        hook.fail.mode = 'retry'
                         hook.fail.show = true
                         return
                 }

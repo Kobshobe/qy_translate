@@ -35,6 +35,25 @@
           :iconSize=16
           @click="baseHook.E.pasteAndTrans"
         />
+        <div class="editing-extra">
+          <IconBtn
+            :type="engineIconType || engineIcon"
+            :iconSize=18
+            @click="openEnginePicker"
+          />
+          <IconBtn
+            type="icon-shezhi"
+            color="#AAAAAA"
+            :iconSize=18
+            @click="openOptions"
+          />
+          <IconBtn
+            type="icon-pdf"
+            color="#AAAAAA"
+            :iconSize=22
+            @click="openPdfReader"
+          />
+        </div>
       </div>
     </div>
     <div class="editing-tool-bar">
@@ -75,19 +94,52 @@ import {
   defineComponent,
   inject,
   onMounted,
-  ref
+  ref,
+  watch
 } from "vue";
 import IconBtn from "../base/IconBtn.vue";
 import Loading from "../base/Loading.vue";
 import LangController from "./LangController.vue";
+import { openPDFReader } from "@/utils/chromeApi";
+import { transHook } from "@/hook/translatorHook";
+import { getTransEngineIcon, getLLMProviderIconType } from "@/translator/trans_base";
 import type { IBaseHook} from '@/interface/trans';
 
 const baseHook = inject("baseHook") as IBaseHook;
 const editorDOM = ref<any | null>(null);
 
+const engineIcon = ref(getTransEngineIcon(baseHook.C.transEngine ?? ''))
+const engineIconType = ref('')
+async function refreshEngineIcon() {
+  const engine = baseHook.C.transEngine ?? ''
+  engineIcon.value = getTransEngineIcon(engine)
+  engineIconType.value = ''
+  if (engine.startsWith('llm__')) {
+    engineIconType.value = await getLLMProviderIconType(engine)
+  }
+}
+watch(() => baseHook.C.transEngine, refreshEngineIcon, { immediate: true })
+
 function clear() {
   baseHook.E.clear()
   editorDOM.value.focus()
+}
+
+function openOptions() {
+  baseHook.openOptionsPage('popup')
+}
+
+function openPdfReader() {
+  openPDFReader('popup')
+}
+
+function openEnginePicker() {
+  if (!baseHook.T) {
+    baseHook.T = transHook(baseHook)
+  }
+  baseHook.T.fail.mode = 'picker'
+  baseHook.T.fail.engine = (baseHook.C.transEngine ?? '') as typeof baseHook.T.fail.engine
+  baseHook.T.fail.show = true
 }
 
 onMounted(() => {
@@ -139,6 +191,25 @@ defineComponent({name: "TransEditor"})
       height: 40px;
       flex-shrink: 0;
       padding-top: 12px;
+      z-index: 5;
+      .editing-extra {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding-top: 2px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+    }
+    .editing-clear:hover .editing-extra {
+      opacity: 1;
+      pointer-events: auto;
     }
   }
   .editing-tool-bar {

@@ -326,6 +326,9 @@
     "__transFailed__": {
         "message": "Échec de la traduction, veuillez réessayer"
     },
+    "__selectEngine__": {
+        "message": "Choisir le moteur de traduction"
+    },
     
     
     "__setAsDefaultEngine__": {
