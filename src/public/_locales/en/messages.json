@@ -1,10 +1,10 @@
 {
     "extName": {
-        "message": "QY Translate - AI Translation|PDF Translation|LLM Translation",
+        "message": "QY Translate - No-Login AI Translator | PDF",
         "description": "ext_name"
     },
     "extDesc": {
-        "message": "QY Translate: free PDF & text translation plugin, LLM API (OpenAI, Deepseek etc.), collection management & language learning"
+        "message": "QY Translate: a no-login, no-subscription AI translator - bring your own LLM API key, select-to-translate, PDF and bilingual web page translation. Open source and free."
     },
     "title": {
         "message": "QY Translate"

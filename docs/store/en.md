@@ -1,21 +1,24 @@
 ### Summary in the software package
 
-Translate selected text, integrated with large model API translation, providing collection management and language learning
+No-login, no-subscription AI translator: bring your own LLM API key, with select-to-translate, bilingual web pages and built-in PDF translation. Open source and free.
 
 ### Explanation
 
-Integrated with large model API translation, more intelligent and accurate, supports OpenAI, DeepSeek, Claude, Qwen, MiniMax and other models.
+QY Translate: a no-login, no-subscription AI translator.
 
-Bilingual web page translation: supports bilingual and target-only display modes, with multiple translation styles.
+No sign-up, no account, no subscription - install and go. Bring your own LLM API key (stored locally only) and your text goes straight to the provider you choose. Open source and free.
 
-Provide two models of professional and minimalist intelligence, can be configured according to requirements
+Features
+- Select-to-translate: translate on selection, or open the translation popup from the context menu or shortcut (Command+K on Mac / Alt+K on Windows)
+- Bilingual web page translation: bilingual or translated-only display modes, with multiple translation styles
+- Bring your own LLM: DeepSeek, OpenAI, Claude, Kimi, MiniMax, GLM, Qwen and more, or any OpenAI-compatible endpoint; customize API URL, model and prompt
+- Built-in PDF reader: open and translate PDF documents right in the browser, no extra tools needed
+- Two interaction modes: Simple and Professional, switch as you like
+- Dark mode
+- Collections: save words and sentences you translate locally
 
-Built-in PDF reader for translation for PDF documents
+Privacy & open source
+- No account needed; your API key stays on your device
+- Open source and free: https://github.com/Kobshobe/qy_translate
 
-Support night dark theme mode
-
-Shortcut: Mac (Command + K), Windows and other (Alt + K)
-
-Note: Please refresh the open page after installation.
-
-Open source, more info: https://github.com/Kobshobe/qy_translate
+Tip: refresh pages that were already open before installing.

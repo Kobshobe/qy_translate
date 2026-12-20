@@ -1,10 +1,10 @@
 {
     "extName": {
-        "message": "QY Translate - Traduction IA|Traduction PDF|Grand modèle",
+        "message": "QY Translate - Traduction IA sans compte | PDF",
         "description": "ext_name"
     },
     "extDesc": {
-        "message": "QY Translate: extension gratuite, traduction PDF, texte, IA (OpenAI, Deepseek), gestion des collections & apprentissage des langues"
+        "message": "QY Translate : traducteur IA sans compte ni abonnement - votre propre clé API LLM, traduction de sélection, PDF et pages web bilingues. Open source et gratuit."
     },
     "title": {
         "message": "QY Translate"

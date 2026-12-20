@@ -1,10 +1,10 @@
 {
     "extName": {
-        "message": "轻氧翻译 - AI双语网页翻译|PDF翻译|大模型翻译",
+        "message": "轻氧翻译 - 免登录AI翻译｜自带API Key｜双语网页与PDF翻译",
         "description": "ext_name"
     },
     "extDesc": {
-        "message": "轻氧翻译, 免费翻译插件, 支持PDF翻译, 双语网页翻译, 划词翻译, 大模型 API 翻译(OpenAI, Deepseek等), 提供收藏管理及语言学习"
+        "message": "轻氧翻译，免登录免订阅的 AI 翻译插件：支持自带大模型 API Key、划词翻译、PDF 翻译、双语网页翻译，开源免费。"
     },
     "title": {
         "message": "轻氧翻译"
