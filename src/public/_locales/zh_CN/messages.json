@@ -81,6 +81,12 @@
     "copyShareLink": {
         "message": "分享链接已复制"
     },
+    "__reviewTooltip__": {
+        "message": "喜欢就留个好评"
+    },
+    "__reviewToast__": {
+        "message": "感谢支持！在商店页点一下“添加评论”即可"
+    },
     
 
     "__noSupportLang__": {

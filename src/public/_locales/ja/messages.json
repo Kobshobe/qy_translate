@@ -81,6 +81,12 @@
     "copyShareLink": {
         "message": "共有リンクをコピーしました"
     },
+    "__reviewTooltip__": {
+        "message": "気に入ったらレビューをお願いします"
+    },
+    "__reviewToast__": {
+        "message": "ありがとうございます！ストアページで「レビューを追加」をクリックしてください。"
+    },
 
 
     "__noSupportLang__": {

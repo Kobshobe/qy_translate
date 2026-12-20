@@ -43,6 +43,14 @@
     >
       <SvgIcon type="icon-fankui" :size="12" color="currentColor" />
     </button>
+    <button
+      class="qyt-fb-review"
+      :title="reviewTitle"
+      @click.stop="openReview"
+    >
+      <SvgIcon type="icon-star" :size="12" color="currentColor" />
+    </button>
+    <span v-if="reviewToastShow" class="qyt-fb-review-toast" role="status">{{ reviewToastText }}</span>
     </div>
   </ThemeElement>
 </template>
@@ -53,6 +61,7 @@ import { PageTransEngine } from '../pageTrans/pageTransEngine'
 import ThemeElement from '@/components/base/ThemeElement.vue'
 import SvgIcon from '@/components/base/SvgIcon.vue'
 import { eventToGoogle } from '@/utils/analytics'
+import { openReviewPage } from '@/utils/review'
 
 /* ============================================================
    Engine
@@ -115,6 +124,10 @@ const showFinishBadge = computed(() => engineStatus.value === 'translated')
 
 const settingsTitle = chrome.i18n.getMessage('__options__')
 const feedbackTitle = chrome.i18n.getMessage('contactUs')
+const reviewTitle = chrome.i18n.getMessage('__reviewTooltip__')
+const reviewToastText = chrome.i18n.getMessage('__reviewToast__')
+const reviewToastShow = ref(false)
+let reviewToastTimer: ReturnType<typeof setTimeout> | undefined
 
 /* ============================================================
    Initialization
@@ -185,6 +198,7 @@ onMounted(async () => {
 })
 
 onUnmounted(() => {
+  clearTimeout(reviewToastTimer)
   chrome.storage.onChanged.removeListener(storageChangeHandler)
   document.removeEventListener('fullscreenchange', onFullscreenChange)
   document.removeEventListener('webkitfullscreenchange', onFullscreenChange)
@@ -253,6 +267,18 @@ function openFeedback(): void {
     name: 'toFeedback',
     params: { locale: chrome.i18n.getMessage('@@ui_locale') },
   })
+}
+
+/* ============================================================
+   Review button
+   ============================================================ */
+function openReview(): void {
+  openReviewPage('floating_ball')
+  reviewToastShow.value = true
+  clearTimeout(reviewToastTimer)
+  reviewToastTimer = setTimeout(() => {
+    reviewToastShow.value = false
+  }, 4000)
 }
 
 /* ============================================================
@@ -433,7 +459,8 @@ function snapToSide(): void {
 }
 
 .qyt-fb-settings,
-.qyt-fb-feedback {
+.qyt-fb-feedback,
+.qyt-fb-review {
   all: initial;
   position: absolute;
   left: 50%;
@@ -472,13 +499,17 @@ function snapToSide(): void {
   }
 }
 
-/* Settings: 6px below the ball; Feedback: 6px below the settings button */
+/* Settings: 6px below the ball; Feedback: 6px below settings; Review: 6px below feedback */
 .qyt-fb-settings {
   top: calc(100% + 6px);
 }
 
 .qyt-fb-feedback {
   top: calc(100% + 34px);
+}
+
+.qyt-fb-review {
+  top: calc(100% + 62px);
 }
 
 .qyt-fb-tip {
@@ -501,13 +532,42 @@ function snapToSide(): void {
 }
 
 #qyt-floating-ball:hover .qyt-fb-settings,
-#qyt-floating-ball:hover .qyt-fb-feedback {
+#qyt-floating-ball:hover .qyt-fb-feedback,
+#qyt-floating-ball:hover .qyt-fb-review {
   opacity: 1;
+}
+
+.qyt-fb-review-toast {
+  all: initial;
+  position: absolute;
+  bottom: calc(100% + 36px);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 200px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+  white-space: normal;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#qyt-floating-ball.qyt-fb-right .qyt-fb-review-toast {
+  right: 0;
+}
+
+#qyt-floating-ball.qyt-fb-left .qyt-fb-review-toast {
+  left: 0;
 }
 
 #qyt-floating-ball.qyt-fb-dragging {
   .qyt-fb-settings,
   .qyt-fb-feedback,
+  .qyt-fb-review,
   .qyt-fb-tip {
     opacity: 0 !important;
   }
