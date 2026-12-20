@@ -1,10 +1,10 @@
 {
     "extName": {
-        "message": "輕氧翻譯 - AI雙語網頁翻譯|PDF翻譯|大模型翻譯",
+        "message": "輕氧翻譯 - 免登入AI翻譯｜自帶API Key｜雙語網頁與PDF翻譯",
         "description": "ext_name"
     },
     "extDesc": {
-        "message": "輕氧翻譯, 免費翻譯插件, 支援PDF翻譯、雙語網頁翻譯、劃詞翻譯、大模型 API 翻譯(OpenAI、Deepseek等),提供收藏管理及語言學習"
+        "message": "輕氧翻譯，免登入免訂閱的 AI 翻譯擴充功能：支援自帶大模型 API Key、劃詞翻譯、PDF 翻譯、雙語網頁翻譯，開源免費。"
     },
     "title": {
         "message": "輕氧翻譯"

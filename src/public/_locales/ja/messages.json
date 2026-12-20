@@ -1,10 +1,10 @@
 {
     "extName": {
-        "message": "QY Translate - AI翻訳|PDF翻訳|大規模モデル翻訳",
+        "message": "QY Translate - ログイン不要AI翻訳｜APIキー｜PDF翻訳",
         "description": "ext_name"
     },
     "extDesc": {
-        "message": "QY Translate、無料翻訳プラグイン、PDF翻訳、テキスト選択翻訳、大規模モデルAPI翻訳（OpenAI、Deepseek等）に対応、コレクション管理と言語学習を提供"
+        "message": "QY Translate、ログイン不要・サブスク不要のAI翻訳プラグイン。大規模モデルのAPIキーを持ち込みで、選択範囲翻訳・PDF翻訳・バイリンガルWebページ翻訳に対応。オープンソース。"
     },
     "title": {
         "message": "QY Translate"

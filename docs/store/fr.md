@@ -1,21 +1,24 @@
 ### Summary in the software package
 
-Traduisez le texte sélectionné, intégré avec la traduction par API de grands modèles de langage, offrant la gestion des collections et l'apprentissage des langues
+Traducteur IA sans compte ni abonnement : utilisez votre propre clé API de LLM, traduction de sélection, pages web bilingues et traduction PDF intégrée. Open source et gratuit.
 
 ### Explanation
 
-Intégré avec la traduction par API de grands modèles de langage, plus intelligent et précis, prend en charge OpenAI, DeepSeek, Claude, Qwen, MiniMax et d'autres modèles.
+QY Translate : un traducteur IA sans compte ni abonnement.
 
-Traduction bilingue de page web : prend en charge les modes d'affichage bilingue et traduction seule, avec plusieurs styles de traduction.
+Pas d'inscription, pas de connexion, pas d'abonnement : installez et utilisez. Apportez votre propre clé API de LLM (stockée uniquement en local) et vos textes partent directement chez le fournisseur que vous choisissez. Open source et gratuit.
 
-Offre deux modes d'interaction : professionnel et minimaliste intelligent, configurables selon les besoins.
+Fonctionnalités
+- Traduction de sélection : traduisez en sélectionnant du texte, ou ouvrez la fenêtre de traduction via le menu contextuel ou le raccourci (⌘K sur Mac / Alt+K sur Windows)
+- Traduction bilingue de pages web : affichage bilingue ou traduction seule, avec plusieurs styles de traduction
+- Votre propre LLM : DeepSeek, OpenAI, Claude, Kimi, MiniMax, GLM, Qwen, ou tout point de terminaison compatible OpenAI ; URL d'API, modèle et prompt personnalisables
+- Lecteur PDF intégré : ouvrez et traduisez des documents PDF directement dans le navigateur, sans outil supplémentaire
+- Deux modes d'interaction : Simple et Professionnel, à basculer à volonté
+- Mode sombre
+- Collections : enregistrez localement les mots et phrases traduits
 
-Lecteur PDF intégré pour la traduction de documents PDF.
+Confidentialité et open source
+- Aucun compte requis ; votre clé API reste sur votre appareil
+- Open source et gratuit : https://github.com/Kobshobe/qy_translate
 
-Prend en charge le mode sombre nocturne.
-
-Raccourci : Mac (Commande + K), Windows et autres (Alt + K)
-
-Remarque : veuillez actualiser la page ouverte après l'installation.
-
-Open source, plus d'informations : https://github.com/Kobshobe/qy_translate
+Remarque : actualisez les pages déjà ouvertes après l'installation.
