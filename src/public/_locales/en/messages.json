@@ -4,7 +4,7 @@
         "description": "ext_name"
     },
     "extDesc": {
-        "message": "QY Translate: a no-login, no-subscription AI translator - bring your own LLM API key, select-to-translate, PDF and bilingual web page translation. Open source and free."
+        "message": "QY Translate: no-login, no-subscription AI translator. Bring your own LLM API key; select, PDF and bilingual page translation."
     },
     "title": {
         "message": "QY Translate"
