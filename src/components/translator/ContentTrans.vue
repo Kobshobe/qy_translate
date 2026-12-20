@@ -123,24 +123,17 @@ watchEffect(() => {
 
 //show or close translator
 onMounted(() => {
-  document.addEventListener("mouseup", (e: any) => {
+  document.addEventListener("mouseup", (e) => {
+    // Events from the injected shadow root expose its host as the document-level target.
+    const path = e.composedPath();
     if (resultDOM.value) {
-      let out = true;
-      e.composedPath().some((elm: any) => {
-        if (typeof elm.className === "string") {
-          if (elm.className.indexOf("xx-select__popper") !== -1) {
-            out = false;
-            return true;
-          }
-        }
-      });
-      if (!out) return;
+      if (path.some((elm) => elm instanceof Element && elm.classList.contains("xx-select__popper"))) return;
 
-      if (!resultDOM.value.contains(e.target)) {
+      if (!path.includes(resultDOM.value)) {
         baseHook.setNoneStatus(true)
       }
     } else if (transLoadingDOM.value) {
-      if (!transLoadingDOM.value.contains(e.target)) {
+      if (!path.includes(transLoadingDOM.value)) {
         baseHook.setNoneStatus()
       }
     }
