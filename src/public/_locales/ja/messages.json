@@ -62,9 +62,6 @@
     "collManager": {
         "message": "コレクション管理:"
     },
-    "weChatCollMana": {
-        "message": "WeChatでQRコードをスキャンして管理"
-    },
 
     "PDFViewer": {
         "message": "PDFビューア"
@@ -303,9 +300,6 @@
     },
     "__default__": {
         "message": "デフォルト"
-    },
-    "__qyMiniProgram__": {
-        "message": "QY Translate WeChatミニプログラム"
     },
     "__defaultLang__": {
         "message": "デフォルトの翻訳言語"

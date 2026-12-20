@@ -62,9 +62,6 @@
     "collManager": {
         "message": "Gestion des collections :"
     },
-    "weChatCollMana": {
-        "message": "Scannez le QR code avec WeChat pour gérer"
-    },
 
     "PDFViewer": {
         "message": "Lecteur PDF"
@@ -303,9 +300,6 @@
     },
     "__default__": {
         "message": "Par défaut"
-    },
-    "__qyMiniProgram__": {
-        "message": "Mini-programme WeChat QY Translate"
     },
     "__defaultLang__": {
         "message": "Langue de traduction par défaut"
