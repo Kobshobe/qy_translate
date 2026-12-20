@@ -57,11 +57,9 @@ If the current page is browsing a `.pdf` file, the system will automatically typ
 
 ![collection](../images/collection.png)
 
-Provide desktop and WeChat mini-app collection management.
+Manage your collections locally in the browser, with groups for organizing saved sentences.
 
 After collecting a long sentence, you can make key marks for the words in the sentence.
-
-tips: Long sentences have richer scenes and can better use the listening training provided by the app.
 
 ### Other Options
 

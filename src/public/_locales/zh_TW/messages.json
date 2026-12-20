@@ -62,9 +62,6 @@
     "collManager": {
         "message": "收藏管理:"
     },
-    "weChatCollMana": {
-        "message": "微信掃碼使用小程序管理"
-    },
 
     "PDFViewer": {
         "message": "PDF閱讀器"
@@ -297,9 +294,6 @@
     },
     "__default__": {
         "message": "默認"
-    },
-    "__qyMiniProgram__": {
-        "message": "輕氧翻譯微信小程序"
     },
     "__defaultLang__": {
         "message": "默認翻譯語言"
