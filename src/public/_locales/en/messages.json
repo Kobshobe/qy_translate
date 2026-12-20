@@ -81,6 +81,12 @@
     "copyShareLink": {
         "message": "Sharing links have been copied"
     },
+    "__reviewTooltip__": {
+        "message": "Enjoying it? Leave a review"
+    },
+    "__reviewToast__": {
+        "message": "Thanks for your support! Click \"Add a review\" on the store page."
+    },
 
 
     "__noSupportLang__": {

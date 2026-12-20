@@ -81,6 +81,12 @@
     "copyShareLink": {
         "message": "Le lien de partage a été copié"
     },
+    "__reviewTooltip__": {
+        "message": "Vous aimez ? Laissez un avis"
+    },
+    "__reviewToast__": {
+        "message": "Merci pour votre soutien ! Cliquez sur « Ajouter un avis » sur la page du store."
+    },
 
 
     "__noSupportLang__": {

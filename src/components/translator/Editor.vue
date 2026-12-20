@@ -48,10 +48,11 @@
             @click="openOptions"
           />
           <IconBtn
-            type="icon-pdf"
+            type="icon-star"
             color="#AAAAAA"
-            :iconSize=22
-            @click="openPdfReader"
+            :iconSize=18
+            :title="reviewTooltip"
+            @click="openReview"
           />
         </div>
       </div>
@@ -100,7 +101,7 @@ import {
 import IconBtn from "../base/IconBtn.vue";
 import Loading from "../base/Loading.vue";
 import LangController from "./LangController.vue";
-import { openPDFReader } from "@/utils/chromeApi";
+import { openReviewPage } from "@/utils/review";
 import { transHook } from "@/hook/translatorHook";
 import { getTransEngineIcon, getLLMProviderIconType } from "@/translator/trans_base";
 import type { IBaseHook} from '@/interface/trans';
@@ -129,8 +130,9 @@ function openOptions() {
   baseHook.openOptionsPage('popup')
 }
 
-function openPdfReader() {
-  openPDFReader('popup')
+function openReview() {
+  baseHook.toast.showToast({ type: 'i18n', message: '__reviewToast__', duration: 4000 })
+  openReviewPage('popup')
 }
 
 function openEnginePicker() {
@@ -148,6 +150,7 @@ onMounted(() => {
 
 const enterTextMsg = chrome.i18n.getMessage("enterText");
 const treadWordMsg = chrome.i18n.getMessage("treadWord");
+const reviewTooltip = chrome.i18n.getMessage("__reviewTooltip__");
 
 defineComponent({name: "TransEditor"})
 </script>
