@@ -48,7 +48,7 @@
       :title="reviewTitle"
       @click.stop="openReview"
     >
-      <SvgIcon type="icon-star" :size="12" color="currentColor" />
+      <SvgIcon type="icon-thumbup" :size="12" color="currentColor" />
     </button>
     <span v-if="reviewToastShow" class="qyt-fb-review-toast" role="status">{{ reviewToastText }}</span>
     </div>

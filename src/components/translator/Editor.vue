@@ -48,7 +48,7 @@
             @click="openOptions"
           />
           <IconBtn
-            type="icon-star"
+            type="icon-thumbup"
             color="#AAAAAA"
             :iconSize=18
             :title="reviewTooltip"
@@ -131,7 +131,7 @@ function openOptions() {
 }
 
 function openReview() {
-  baseHook.toast.showToast({ type: 'i18n', message: '__reviewToast__', duration: 4000 })
+  // No toast here: the popup closes as soon as the store tab opens.
   openReviewPage('popup')
 }
 

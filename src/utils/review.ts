@@ -1,7 +1,8 @@
 import { eventToGoogle } from '@/utils/analytics'
 
+// The /reviews path lands directly on the store's reviews tab.
 export const CHROME_REVIEW_URL =
-    'https://chromewebstore.google.com/detail/fjldhjdclpmehigldnbgbllchcjdgccc'
+    'https://chromewebstore.google.com/detail/fjldhjdclpmehigldnbgbllchcjdgccc/reviews'
 export const EDGE_REVIEW_URL =
     'https://microsoftedge.microsoft.com/addons/detail/gldjnohpkhoipopkgkoepimoaoekhioo'
 
