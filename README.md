@@ -17,7 +17,7 @@ A minimalistic, efficient translation extension for Chrome.
 - Select-to-translate on any web page
 - Quick word query via popup or shortcut (`Alt + K` / `⌘ + K`)
 - Multiple translation engines (Baidu, Google, etc.)
-- AI large model translation (DeepSeek, OpenAI, Claude, MiniMax, GLM, Qwen, etc.) with custom API endpoints, models, and prompts
+- AI large model translation with custom API endpoints, models, and prompts
 - PDF translation support
 - Vocabulary collection
 

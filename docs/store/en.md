@@ -11,7 +11,7 @@ No sign-up, no account, no subscription - install and go. Bring your own LLM API
 Features
 - Select-to-translate: translate on selection, or open the translation popup from the context menu or shortcut (Command+K on Mac / Alt+K on Windows)
 - Bilingual web page translation: bilingual or translated-only display modes, with multiple translation styles
-- Bring your own LLM: DeepSeek, OpenAI, Claude, Kimi, MiniMax, GLM, Qwen and more, or any OpenAI-compatible endpoint; customize API URL, model and prompt
+- Bring your own LLM: connect to an OpenAI-compatible endpoint and customize the API URL, model and prompt
 - Built-in PDF reader: open and translate PDF documents right in the browser, no extra tools needed
 - Two interaction modes: Simple and Professional, switch as you like
 - Dark mode

@@ -11,7 +11,7 @@ Pas d'inscription, pas de connexion, pas d'abonnement : installez et utilisez. A
 Fonctionnalités
 - Traduction de sélection : traduisez en sélectionnant du texte, ou ouvrez la fenêtre de traduction via le menu contextuel ou le raccourci (⌘K sur Mac / Alt+K sur Windows)
 - Traduction bilingue de pages web : affichage bilingue ou traduction seule, avec plusieurs styles de traduction
-- Votre propre LLM : DeepSeek, OpenAI, Claude, Kimi, MiniMax, GLM, Qwen, ou tout point de terminaison compatible OpenAI ; URL d'API, modèle et prompt personnalisables
+- Votre propre LLM : connectez-vous à un point de terminaison compatible OpenAI et personnalisez l'URL de l'API, le modèle et le prompt
 - Lecteur PDF intégré : ouvrez et traduisez des documents PDF directement dans le navigateur, sans outil supplémentaire
 - Deux modes d'interaction : Simple et Professionnel, à basculer à volonté
 - Mode sombre
