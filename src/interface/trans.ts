@@ -1,4 +1,4 @@
-import type { ThinkingLevel } from '@earendil-works/pi-ai'
+import type { ModelThinkingLevel } from '@earendil-works/pi-ai'
 import {type Ref} from 'vue'
 import { Context,type IDialogMsg,type IToastMsg } from '@/api/context'
 
@@ -137,7 +137,7 @@ export interface ILLMConfig {
     apiKey: string
     model: string
     customPrompt?: string
-    reasoning?: ThinkingLevel
+    reasoning?: ModelThinkingLevel
     provider?: string
 }
 

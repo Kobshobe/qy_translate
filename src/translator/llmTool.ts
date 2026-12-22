@@ -48,7 +48,7 @@ export async function requestLLMTranslation(
     tools: [translationTool],
   }, {
     apiKey: config.apiKey,
-    reasoning,
+    reasoning: reasoning === 'off' ? undefined : reasoning,
     maxTokens: Math.min(model.maxTokens, 8192),
     maxRetries: 0,
     signal: AbortSignal.timeout(60_000),

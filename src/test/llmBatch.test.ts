@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { apiWrap } from '@/utils/apiWithPort'
 import { BATCH_SEP } from '@/translator/batch'
-import { getCatalogModels, llmProviders, resolveLLMModel } from '@/translator/llmProviders'
+import { getCatalogModels, getLLMReasoningLevels, llmProviders, resolveLLMModel } from '@/translator/llmProviders'
 import { requestLLMTranslation } from '@/translator/llmTool'
 
 const savedConfig = {
@@ -61,6 +61,28 @@ describe('pi-ai catalog and saved endpoints', () => {
 })
 
 describe('LLM translation tool', () => {
+  const qwenConfig = { ...savedConfig, provider: 'qwen-token-plan', model: 'qwen3.6-flash' }
+
+  it('only offers Off for reasoning models that support it', () => {
+    expect(getLLMReasoningLevels(resolveLLMModel(savedConfig))).toEqual([])
+    expect(getLLMReasoningLevels(resolveLLMModel({ ...qwenConfig, apiUrl: undefined }))).toContain('off')
+    expect(getLLMReasoningLevels(resolveLLMModel({ ...qwenConfig, apiUrl: undefined, model: 'glm-5.2' })))
+      .not.toContain('off')
+  })
+
+  it.each([undefined, 'off', 'low'] as const)('maps Qwen thinking to the streaming request for %s', async reasoning => {
+    const config = {
+      ...qwenConfig,
+      apiUrl: 'https://token-plan.maas.qwencloudapi.com/compatible-mode/v1',
+      reasoning,
+    }
+    const fetch = mockCompletion(toolCall(['Bonjour']))
+    await expect(requestLLMTranslation(config, ['Hello'], 'English', 'French')).resolves.toEqual(['Bonjour'])
+    const body = JSON.parse(fetch.mock.calls[0][1]?.body as string)
+    expect(body.stream).toBe(true)
+    expect(body.enable_thinking).toBe(reasoning === undefined ? undefined : reasoning === 'low')
+  })
+
   it.each([
     [undefined, 'openai-completions', { reasoning_effort: 'low' }],
     ['https://api.deepseek.com/anthropic/v1', 'anthropic-messages', { output_config: { effort: 'low' } }],

@@ -425,6 +425,9 @@
     "__llmReasoning_default__": {
         "message": "Default"
     },
+    "__llmReasoning_off__": {
+        "message": "Off"
+    },
     "__llmReasoning_minimal__": {
         "message": "Minimal"
     },

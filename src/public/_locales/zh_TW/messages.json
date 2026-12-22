@@ -425,6 +425,9 @@
     "__llmReasoning_default__": {
         "message": "預設"
     },
+    "__llmReasoning_off__": {
+        "message": "關閉"
+    },
     "__llmReasoning_minimal__": {
         "message": "最低"
     },

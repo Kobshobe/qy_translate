@@ -1,4 +1,4 @@
-import type { Api, Model, ThinkingLevel } from '@earendil-works/pi-ai'
+import type { Api, Model, ModelThinkingLevel } from '@earendil-works/pi-ai'
 import { createProvider, getSupportedThinkingLevels } from '@earendil-works/pi-ai/models'
 import { anthropicMessagesApi } from '@earendil-works/pi-ai/api/anthropic-messages.lazy'
 import { openAICompletionsApi } from '@earendil-works/pi-ai/api/openai-completions.lazy'
@@ -40,8 +40,8 @@ llmModels.setProvider(createProvider({
   },
 }))
 
-export function getLLMReasoningLevels(model?: Model<Api>): ThinkingLevel[] {
-  return model ? getSupportedThinkingLevels(model).filter(level => level !== 'off') : []
+export function getLLMReasoningLevels(model?: Model<Api>): ModelThinkingLevel[] {
+  return model?.reasoning ? getSupportedThinkingLevels(model) : []
 }
 
 export function resolveLLMModel(config: ILLMConfig): Model<Api> | undefined {
