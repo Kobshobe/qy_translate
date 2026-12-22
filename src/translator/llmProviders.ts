@@ -1,5 +1,5 @@
-import type { Api, Model } from '@earendil-works/pi-ai'
-import { createProvider } from '@earendil-works/pi-ai/models'
+import type { Api, Model, ThinkingLevel } from '@earendil-works/pi-ai'
+import { createProvider, getSupportedThinkingLevels } from '@earendil-works/pi-ai/models'
 import { anthropicMessagesApi } from '@earendil-works/pi-ai/api/anthropic-messages.lazy'
 import { openAICompletionsApi } from '@earendil-works/pi-ai/api/openai-completions.lazy'
 import { builtinModels } from '@earendil-works/pi-ai/providers/all'
@@ -40,6 +40,10 @@ llmModels.setProvider(createProvider({
   },
 }))
 
+export function getLLMReasoningLevels(model?: Model<Api>): ThinkingLevel[] {
+  return model ? getSupportedThinkingLevels(model).filter(level => level !== 'off') : []
+}
+
 export function resolveLLMModel(config: ILLMConfig): Model<Api> | undefined {
   if (!config.apiUrl) {
     return config.provider ? llmModels.getModel(config.provider, config.model) : undefined
@@ -48,18 +52,33 @@ export function resolveLLMModel(config: ILLMConfig): Model<Api> | undefined {
   // Existing configurations keep their endpoint, model ID, and API protocol.
   const url = config.apiUrl.replace(/\/+$/, '')
   const isAnthropic = url.includes('anthropic')
+  const api = isAnthropic ? 'anthropic-messages' : 'openai-completions'
+  const baseUrl = isAnthropic ? url.replace(/\/v1(?:\/messages)?$/, '') : url
+  const catalogModel = llmModels.getModels().find(model =>
+    model.id === config.model && model.api === api &&
+    model.baseUrl.replace(/\/+$/, '') === baseUrl
+  )
+  const deepSeekAnthropic = baseUrl === 'https://api.deepseek.com/anthropic'
+    ? llmModels.getModel('deepseek', config.model)
+    : undefined
+  const reasoningCompat = config.reasoning
+    ? deepSeekAnthropic ? { forceAdaptiveThinking: true } : catalogModel?.compat
+    : undefined
+
   return {
     id: config.model,
     name: config.model,
     provider: CUSTOM_LLM_PROVIDER,
-    api: isAnthropic ? 'anthropic-messages' : 'openai-completions',
-    baseUrl: isAnthropic ? url.replace(/\/v1(?:\/messages)?$/, '') : url,
+    api,
+    baseUrl,
     input: ['text'],
-    reasoning: false,
+    reasoning: catalogModel?.reasoning ?? deepSeekAnthropic?.reasoning ?? false,
+    thinkingLevelMap: (catalogModel ?? deepSeekAnthropic)?.thinkingLevelMap,
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 131072,
     maxTokens: 8192,
-    compat: isAnthropic ? undefined : {
+    compat: isAnthropic ? reasoningCompat : {
+      ...reasoningCompat,
       supportsStore: false,
       maxTokensField: 'max_tokens',
       supportsUsageInStreaming: false,

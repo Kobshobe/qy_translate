@@ -419,6 +419,30 @@
     "__llmProvider__": {
         "message": "Fournisseur"
     },
+    "__llmReasoning__": {
+        "message": "Intensité du raisonnement"
+    },
+    "__llmReasoning_default__": {
+        "message": "Par défaut"
+    },
+    "__llmReasoning_minimal__": {
+        "message": "Minimale"
+    },
+    "__llmReasoning_low__": {
+        "message": "Faible"
+    },
+    "__llmReasoning_medium__": {
+        "message": "Moyenne"
+    },
+    "__llmReasoning_high__": {
+        "message": "Élevée"
+    },
+    "__llmReasoning_xhigh__": {
+        "message": "Très élevée"
+    },
+    "__llmReasoning_max__": {
+        "message": "Maximale"
+    },
     "__llmCustomEndpoint__": {
         "message": "Point de terminaison personnalisé"
     },

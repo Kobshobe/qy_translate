@@ -1,6 +1,6 @@
 import type { Tool } from '@earendil-works/pi-ai'
 import type { ILLMConfig } from '@/interface/trans'
-import { llmModels, resolveLLMModel } from './llmProviders'
+import { CUSTOM_LLM_PROVIDER, getLLMReasoningLevels, llmModels, resolveLLMModel } from './llmProviders'
 
 const translationTool: Tool = {
   name: 'submit_translation',
@@ -34,12 +34,21 @@ export async function requestLLMTranslation(
     `Call ${translationTool.name} with one translation per input segment, in order.`,
   ].filter(Boolean).join('\n')
 
-  const response = await llmModels.completeSimple(model, {
+  const reasoning = config.reasoning && getLLMReasoningLevels(model).includes(config.reasoning)
+    ? config.reasoning
+    : undefined
+  // Preserve the existing provider defaults for custom endpoints without an explicit level.
+  const requestModel = model.provider === CUSTOM_LLM_PROVIDER && !reasoning
+    ? { ...model, reasoning: false, compat: model.api === 'anthropic-messages' ? undefined : model.compat }
+    : model
+
+  const response = await llmModels.completeSimple(requestModel, {
     systemPrompt,
     messages: [{ role: 'user', content: JSON.stringify(segments), timestamp: Date.now() }],
     tools: [translationTool],
   }, {
     apiKey: config.apiKey,
+    reasoning,
     maxTokens: Math.min(model.maxTokens, 8192),
     maxRetries: 0,
     signal: AbortSignal.timeout(60_000),

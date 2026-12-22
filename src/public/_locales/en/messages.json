@@ -419,6 +419,30 @@
     "__llmProvider__": {
         "message": "Provider"
     },
+    "__llmReasoning__": {
+        "message": "Reasoning effort"
+    },
+    "__llmReasoning_default__": {
+        "message": "Default"
+    },
+    "__llmReasoning_minimal__": {
+        "message": "Minimal"
+    },
+    "__llmReasoning_low__": {
+        "message": "Low"
+    },
+    "__llmReasoning_medium__": {
+        "message": "Medium"
+    },
+    "__llmReasoning_high__": {
+        "message": "High"
+    },
+    "__llmReasoning_xhigh__": {
+        "message": "Extra high"
+    },
+    "__llmReasoning_max__": {
+        "message": "Maximum"
+    },
     "__llmCustomEndpoint__": {
         "message": "Custom endpoint"
     },

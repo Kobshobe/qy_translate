@@ -419,6 +419,30 @@
     "__llmProvider__": {
         "message": "模型供應商"
     },
+    "__llmReasoning__": {
+        "message": "推理強度"
+    },
+    "__llmReasoning_default__": {
+        "message": "預設"
+    },
+    "__llmReasoning_minimal__": {
+        "message": "最低"
+    },
+    "__llmReasoning_low__": {
+        "message": "低"
+    },
+    "__llmReasoning_medium__": {
+        "message": "中"
+    },
+    "__llmReasoning_high__": {
+        "message": "高"
+    },
+    "__llmReasoning_xhigh__": {
+        "message": "很高"
+    },
+    "__llmReasoning_max__": {
+        "message": "最高"
+    },
     "__llmCustomEndpoint__": {
         "message": "自訂端點"
     },

@@ -61,6 +61,18 @@ describe('pi-ai catalog and saved endpoints', () => {
 })
 
 describe('LLM translation tool', () => {
+  it.each([
+    [undefined, 'openai-completions', { reasoning_effort: 'low' }],
+    ['https://api.deepseek.com/anthropic/v1', 'anthropic-messages', { output_config: { effort: 'low' } }],
+  ] as const)('sends the selected reasoning effort through pi-ai for %s', async (apiUrl, api, expected) => {
+    const config = { ...savedConfig, provider: 'deepseek', apiUrl, model: 'deepseek-flash', reasoning: 'low' as const }
+    const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(new Response('{}', { status: 401 }))
+    vi.stubGlobal('fetch', fetch)
+    expect(resolveLLMModel(config)?.api).toBe(api)
+    await expect(requestLLMTranslation(config, ['Hello.'], 'English', 'Spanish')).rejects.toThrow()
+    expect(JSON.parse(fetch.mock.calls[0][1]?.body as string)).toMatchObject(expected)
+  })
+
   it('sends batch segments as an array and keeps translations in order', async () => {
     const fetch = mockCompletion(toolCall(['Bonjour', 'Au revoir']))
     const segments = ['Hello' + BATCH_SEP + ' there', 'Goodbye']

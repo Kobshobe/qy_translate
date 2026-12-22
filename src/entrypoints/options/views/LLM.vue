@@ -96,6 +96,23 @@
             <x-select-option v-for="model in currentModels" :key="model.id" :value="model.id" :label="modelLabel(model)" />
           </x-select>
         </div>
+        <div v-if="reasoningLevels.length" class="dialog-form__group">
+          <label class="dialog-label">{{ geti18nMsg('__llmReasoning__') }}</label>
+          <x-select
+            :key="reasoningLevels.join(',')"
+            :model-value="selectedReasoning || ''"
+            :placeholder="geti18nMsg('__llmReasoning__')"
+            @change="form.reasoning = $event || undefined"
+          >
+            <x-select-option value="" :label="geti18nMsg('__llmReasoning_default__')" />
+            <x-select-option
+              v-for="level in reasoningLevels"
+              :key="level"
+              :value="level"
+              :label="geti18nMsg(`__llmReasoning_${level}__`)"
+            />
+          </x-select>
+        </div>
         <div class="dialog-form__group">
           <label class="dialog-label">{{ geti18nMsg('__name__') }}</label>
           <x-input v-model="form.name" :placeholder="geti18nMsg('__namePlaceholder__')" />
@@ -136,7 +153,7 @@ import { XMessage } from '@/xxui/index'
 import { geti18nMsg } from '@/utils/share'
 import { eventToGoogle } from '@/utils/analytics'
 import { defaultTransEngine } from '@/config'
-import { CUSTOM_LLM_PROVIDER, getCatalogModels, llmProviders } from '@/translator/llmProviders'
+import { CUSTOM_LLM_PROVIDER, getCatalogModels, getLLMReasoningLevels, llmProviders, resolveLLMModel } from '@/translator/llmProviders'
 import { getLLMIcon } from '@/translator/llmIcons'
 import SvgIcon from '@/components/base/SvgIcon.vue'
 
@@ -150,6 +167,16 @@ const currentModels = computed(() => getCatalogModels(form.value.provider ?? '')
 const missingSavedModel = computed(() =>
   Boolean(form.value.model && !currentModels.value.some(model => model.id === form.value.model))
 )
+
+const reasoningLevels = computed(() => getLLMReasoningLevels(resolveLLMModel({
+  ...form.value,
+  apiUrl: form.value.apiUrl?.trim(),
+  model: form.value.model.trim(),
+})))
+const selectedReasoning = computed(() => {
+  const level = form.value.reasoning
+  return level && reasoningLevels.value.includes(level) ? level : undefined
+})
 
 function providerName(id?: string): string {
   return llmProviders.find(provider => provider.id === id)?.name ?? id ?? ''
@@ -168,6 +195,7 @@ function changeProvider(provider: string) {
   form.value.provider = provider
   form.value.model = ''
   form.value.apiUrl = ''
+  form.value.reasoning = undefined
   if (previousProvider) form.value.apiKey = ''
 }
 
@@ -212,6 +240,7 @@ function getFormConfig(requireName: boolean): ILLMConfig | undefined {
     apiKey: apiKey.trim(),
     model: model.trim(),
     ...(isCustom.value && apiUrl ? { apiUrl: apiUrl.trim() } : {}),
+    ...(selectedReasoning.value ? { reasoning: selectedReasoning.value } : {}),
     ...(customPrompt?.trim() ? { customPrompt: customPrompt.trim() } : {}),
   }
 }

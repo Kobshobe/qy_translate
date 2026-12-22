@@ -419,6 +419,30 @@
     "__llmProvider__": {
         "message": "プロバイダー"
     },
+    "__llmReasoning__": {
+        "message": "推論の強度"
+    },
+    "__llmReasoning_default__": {
+        "message": "既定"
+    },
+    "__llmReasoning_minimal__": {
+        "message": "最小"
+    },
+    "__llmReasoning_low__": {
+        "message": "低"
+    },
+    "__llmReasoning_medium__": {
+        "message": "中"
+    },
+    "__llmReasoning_high__": {
+        "message": "高"
+    },
+    "__llmReasoning_xhigh__": {
+        "message": "非常に高い"
+    },
+    "__llmReasoning_max__": {
+        "message": "最大"
+    },
     "__llmCustomEndpoint__": {
         "message": "カスタムエンドポイント"
     },
