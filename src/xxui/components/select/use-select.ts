@@ -97,6 +97,19 @@ export const useSelect = (props:any, emit:any, selectorRef:Ref<HTMLElement>) => 
         }
     }
 
+    watch(isShowPopper, (open, _, onCleanup) => {
+        if (!open) return
+
+        function closeOnAncestorScroll(event: Event) {
+            if (event.target instanceof Element && event.target.contains(selectorRef.value)) {
+                setShowPopper(false)
+            }
+        }
+
+        window.addEventListener('scroll', closeOnAncestorScroll, true)
+        onCleanup(() => window.removeEventListener('scroll', closeOnAncestorScroll, true))
+    })
+
     function matchesSearch(label?: string): boolean {
         const query = searchingText.value
         return !query || Boolean(label?.toLowerCase().includes(query))

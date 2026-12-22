@@ -75,11 +75,21 @@
       </div>
     </div>
 
-    <x-dialog v-model="dialogVisible" :title="isEditing ? geti18nMsg('__editLLM__') : geti18nMsg('__addLLM__')" width="540px">
+    <x-dialog
+      v-model="dialogVisible"
+      :title="isEditing ? geti18nMsg('__editLLM__') : geti18nMsg('__addLLM__')"
+      width="540px"
+      drawer
+    >
       <div class="dialog-form">
         <div class="dialog-form__group">
           <label class="dialog-label">{{ geti18nMsg('__llmProvider__') }}</label>
-          <x-select :model-value="form.provider" :placeholder="geti18nMsg('__llmProvider__')" @change="changeProvider">
+          <x-select
+            :model-value="form.provider"
+            :placeholder="geti18nMsg('__llmProvider__')"
+            popper-position="fixed"
+            @change="changeProvider"
+          >
             <x-select-option v-for="provider in llmProviders" :key="provider.id" :value="provider.id" :label="provider.name" />
             <x-select-option :value="CUSTOM_LLM_PROVIDER" :label="geti18nMsg('__llmCustomEndpoint__')" />
           </x-select>
@@ -91,7 +101,13 @@
         <div v-if="form.provider" class="dialog-form__group">
           <label class="dialog-label">{{ geti18nMsg('__modelName__') }}</label>
           <x-input v-if="isCustom" v-model="form.model" :placeholder="geti18nMsg('__modelPlaceholder__')" />
-          <x-select v-else :key="form.provider" v-model="form.model" :placeholder="geti18nMsg('__modelName__')">
+          <x-select
+            v-else
+            :key="form.provider"
+            v-model="form.model"
+            :placeholder="geti18nMsg('__modelName__')"
+            popper-position="fixed"
+          >
             <x-select-option v-if="missingSavedModel" :value="form.model" :label="form.model" />
             <x-select-option v-for="model in currentModels" :key="model.id" :value="model.id" :label="modelLabel(model)" />
           </x-select>
@@ -102,6 +118,7 @@
             :key="reasoningLevels.join(',')"
             :model-value="selectedReasoning || ''"
             :placeholder="geti18nMsg('__llmReasoning__')"
+            popper-position="fixed"
             @change="form.reasoning = $event || undefined"
           >
             <x-select-option value="" :label="geti18nMsg('__llmReasoning_default__')" />
@@ -138,7 +155,7 @@
             {{ geti18nMsg(testing ? '__testing__' : '__testConn__') }}
           </x-button>
           <x-button @click="dialogVisible = false">{{ geti18nMsg('__cancel__') }}</x-button>
-          <x-button type="primary" @click="saveItem">{{ geti18nMsg('__save__') }}</x-button>
+          <x-button type="primary" @click="saveItem">{{ geti18nMsg('__confirm__') }}</x-button>
         </div>
       </template>
     </x-dialog>
@@ -603,16 +620,13 @@ onMounted(async () => {
 
 .dialog-footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   align-items: center;
   gap: 12px;
 
   &__test {
     margin-right: auto;
-  }
-
-  .xx-button {
-    min-width: 88px;
   }
 }
 
