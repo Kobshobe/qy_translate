@@ -7,9 +7,7 @@
  * translation verbatim — Google / Bing / Baidu pass it through unchanged — so
  * the result can be split back 1:1 per paragraph.
  *
- * LLM engines are excluded from joining (see apiWithPort.pageTransBatch):
- * LLMs don't reliably preserve the separator, so batching would trigger the
- * slow per-paragraph fallback.
+ * LLM engines pass segments in and out as arrays.
  */
 
 /** Separator joining paragraphs inside a batch request. Unique enough that it

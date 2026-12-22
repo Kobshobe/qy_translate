@@ -1,32 +1,125 @@
-/**
- * Tests for LLM batch-translation prompt: when the request contains the batch
- * separator, the system prompt must instruct the model to preserve the
- * markers so the response splits back 1:1 per paragraph.
- */
-
-import { LLMTrans } from '@/translator/llmTrans'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { apiWrap } from '@/utils/apiWithPort'
 import { BATCH_SEP } from '@/translator/batch'
+import { getCatalogModels, llmProviders, resolveLLMModel } from '@/translator/llmProviders'
+import { requestLLMTranslation } from '@/translator/llmTool'
 
-describe('LLMTrans batch system prompt', () => {
-  const t: any = new LLMTrans()
+const savedConfig = {
+  id: 'openai_existing',
+  provider: 'openai',
+  name: 'Existing translator',
+  apiUrl: 'https://proxy.example/v1/',
+  apiKey: 'test-key',
+  model: 'existing-model',
+  customPrompt: 'Use a formal tone.',
+}
 
-  it('omits the batch rule for ordinary single-segment translations', () => {
-    const prompt = t.buildSystemPrompt('English', 'Chinese')
-    expect(prompt).toContain('Translate it from English to Chinese')
-    expect(prompt).not.toContain(BATCH_SEP)
-    expect(prompt).not.toContain('segments separated')
+function mockCompletion(delta: object, finishReason = 'tool_calls') {
+  const chunks = [
+    { index: 0, delta: { role: 'assistant', ...delta }, finish_reason: null },
+    { index: 0, delta: {}, finish_reason: finishReason },
+  ].map(choice => `data: ${JSON.stringify({
+    id: 'chatcmpl-test',
+    object: 'chat.completion.chunk',
+    created: 0,
+    model: savedConfig.model,
+    choices: [choice],
+  })}\n\n`).join('')
+  const fetch = vi.fn<typeof globalThis.fetch>()
+  fetch.mockResolvedValue(new Response(chunks + 'data: [DONE]\n\n', {
+    headers: { 'Content-Type': 'text/event-stream' },
+  }))
+  vi.stubGlobal('fetch', fetch)
+  return fetch
+}
+
+function toolCall(translations: unknown, name = 'submit_translation') {
+  return {
+    tool_calls: [{
+      index: 0,
+      id: 'call-test',
+      type: 'function',
+      function: { name, arguments: JSON.stringify({ translations }) },
+    }],
+  }
+}
+
+afterEach(() => vi.unstubAllGlobals())
+
+describe('pi-ai catalog and saved endpoints', () => {
+  it('uses pi-ai metadata and its native adapter for a catalog model', () => {
+    expect(llmProviders.map(provider => provider.id)).toEqual(expect.arrayContaining(['openai', 'anthropic', 'google']))
+    const model = getCatalogModels('google')[0]
+    expect(resolveLLMModel({ ...savedConfig, apiUrl: undefined, provider: 'google', model: model.id })).toBe(model)
+    expect(model.api).toBe('google-generative-ai')
   })
 
-  it('instructs the model to preserve separators in batch mode', () => {
-    const prompt = t.buildSystemPrompt('English', 'Chinese', undefined, true)
-    expect(prompt).toContain(BATCH_SEP)
-    expect(prompt).toMatch(/keep the markers exactly as-is/i)
-    expect(prompt).toMatch(/preserving the number and order/i)
+  it('keeps the legacy Anthropic base path for the SDK to append /v1/messages', () => {
+    expect(resolveLLMModel({ ...savedConfig, apiUrl: 'https://proxy.example/anthropic/v1/messages' }))
+      .toMatchObject({ api: 'anthropic-messages', baseUrl: 'https://proxy.example/anthropic' })
+  })
+})
+
+describe('LLM translation tool', () => {
+  it('sends batch segments as an array and keeps translations in order', async () => {
+    const fetch = mockCompletion(toolCall(['Bonjour', 'Au revoir']))
+    const segments = ['Hello' + BATCH_SEP + ' there', 'Goodbye']
+
+    await expect(requestLLMTranslation(savedConfig, segments, 'English', 'French'))
+      .resolves.toEqual(['Bonjour', 'Au revoir'])
+
+    const [url, request] = fetch.mock.calls[0]
+    expect(String(url)).toBe('https://proxy.example/v1/chat/completions')
+    const body = JSON.parse(request?.body as string)
+    expect(body.model).toBe(savedConfig.model)
+    expect(body.messages[0].content).toContain(savedConfig.customPrompt)
+    expect(JSON.parse(body.messages[1].content)).toEqual(segments)
+    expect(body.tools[0].function.name).toBe('submit_translation')
   })
 
-  it('keeps the custom prompt appended after the batch rule', () => {
-    const prompt = t.buildSystemPrompt('English', 'Chinese', 'Be formal and concise.', true)
-    expect(prompt.indexOf(BATCH_SEP)).toBeGreaterThan(-1)
-    expect(prompt.indexOf('Be formal and concise.')).toBeGreaterThan(prompt.indexOf(BATCH_SEP))
+  it.each([
+    ['plain text', { content: 'Bonjour' }],
+    ['wrong tool', toolCall(['Bonjour'], 'other')],
+    ['wrong count', toolCall(['Bonjour', 'Au revoir'])],
+    ['empty translation', toolCall([' '])],
+    ['non-string translation', toolCall([123])],
+  ])('rejects %s', async (_description, delta) => {
+    mockCompletion(delta)
+    await expect(requestLLMTranslation(savedConfig, ['Hello'], 'English', 'French'))
+      .rejects.toThrow('invalid translation tool call')
+  })
+
+  it('rejects a truncated response even when it contains a complete tool call', async () => {
+    mockCompletion(toolCall(['Bonjour']), 'length')
+    await expect(requestLLMTranslation(savedConfig, ['Hello'], 'English', 'French'))
+      .rejects.toThrow('did not complete')
+  })
+})
+
+describe('background LLM page translation', () => {
+  const engine = `llm__${savedConfig.id}`
+  const request = {
+    type: 'pageTransBatch',
+    id: 7,
+    texts: ['Hello', 'Goodbye'],
+    from: 'en',
+    to: 'fr',
+  }
+
+  it('uses the saved default LLM engine and sends one tool request for the batch', async () => {
+    await chrome.storage.sync.set({ llmConfigs: [savedConfig], transEngine: engine })
+    const fetch = mockCompletion(toolCall(['Bonjour', 'Au revoir']))
+    const port = { postMessage: vi.fn() }
+    await apiWrap.pageTrans(request, port)
+    expect(fetch).toHaveBeenCalledTimes(1)
+    expect(port.postMessage).toHaveBeenCalledWith({ id: 7, texts: ['Bonjour', 'Au revoir'], error: null })
+  })
+
+  it('rejects the whole group when the model drops a segment', async () => {
+    await chrome.storage.sync.set({ llmConfigs: [savedConfig] })
+    mockCompletion(toolCall(['Bonjour']))
+    const port = { postMessage: vi.fn() }
+    await apiWrap.pageTrans({ ...request, engine }, port)
+    expect(port.postMessage).toHaveBeenCalledWith({ id: 7, texts: [], error: '__transReqErr__' })
   })
 })

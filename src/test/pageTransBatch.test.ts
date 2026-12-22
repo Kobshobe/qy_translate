@@ -157,7 +157,7 @@ describe('buildRequestGroups (char budget + batch size)', () => {
     expect(groups[1]).toEqual([small])
   })
 
-  it('LLM engines batch like other engines (prompt preserves separators)', () => {
+  it('LLM engines batch multiple paragraphs', () => {
     const { engine } = makeEngine()
     const ps = [para('aa'), para('bb'), para('cc')]
     const groups = engine.buildRequestGroups(ps, 'llm__my-model')

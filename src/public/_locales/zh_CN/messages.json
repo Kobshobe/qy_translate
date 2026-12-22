@@ -183,9 +183,6 @@
     "__addMore__": {
         "message": "添加更多"
     },
-    "__quickSelect__": {
-        "message": "快速选择"
-    },
     "__apiUrl__": {
         "message": "API 地址"
     },
@@ -419,8 +416,35 @@
     "__fiveStar__": {
         "message": "五星好评"
     },
+    "__llmProvider__": {
+        "message": "模型厂商"
+    },
+    "__llmCustomEndpoint__": {
+        "message": "自定义端点"
+    },
+    "__llmNameRequired__": {
+        "message": "请输入翻译引擎名称。"
+    },
+    "__llmConnectionRequired__": {
+        "message": "请选择模型厂商和模型，并填写 API Key。"
+    },
+    "__llmUrlRequired__": {
+        "message": "请输入有效的 HTTP 或 HTTPS API 地址。"
+    },
+    "__llmSaved__": {
+        "message": "翻译引擎已保存。"
+    },
+    "__llmSaveFailed__": {
+        "message": "无法保存翻译引擎设置。"
+    },
+    "__llmConnectionOK__": {
+        "message": "连接成功，翻译工具调用验证通过。"
+    },
+    "__llmConnectionFailed__": {
+        "message": "翻译测试失败。请检查 API Key、端点以及模型是否支持工具调用。"
+    },
     "__apiKeyLocalOnly__": {
-        "message": "API Key 信息仅保存在本地浏览器中，不会上传到任何服务器"
+        "message": "API Key 保存在浏览器扩展存储中，并发送给你选择的模型厂商。"
     },
     "toggleTranslatePage": {
         "message": "翻译网页 / 显示原文",

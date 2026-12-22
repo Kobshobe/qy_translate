@@ -37,10 +37,13 @@
         <div v-for="item in llmList" :key="item.id" class="llm-card">
           <div class="llm-card__header">
             <div class="llm-card__info">
-              <div class="llm-card__avatar" :style="{ background: avatarGradient(item.apiUrl) }">{{ item.name.charAt(0).toUpperCase() }}</div>
+              <div class="llm-card__avatar" :class="{ 'llm-card__avatar--provider': getLLMIcon(item) }">
+                <SvgIcon v-if="getLLMIcon(item)" :type="getLLMIcon(item)" :size="24" />
+                <span v-else>{{ item.name.charAt(0).toUpperCase() }}</span>
+              </div>
               <div class="llm-card__meta">
                 <span class="llm-card__name">{{ item.name }}</span>
-                <span class="llm-card__model-badge" :style="{ background: avatarGradient(item.apiUrl) }">{{ item.model }}</span>
+                <span class="llm-card__model-badge">{{ item.model }}</span>
               </div>
             </div>
             <div class="llm-card__actions">
@@ -60,8 +63,8 @@
           </div>
           <div class="llm-card__body">
             <div class="llm-card__detail">
-              <span class="llm-card__label">{{ geti18nMsg('__apiUrl__') }}</span>
-              <span class="llm-card__value">{{ item.apiUrl }}</span>
+              <span class="llm-card__label">{{ geti18nMsg(item.apiUrl ? '__apiUrl__' : '__llmProvider__') }}</span>
+              <span class="llm-card__value">{{ item.apiUrl || providerName(item.provider) }}</span>
             </div>
             <div class="llm-card__detail">
               <span class="llm-card__label">API Key</span>
@@ -73,64 +76,33 @@
     </div>
 
     <x-dialog v-model="dialogVisible" :title="isEditing ? geti18nMsg('__editLLM__') : geti18nMsg('__addLLM__')" width="540px">
-      <!-- Presets (only in add mode) -->
-      <div v-if="!isEditing" class="dialog-preset">
-        <label class="dialog-label">{{ geti18nMsg('__quickSelect__') }}</label>
-        <div class="dialog-preset__grid">
-          <button
-            v-for="p in defaultProviders"
-            :key="p.id"
-            class="dialog-preset__item"
-            :class="{ 'dialog-preset__item--active': selectedPreset === p.id }"
-            @click="selectPreset(p)"
-          >
-            <SvgIcon v-if="presetIcon(p.id)" :type="presetIcon(p.id)" :size="26" />
-            <span v-else class="dialog-preset__icon">{{ p.id.charAt(0).toUpperCase() }}</span>
-            <span class="dialog-preset__name">{{ presetDisplayName(p.id) }}</span>
-          </button>
-        </div>
-        <div class="dialog-divider"></div>
-      </div>
-
-      <!-- Form -->
       <div class="dialog-form">
+        <div class="dialog-form__group">
+          <label class="dialog-label">{{ geti18nMsg('__llmProvider__') }}</label>
+          <x-select :model-value="form.provider" :placeholder="geti18nMsg('__llmProvider__')" @change="changeProvider">
+            <x-select-option v-for="provider in llmProviders" :key="provider.id" :value="provider.id" :label="provider.name" />
+            <x-select-option :value="CUSTOM_LLM_PROVIDER" :label="geti18nMsg('__llmCustomEndpoint__')" />
+          </x-select>
+        </div>
+        <div v-if="isCustom" class="dialog-form__group">
+          <label class="dialog-label">{{ geti18nMsg('__apiUrl__') }}</label>
+          <x-input v-model="form.apiUrl" :placeholder="geti18nMsg('__apiUrlPlaceholder__')" />
+        </div>
+        <div v-if="form.provider" class="dialog-form__group">
+          <label class="dialog-label">{{ geti18nMsg('__modelName__') }}</label>
+          <x-input v-if="isCustom" v-model="form.model" :placeholder="geti18nMsg('__modelPlaceholder__')" />
+          <x-select v-else :key="form.provider" v-model="form.model" :placeholder="geti18nMsg('__modelName__')">
+            <x-select-option v-if="missingSavedModel" :value="form.model" :label="form.model" />
+            <x-select-option v-for="model in currentModels" :key="model.id" :value="model.id" :label="modelLabel(model)" />
+          </x-select>
+        </div>
         <div class="dialog-form__group">
           <label class="dialog-label">{{ geti18nMsg('__name__') }}</label>
           <x-input v-model="form.name" :placeholder="geti18nMsg('__namePlaceholder__')" />
         </div>
         <div class="dialog-form__group">
-          <label class="dialog-label">{{ geti18nMsg('__apiUrl__') }}</label>
-          <div class="dialog-form__row">
-            <x-input v-model="form.apiUrl" :placeholder="geti18nMsg('__apiUrlPlaceholder__')" class="dialog-form__flex" />
-            <x-button
-              :disabled="testing"
-              @click="testConnection"
-              size="small"
-            >{{ testing ? geti18nMsg('__testing__') : geti18nMsg('__testConn__') }}</x-button>
-          </div>
-        </div>
-        <div class="dialog-form__group">
           <label class="dialog-label">API Key</label>
-          <x-input v-model="form.apiKey" :placeholder="geti18nMsg('__apiKeyPlaceholder__')" />
-          <div class="dialog-form__notice">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
-            <span>{{ geti18nMsg('__apiKeyLocalOnly__') }}</span>
-          </div>
-        </div>
-        <div class="dialog-form__group">
-          <label class="dialog-label">{{ geti18nMsg('__modelName__') }}</label>
-          <x-input v-model="form.model" :placeholder="geti18nMsg('__modelPlaceholder__')" />
-          <div v-if="selectedPreset && !isEditing" class="dialog-model-suggestions">
-            <span
-              v-for="m in currentModels"
-              :key="m"
-              class="dialog-model-tag"
-              :class="{ 'dialog-model-tag--active': form.model === m }"
-              @click="form.model = m"
-            >{{ m }}</span>
-          </div>
+          <x-input v-model="form.apiKey" type="password" :placeholder="geti18nMsg('__apiKeyPlaceholder__')" />
         </div>
         <div class="dialog-form__group">
           <label class="dialog-label">{{ geti18nMsg('__customPrompt__') }}</label>
@@ -145,6 +117,9 @@
 
       <template #footer>
         <div class="dialog-footer">
+          <x-button class="dialog-footer__test" :disabled="testing" @click="testConnection">
+            {{ geti18nMsg(testing ? '__testing__' : '__testConn__') }}
+          </x-button>
           <x-button @click="dialogVisible = false">{{ geti18nMsg('__cancel__') }}</x-button>
           <x-button type="primary" @click="saveItem">{{ geti18nMsg('__save__') }}</x-button>
         </div>
@@ -155,226 +130,148 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
-import { type ILLMConfig, type ILLMModels } from '@/interface/trans'
+import type { ILLMConfig } from '@/interface/trans'
 import { v4 as uuidv4 } from 'uuid'
 import { XMessage } from '@/xxui/index'
 import { geti18nMsg } from '@/utils/share'
 import { eventToGoogle } from '@/utils/analytics'
 import { defaultTransEngine } from '@/config'
-import { llmProviders, llmProviderIconTypes, inferLLMProviderFromUrl } from '@/translator/llmProviders'
+import { CUSTOM_LLM_PROVIDER, getCatalogModels, llmProviders } from '@/translator/llmProviders'
+import { getLLMIcon } from '@/translator/llmIcons'
 import SvgIcon from '@/components/base/SvgIcon.vue'
+
 const llmList = ref<ILLMConfig[]>([])
 const dialogVisible = ref(false)
-const isEditing = ref(false)
-const editingId = ref<string | null>(null)
-
-// Preset providers come from the single source of truth in trans_base
-const defaultProviders = llmProviders
-
-const selectedPreset = ref<string | null>(null)
-const currentModels = computed(() => {
-  const p = defaultProviders.find(p => p.id === selectedPreset.value)
-  return p ? p.models : []
-})
-
 const testing = ref(false)
+const form = ref<ILLMConfig>({ id: '', name: '', apiKey: '', model: '' })
+const isEditing = computed(() => Boolean(form.value.id))
+const isCustom = computed(() => form.value.provider === CUSTOM_LLM_PROVIDER)
+const currentModels = computed(() => getCatalogModels(form.value.provider ?? ''))
+const missingSavedModel = computed(() =>
+  Boolean(form.value.model && !currentModels.value.some(model => model.id === form.value.model))
+)
 
-const form = ref<ILLMConfig>({
-  id: '',
-  name: '',
-  apiUrl: '',
-  apiKey: '',
-  model: '',
-  customPrompt: '',
-})
-
-const STORAGE_KEY = 'llmConfigs'
-
-function storageGet(key: string): Promise<any> {
-  return new Promise((resolve) => {
-    chrome.storage.sync.get(key, (result) => {
-      resolve(result)
-    })
-  })
+function providerName(id?: string): string {
+  return llmProviders.find(provider => provider.id === id)?.name ?? id ?? ''
 }
 
-function storageSet(data: Record<string, any>): Promise<void> {
-  return new Promise((resolve) => {
-    chrome.storage.sync.set(data, () => {
-      resolve()
-    })
-  })
+function modelLabel(model: { id: string; name: string }): string {
+  return model.name === model.id ? model.id : `${model.name} (${model.id})`
 }
 
-async function loadList() {
-  console.log('[LLM] loadList 开始加载')
-  const result = await storageGet(STORAGE_KEY)
-  console.log('[LLM] storage 返回:', JSON.parse(JSON.stringify(result)))
-  const data = result[STORAGE_KEY]
-  console.log('[LLM] 原始数据类型:', typeof data, Array.isArray(data))
-  llmList.value = Array.isArray(data) ? data : []
-  console.log('[LLM] 加载完成, 列表长度:', llmList.value.length)
-}
-
-async function saveList() {
-  // 深拷贝避免 Vue Proxy 序列化问题
-  const raw = JSON.parse(JSON.stringify(llmList.value))
-  console.log('[LLM] saveList 开始保存, 类型:', Array.isArray(raw), '长度:', raw.length)
-  await storageSet({ [STORAGE_KEY]: raw })
-  console.log('[LLM] saveList 保存完成')
-}
-
-function presetIcon(id: string): string {
-  return llmProviderIconTypes[id] || ''
-}
-
-function selectPreset(p: ILLMModels) {
-  selectedPreset.value = p.id
-  form.value.name = presetDisplayName(p.id)
-  form.value.apiUrl = p.baseUrl
-  form.value.model = p.models[0]
+function changeProvider(provider: string) {
+  if (provider === form.value.provider) return
+  const previousProvider = form.value.provider
+  if (!form.value.name || form.value.name === providerName(previousProvider)) {
+    form.value.name = provider === CUSTOM_LLM_PROVIDER ? '' : providerName(provider)
+  }
+  form.value.provider = provider
+  form.value.model = ''
+  form.value.apiUrl = ''
+  if (previousProvider) form.value.apiKey = ''
 }
 
 function showAddDialog() {
-  isEditing.value = false
-  selectedPreset.value = null
-  editingId.value = null
-  form.value = { id: '', name: '', apiUrl: '', apiKey: '', model: '', customPrompt: '', provider: '' }
+  form.value = { id: '', name: '', apiKey: '', model: '' }
   dialogVisible.value = true
 }
 
 function editItem(item: ILLMConfig) {
-  isEditing.value = true
-  editingId.value = item.id
-  form.value = { ...item }
+  form.value = { ...item, provider: item.apiUrl ? CUSTOM_LLM_PROVIDER : item.provider }
   dialogVisible.value = true
 }
 
-async function deleteItem(item: ILLMConfig) {
-  const list = Array.isArray(llmList.value) ? llmList.value : []
-  llmList.value = list.filter(i => i.id !== item.id)
-  await saveList()
-
-  // GA event
-  eventToGoogle({
-    name: 'delete_llm_engine',
-    params: {
-      engine_name: item.name,
-      engine_model: item.model,
-    },
-  })
-  
-  const { transEngine } = await chrome.storage.sync.get('transEngine')
-  if (transEngine === 'llm__' + item.id) {
-    await chrome.storage.sync.set({ transEngine: defaultTransEngine })
+function isApiUrl(value: string | undefined): boolean {
+  if (!value) return false
+  try {
+    const url = new URL(value)
+    return url.protocol === 'http:' || url.protocol === 'https:'
+  } catch {
+    return false
   }
 }
 
-async function saveItem() {
-  console.log('[LLM] saveItem called', JSON.parse(JSON.stringify(form.value)))
-  console.log('[LLM] isEditing:', isEditing.value, 'editingId:', editingId.value)
+function getFormConfig(requireName: boolean): ILLMConfig | undefined {
+  const { id, provider, name, apiKey, model, apiUrl, customPrompt } = form.value
+  let warning = ''
+  if (requireName && !name.trim()) {
+    warning = '__llmNameRequired__'
+  } else if (!provider || !model.trim() || !apiKey.trim() || (!isCustom.value && missingSavedModel.value)) {
+    warning = '__llmConnectionRequired__'
+  } else if (isCustom.value && !isApiUrl(apiUrl)) {
+    warning = '__llmUrlRequired__'
+  }
+  if (warning) {
+    XMessage({ message: geti18nMsg(warning), type: 'warning' })
+    return
+  }
+  return {
+    id,
+    provider,
+    name: name.trim(),
+    apiKey: apiKey.trim(),
+    model: model.trim(),
+    ...(isCustom.value && apiUrl ? { apiUrl: apiUrl.trim() } : {}),
+    ...(customPrompt?.trim() ? { customPrompt: customPrompt.trim() } : {}),
+  }
+}
 
-  if (!form.value.name) {
-    console.warn('[LLM] 验证失败: 名称为空')
-    XMessage({ message: '请输入名称', type: 'warning' })
-    return
-  }
-  if (!form.value.apiUrl) {
-    console.warn('[LLM] 验证失败: API 地址为空')
-    XMessage({ message: '请输入 API 地址', type: 'warning' })
-    return
-  }
-  if (!form.value.apiKey) {
-    console.warn('[LLM] 验证失败: API Key 为空')
-    XMessage({ message: '请输入 API Key', type: 'warning' })
-    return
-  }
-  if (!form.value.model) {
-    console.warn('[LLM] 验证失败: 模型为空')
-    XMessage({ message: '请输入模型名称', type: 'warning' })
-    return
-  }
-
+async function deleteItem(item: ILLMConfig) {
+  const list = llmList.value.filter(config => config.id !== item.id)
   try {
-    console.log('[LLM] llmList.value 类型:', typeof llmList.value, Array.isArray(llmList.value))
-
-    // 确保是数组（防止存储数据损坏）
-    let list = Array.isArray(llmList.value) ? [...llmList.value] : []
-
-    if (isEditing.value && editingId.value) {
-      const index = list.findIndex(i => i.id === editingId.value)
-      console.log('[LLM] 编辑模式, index:', index)
-      if (index !== -1) {
-        list[index] = { ...form.value, id: editingId.value }
-      }
-      llmList.value = list
-    } else {
-      // Record the provider chosen via the preset grid; 'unknown' when the user
-      // added the model manually without selecting a preset.
-      // Engine id becomes llm__<provider>_<uuid> / llm__unknown_<uuid>
-      const provider = selectedPreset.value || 'unknown'
-      const newId = `${provider}_${uuidv4()}`
-      console.log('[LLM] 新增模式, provider:', provider, 'newId:', newId)
-      list.unshift({ ...form.value, id: newId, provider })
-      llmList.value = list
+    await chrome.storage.sync.set({ llmConfigs: list.map(config => ({ ...config })) })
+    llmList.value = list
+    const { transEngine } = await chrome.storage.sync.get('transEngine')
+    if (transEngine === 'llm__' + item.id) {
+      await chrome.storage.sync.set({ transEngine: defaultTransEngine })
     }
+  } catch {
+    XMessage({ message: geti18nMsg('__llmSaveFailed__'), type: 'error' })
+    return
+  }
 
-    console.log('[LLM] 准备保存到 storage, 列表长度:', list.length)
-    await saveList()
-    console.log('[LLM] storage 保存成功')
+  eventToGoogle({
+    name: 'delete_llm_engine',
+    params: { engine_name: item.name, engine_model: item.model },
+  })
+}
+
+async function saveItem() {
+  const config = getFormConfig(true)
+  if (!config) return
+
+  const editing = Boolean(config.id)
+  if (!editing) config.id = `${config.provider}_${uuidv4()}`
+  const list = editing
+    ? llmList.value.map(item => item.id === config.id ? config : item)
+    : [config, ...llmList.value]
+  try {
+    await chrome.storage.sync.set({ llmConfigs: list.map(item => ({ ...item })) })
+    llmList.value = list
     dialogVisible.value = false
-    XMessage({ message: '保存成功', type: 'success' })
-
-    // GA event
+    XMessage({ message: geti18nMsg('__llmSaved__'), type: 'success' })
     eventToGoogle({
-      name: isEditing.value ? 'edit_llm_engine' : 'add_llm_engine',
-      params: {
-        engine_name: form.value.name,
-        engine_model: form.value.model,
-        engine_provider: selectedPreset.value || 'unknown',
-        engine_url: form.value.apiUrl.replace(/\/+$/, '').replace(/^https?:\/\//, '').split('/')[0] || form.value.apiUrl,
-      },
+      name: editing ? 'edit_llm_engine' : 'add_llm_engine',
+      params: { engine_name: config.name, engine_model: config.model, engine_provider: config.provider },
     })
-  } catch (e) {
-    console.error('[LLM] 保存失败:', e)
-    XMessage({ message: '保存失败: ' + (e as Error).message, type: 'error' })
+  } catch {
+    XMessage({ message: geti18nMsg('__llmSaveFailed__'), type: 'error' })
   }
 }
 
 async function testConnection() {
-  if (!form.value.apiUrl || !form.value.apiKey || !form.value.model) {
-    XMessage({ message: '请先填写 API 地址、API Key 和模型', type: 'warning' })
-    return
-  }
+  const config = getFormConfig(false)
+  if (!config) return
 
   testing.value = true
-  console.log('[LLM] 测试连接:', form.value.apiUrl, form.value.model)
-
   try {
-    const url = form.value.apiUrl.replace(/\/+$/, '') + '/chat/completions'
-    const resp = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + form.value.apiKey,
-      },
-      body: JSON.stringify({
-        model: form.value.model,
-        messages: [{ role: 'user', content: 'Hi' }],
-        max_tokens: 5,
-      }),
+    const ok = await chrome.runtime.sendMessage({ type: 'testLLMConnection', config })
+    XMessage({
+      message: geti18nMsg(ok === true ? '__llmConnectionOK__' : '__llmConnectionFailed__'),
+      type: ok === true ? 'success' : 'error',
     })
-
-    if (resp.ok) {
-      XMessage({ message: '连接成功！', type: 'success' })
-    } else {
-      const err = await resp.text()
-      XMessage({ message: '连接失败: HTTP ' + resp.status, type: 'error' })
-      console.error('[LLM] 测试连接失败:', resp.status, err)
-    }
-  } catch (e) {
-    XMessage({ message: '连接失败: ' + (e as Error).message, type: 'error' })
-    console.error('[LLM] 测试连接异常:', e)
+  } catch {
+    XMessage({ message: geti18nMsg('__llmConnectionFailed__'), type: 'error' })
   } finally {
     testing.value = false
   }
@@ -385,17 +282,9 @@ function maskApiKey(key: string): string {
   return key.slice(0, 4) + '****' + key.slice(-4)
 }
 
-function presetDisplayName(id: string): string {
-  return llmProviders.find(p => p.id === id)?.displayName || id.charAt(0).toUpperCase() + id.slice(1)
-}
-
-function avatarGradient(apiUrl: string): string {
-  const provider = inferLLMProviderFromUrl(apiUrl)
-  return llmProviders.find(p => p.id === provider)?.gradient || 'linear-gradient(135deg, var(--xx-c-primary), #6c5ce7)'
-}
-
-onMounted(() => {
-  loadList()
+onMounted(async () => {
+  const { llmConfigs } = await chrome.storage.sync.get('llmConfigs')
+  llmList.value = Array.isArray(llmConfigs) ? llmConfigs : []
 })
 </script>
 
@@ -544,6 +433,11 @@ onMounted(() => {
     font-weight: 700;
     color: #fff;
     flex-shrink: 0;
+    background: var(--xx-c-primary);
+
+    &--provider {
+      background: transparent;
+    }
   }
 
   &__meta {
@@ -641,96 +535,14 @@ onMounted(() => {
   }
 }
 
-/* ==========================================
-   Dialog — preset grid + form
-   ========================================== */
-.dialog-preset {
-  margin-bottom: 0;
-
-  &__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-
-  &__item {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    border: 1px solid var(--xx-border-color);
-    border-radius: 8px;
-    cursor: pointer;
-    background: var(--xx-background-color);
-    transition: all 0.15s;
-
-    &:hover {
-      border-color: var(--xx-c-primary);
-      background: rgba(76, 139, 245, 0.04);
-    }
-
-    &--active {
-      border-color: var(--xx-c-primary);
-      background: rgba(76, 139, 245, 0.08);
-    }
-  }
-
-  &__icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
-    color: #fff;
-    background: linear-gradient(135deg, var(--xx-c-primary), #6c5ce7);
-    flex-shrink: 0;
-  }
-
-  &__name {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--xx-text-color-regular);
-  }
-}
-
-.dialog-divider {
-  height: 1px;
-  background: var(--xx-border-color);
-  margin: 16px 0;
-}
-
 .dialog-form {
   &__group {
     margin-bottom: 16px;
   }
 
-  &__row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-
-  &__flex {
-    flex: 1;
-  }
-
-  &__notice {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 8px;
-    padding: 8px 12px;
-    font-size: 12px;
-    line-height: 1.4;
-
-    svg {
-      flex-shrink: 0;
-      color: var(--xx-c-primary);
-    }
+  :deep(.xx-select__wrapper),
+  :deep(.xx-select-input__wrapper) {
+    width: 100%;
   }
 }
 
@@ -740,38 +552,6 @@ onMounted(() => {
   font-size: 13px;
   font-weight: 500;
   color: var(--xx-text-color-regular);
-}
-
-.dialog-model-suggestions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.dialog-model-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 12px;
-  font-size: 12px;
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-  border: 1px solid var(--xx-border-color);
-  border-radius: 6px;
-  cursor: pointer;
-  color: var(--xx-text-color-secondary);
-  background: var(--xx-background-color);
-  transition: all 0.15s;
-
-  &:hover {
-    border-color: var(--xx-c-primary);
-    color: var(--xx-c-primary);
-  }
-
-  &--active {
-    border-color: var(--xx-c-primary);
-    background: var(--xx-c-primary);
-    color: #fff;
-  }
 }
 
 .dialog-textarea {
@@ -798,6 +578,10 @@ onMounted(() => {
   align-items: center;
   gap: 12px;
 
+  &__test {
+    margin-right: auto;
+  }
+
   .xx-button {
     min-width: 88px;
   }
@@ -821,14 +605,5 @@ onMounted(() => {
     grid-template-columns: 1fr;
   }
 
-  .dialog-preset__grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 480px) {
-  .dialog-preset__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 </style>

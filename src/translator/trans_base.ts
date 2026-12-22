@@ -1,4 +1,4 @@
-import { llmProviderIconTypes, inferLLMProviderFromUrl } from './llmProviders'
+import { getLLMIcon } from './llmIcons'
 import { defaultTransEngine } from '@/config'
 import type { ITransEngine, ILLMConfig } from '@/interface/trans'
 
@@ -53,48 +53,16 @@ export function getTransEngineIcon(engine:string) :string {
   }
 }
 
-/**
- * Parse the provider from an LLM engine code.
- * Engine ids are `<provider>_<uuid>` when added from a preset, `unknown_<uuid>`
- * when added manually, or a legacy plain `<uuid>`.
- * @returns provider id ('deepseek', 'openai', ... 'unknown') or '' if not an LLM engine
- */
-export function getLLMProviderFromEngine(engine: string): string {
-  if (!engine?.startsWith('llm__')) return ''
-  const suffix = engine.slice('llm__'.length)
-  const provider = suffix.split('_')[0]
-  if (provider && llmProviderIconTypes[provider]) return provider
-  return 'unknown'
-}
-
-/**
- * Resolve the provider icon type (SvgIcon type, e.g. 'llm_openai') for an engine.
- * For LLM engines: provider prefix in the engine id first, then the stored
- * provider field, then inference from the config's apiUrl (legacy configs).
- * @returns '' when no provider icon applies (caller falls back to generic icon)
- */
+/** Resolve a provider icon from the saved configuration. */
 export async function getLLMProviderIconType(engine: string): Promise<string> {
   if (!engine?.startsWith('llm__')) return ''
-  const suffix = engine.slice('llm__'.length)
-  const provider = getLLMProviderFromEngine(engine)
-  if (provider !== 'unknown') {
-    return llmProviderIconTypes[provider]
-  }
-  // unknown prefix or legacy plain-uuid id: look up the config for a better guess
   try {
-    const result = await chrome.storage.sync.get('llmConfigs')
-    const configs: any[] = result.llmConfigs || []
-    const config = configs.find(cfg => cfg.id === suffix)
-    if (config) {
-      const byField = config.provider && llmProviderIconTypes[config.provider]
-      if (byField) return byField
-      const inferred = inferLLMProviderFromUrl(config.apiUrl || '')
-      if (inferred) return llmProviderIconTypes[inferred]
-    }
-  } catch (e) {
-    // storage unavailable — fall through to no icon
+    const { llmConfigs } = await chrome.storage.sync.get('llmConfigs')
+    const config = (llmConfigs as ILLMConfig[] | undefined)?.find(cfg => 'llm__' + cfg.id === engine)
+    return config ? getLLMIcon(config) : ''
+  } catch {
+    return ''
   }
-  return ''
 }
 
 /**

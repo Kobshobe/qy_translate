@@ -183,9 +183,6 @@
     "__addMore__": {
         "message": "Ajouter plus"
     },
-    "__quickSelect__": {
-        "message": "Sélection rapide"
-    },
     "__apiUrl__": {
         "message": "URL de l'API"
     },
@@ -419,8 +416,35 @@
     "__fiveStar__": {
         "message": "5 étoiles"
     },
+    "__llmProvider__": {
+        "message": "Fournisseur"
+    },
+    "__llmCustomEndpoint__": {
+        "message": "Point de terminaison personnalisé"
+    },
+    "__llmNameRequired__": {
+        "message": "Saisissez un nom pour ce traducteur."
+    },
+    "__llmConnectionRequired__": {
+        "message": "Sélectionnez un fournisseur et un modèle, puis saisissez votre clé API."
+    },
+    "__llmUrlRequired__": {
+        "message": "Saisissez une URL d’API HTTP ou HTTPS valide."
+    },
+    "__llmSaved__": {
+        "message": "Traducteur enregistré."
+    },
+    "__llmSaveFailed__": {
+        "message": "Impossible d’enregistrer les paramètres du traducteur."
+    },
+    "__llmConnectionOK__": {
+        "message": "Connexion et outil de traduction vérifiés."
+    },
+    "__llmConnectionFailed__": {
+        "message": "Échec du test de traduction. Vérifiez la clé API, le point de terminaison et la prise en charge des outils par le modèle."
+    },
     "__apiKeyLocalOnly__": {
-        "message": "La clé API est uniquement stockée localement dans votre navigateur et ne sera téléchargée sur aucun serveur"
+        "message": "Votre clé API est conservée dans le stockage de l’extension et transmise au fournisseur sélectionné."
     },
     "__translating__": {
         "message": "Traduction en cours..."

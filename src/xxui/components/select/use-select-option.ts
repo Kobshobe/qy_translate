@@ -21,12 +21,7 @@ export const useSelectOption = (props:any, emit:any) => {
         return false
     })
     
-    const isSearchingMatch = computed(() => {
-        if (!selector.searchingText) {
-            return true
-        }
-        return props.label?.includes(selector.searchingText)
-    })
+    const isSearchingMatch = computed(() => selector.matchesSearch(props.label))
     
     return {
         handleClick,

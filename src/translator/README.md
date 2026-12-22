@@ -18,7 +18,9 @@ map and the invariants that live inside this directory.
 | `google.ts` | `GoogleTrans` — `ggTrans__common`. Dispatch entry is `trans()`, not `CTrans()`. Handles tk/client params and exposes a `find()` word lookup. |
 | `llmTrans.ts` | `LLMTrans` — `llm__<id>`. Loads the matching config from `llmConfigs`, identity language mapping, 16k char budget. |
 | `baiduTrans.ts` | Retired translation engine. `CTrans()` is a fail-fast guard. Still supplies `detectTextLang()` and `getTTSSrc()`. |
-| `llmProviders.ts` | Provider presets, icon type map, provider inference from an apiUrl. |
+| `llmProviders.ts` | pi-ai provider and chat model catalog, plus adapters for saved custom endpoints. |
+| `llmTool.ts` | Submits translation requests through pi-ai and validates the translation tool call. |
+| `llmIcons.ts` | Provider artwork and icon lookup for legacy configurations. |
 | `batch.ts` | `BATCH_SEP` + `splitBatchResult()` for page-translation batching. |
 | `splitLongText.ts` | Default-export splitter used by Bing chunking. |
 | `tk.js` | Google `tk` hash (`calcHash`). |
@@ -28,8 +30,8 @@ map and the invariants that live inside this directory.
 ## Engine ids
 
 Format is `<prefix>__<suffix>`. Built-ins are `bing__common` and `ggTrans__common`;
-LLM engines are `llm__<provider>_<uuid>`, with `unknown_<uuid>` for manually added
-configs and a bare `llm__<uuid>` in legacy storage.
+LLM engines are `llm__<provider>_<uuid>`, with `custom_<uuid>` for custom endpoints.
+Legacy `unknown_<uuid>` and bare UUID suffixes remain valid.
 
 - `trans_base.engines` is the registry of built-ins. `src/utils/engineGroups.ts`
   builds the picker from it plus the stored LLM configs.
@@ -53,10 +55,11 @@ engine switch.
 ## Long text and batching
 
 Google rejects over-length text through `BaseTrans.checkTextLen`; Bing splits it
-with `splitLongText`. Page translation instead joins paragraphs with `BATCH_SEP`
-and splits the result back 1:1; a count mismatch returns null and the caller falls
-back to per-paragraph requests. LLM engines are excluded from joining because they
-do not preserve the separator reliably.
+with `splitLongText`. Machine translation joins page paragraphs with `BATCH_SEP`
+and splits the result. A count mismatch falls back to per-paragraph requests.
+LLM translation passes the paragraphs as an array and reads the translated array
+from the `submit_translation` tool call. An invalid call fails the batch so the
+page translator can retry it.
 
 ## Changing the engine set
 

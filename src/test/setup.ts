@@ -26,14 +26,15 @@ const chrome = {
     },
     storage: {
         sync: {
-            get(list: string[], callback: (result: Record<string, any>) => void) {
+            get(keys: string | string[], callback?: (result: Record<string, any>) => void) {
                 const result: Record<string, any> = {}
+                const list = typeof keys === 'string' ? [keys] : keys
                 list.forEach(element => {
                     if (storage.has(element)) {
                         result[element] = storage.get(element)
                     }
                 });
-                callback(result)
+                callback?.(result)
                 return result
             },
             remove(key: string, callBack: () => void) {

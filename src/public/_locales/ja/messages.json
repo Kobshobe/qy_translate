@@ -183,9 +183,6 @@
     "__addMore__": {
         "message": "さらに追加"
     },
-    "__quickSelect__": {
-        "message": "クイック選択"
-    },
     "__apiUrl__": {
         "message": "API URL"
     },
@@ -419,8 +416,35 @@
     "__fiveStar__": {
         "message": "5つ星評価"
     },
+    "__llmProvider__": {
+        "message": "プロバイダー"
+    },
+    "__llmCustomEndpoint__": {
+        "message": "カスタムエンドポイント"
+    },
+    "__llmNameRequired__": {
+        "message": "翻訳エンジンの名前を入力してください。"
+    },
+    "__llmConnectionRequired__": {
+        "message": "プロバイダーとモデルを選択し、API キーを入力してください。"
+    },
+    "__llmUrlRequired__": {
+        "message": "有効な HTTP または HTTPS の API URL を入力してください。"
+    },
+    "__llmSaved__": {
+        "message": "翻訳エンジンを保存しました。"
+    },
+    "__llmSaveFailed__": {
+        "message": "翻訳エンジンの設定を保存できませんでした。"
+    },
+    "__llmConnectionOK__": {
+        "message": "接続と翻訳ツールの呼び出しを確認しました。"
+    },
+    "__llmConnectionFailed__": {
+        "message": "翻訳テストに失敗しました。API キー、エンドポイント、モデルのツール対応を確認してください。"
+    },
     "__apiKeyLocalOnly__": {
-        "message": "API Key 情報はローカルブラウザにのみ保存され、サーバーにアップロードされることはありません"
+        "message": "API キーはブラウザー拡張機能のストレージに保存され、選択したプロバイダーに送信されます。"
     },
     "__translating__": {
         "message": "翻訳中..."

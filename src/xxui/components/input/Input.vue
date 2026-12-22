@@ -4,6 +4,7 @@ import {UpdateModelValue} from '../../consts/constants'
 
 const props = defineProps({
     modelValue: String,
+    type: { type: String, default: 'text' },
     placeholder: String,
     maxlength: Number,
 })
@@ -27,6 +28,7 @@ defineComponent({
 <template>
     <div class="xx-input__wrapper">
         <input class="xx-input__inner"
+            :type="props.type"
             :value="props.modelValue"
             @input="handleChange"
             autocomplete="off"

@@ -128,20 +128,14 @@ export interface ITranslatorHook {
     setResultPostion():void
 }
 
-export interface ILLMModels {
-    id: string
-    baseUrl: string
-    models: string[]
-}
-
 export interface ILLMConfig {
     id: string
     name: string
-    apiUrl: string
+    /** Custom and legacy endpoints. Catalog configurations use the SDK's endpoint. */
+    apiUrl?: string
     apiKey: string
     model: string
     customPrompt?: string
-    /** Model provider recorded at add time, e.g. 'openai' | 'deepseek' | 'unknown' */
     provider?: string
 }
 
@@ -193,6 +187,7 @@ export interface IWrapTransInfo {
     to?: string
     readonly type: string
     readonly mode: string
+    readonly segments?: string[]
     engine?: string
     isDetectedLang?: boolean
     fromCode?: string
@@ -207,6 +202,7 @@ export interface IWrapTransInfo {
 
 export interface ITransResult {
     text: string
+    translations?: string[]
     resultFrom: string
     resultTo: string
     engine: string

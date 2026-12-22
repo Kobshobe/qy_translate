@@ -1,5 +1,6 @@
 import {apiWrap} from '../utils/apiWithPort'
 import {openPDFReader,onInstall, bgInit} from '../utils/chromeApi'
+import { requestLLMTranslation } from '@/translator/llmTool'
 
 chrome.runtime.onConnect.addListener(function (port:chrome.runtime.Port) {
   port.onMessage.addListener(function (msg: any) {
@@ -9,6 +10,17 @@ chrome.runtime.onConnect.addListener(function (port:chrome.runtime.Port) {
       console.warn('[background] api handler failed:', port.name, e?.message || e)
     })
   })
+})
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message?.type !== 'testLLMConnection' ||
+      sender.url?.split(/[?#]/, 1)[0] !== chrome.runtime.getURL('options.html')) return
+
+  requestLLMTranslation(message.config, ['Hello.'], 'English', 'Spanish').then(
+    () => sendResponse(true),
+    () => sendResponse(false),
+  )
+  return true
 })
 
 // chrome.action.setBadgeText({text: '2'})

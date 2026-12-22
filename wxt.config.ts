@@ -20,6 +20,7 @@ export default defineConfig({
       default_icon: 'assets/images/logo.png',
     },
     permissions: ['storage', 'contextMenus', 'tabs', 'clipboardRead'],
+    host_permissions: ['http://*/*', 'https://*/*'],
     commands: {
       _execute_action: {
         suggested_key: {

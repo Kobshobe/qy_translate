@@ -23,7 +23,7 @@ export const useSelect = (props:any, emit:any, selectorRef:Ref<HTMLElement>) => 
     const isShowPopper = ref<boolean>(false)
     const displayLabel = ref()
     const previousLabel = ref()
-    const searchingText = ref()
+    const searchingText = ref<string | null>(null)
     const placeholder = ref(props.placeholder)
     const valueLabel = reactive<Map<string, any>>(new Map())
 
@@ -97,6 +97,11 @@ export const useSelect = (props:any, emit:any, selectorRef:Ref<HTMLElement>) => 
         }
     }
 
+    function matchesSearch(label?: string): boolean {
+        const query = searchingText.value
+        return !query || Boolean(label?.toLowerCase().includes(query))
+    }
+
     const provideObj = reactive({
         setShowPopper: (isShow:boolean) => {
             isShowPopper.value = isShow
@@ -126,7 +131,7 @@ export const useSelect = (props:any, emit:any, selectorRef:Ref<HTMLElement>) => 
             }
         },
         calcPopperGeometry,
-        searchingText,
+        matchesSearch,
         selectedValue: toRef(props, 'modelValue'),
         isShowPopper,
         popperStyle,
@@ -149,27 +154,13 @@ export const useSelect = (props:any, emit:any, selectorRef:Ref<HTMLElement>) => 
     watch(
         () => displayLabel.value,
         (val) => {
-            if (!isShowPopper.value) return;
+            if (!isShowPopper.value) return
             if (val === previousLabel.value) {
                 searchingText.value = null
                 provideObj.isEmpty = false
             } else {
-                searchingText.value = val
-                if (!val) {
-                    if (valueLabel.size) {
-                        provideObj.isEmpty = false
-                    } else {
-                        provideObj.isEmpty = true
-                    }
-                    return
-                }
-                for (const [_, label] of valueLabel) {
-                    if (label.includes(val)) {
-                        provideObj.isEmpty = false
-                        return
-                    }
-                }
-                provideObj.isEmpty = true
+                searchingText.value = val?.toLowerCase() ?? null
+                provideObj.isEmpty = !Array.from(valueLabel.values()).some(matchesSearch)
             }
         }
     )

@@ -183,9 +183,6 @@
     "__addMore__": {
         "message": "Add More"
     },
-    "__quickSelect__": {
-        "message": "Quick Select"
-    },
     "__apiUrl__": {
         "message": "API URL"
     },
@@ -419,8 +416,35 @@
     "__fiveStar__": {
         "message": "5-Star-Ratings"
     },
+    "__llmProvider__": {
+        "message": "Provider"
+    },
+    "__llmCustomEndpoint__": {
+        "message": "Custom endpoint"
+    },
+    "__llmNameRequired__": {
+        "message": "Enter a name for this translator."
+    },
+    "__llmConnectionRequired__": {
+        "message": "Select a provider and a model, then enter your API key."
+    },
+    "__llmUrlRequired__": {
+        "message": "Enter a valid HTTP or HTTPS API URL."
+    },
+    "__llmSaved__": {
+        "message": "Translator saved."
+    },
+    "__llmSaveFailed__": {
+        "message": "Could not save translator settings."
+    },
+    "__llmConnectionOK__": {
+        "message": "Connection and translation tool verified."
+    },
+    "__llmConnectionFailed__": {
+        "message": "Translation test failed. Check the API key, endpoint, and model tool support."
+    },
     "__apiKeyLocalOnly__": {
-        "message": "API Key is only stored locally in your browser and will not be uploaded to any server"
+        "message": "Your API key is stored in browser extension storage and sent to your selected provider."
     },
     "toggleTranslatePage": {
         "message": "Translate page / Show original",
