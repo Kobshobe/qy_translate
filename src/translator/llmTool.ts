@@ -1,6 +1,5 @@
 import type { AssistantMessage, Tool } from '@earendil-works/pi-ai'
 import type { ILLMConfig } from '@/interface/trans'
-import { sameLLMConnection, updateLLMConfigs } from './llmConfigs'
 import { CUSTOM_LLM_PROVIDER, getLLMReasoningLevels, llmModels, resolveLLMModel } from './llmProviders'
 
 const translationTool: Tool = {
@@ -23,14 +22,6 @@ const translationTool: Tool = {
 export interface LLMTranslationResult {
   translations: string[]
   mode: 'tool' | 'text'
-  toolCallingUnsupported?: true
-}
-
-function rejectsTools(message: string, status?: number): boolean {
-  if (status !== undefined && status >= 300 && ![400, 422, 500, 501].includes(status)) return false
-  const tool = /\b(?:tools?|tool_choice|function[ _-]+call(?:ing|s)?)\b/i
-  const unsupported = /\b(?:unsupported|not supported|does not support|do not support|not enabled|not implemented|not allowed|unrecognized|unknown (?:field|parameter)|extra inputs are not permitted|requires? (?:the )?--[\w-]+)\b/i
-  return tool.test(message) && unsupported.test(message)
 }
 
 function isTranslationArray(value: unknown, count: number): value is string[] {
@@ -62,7 +53,8 @@ export async function requestLLMTranslation(
   to: string,
 ): Promise<LLMTranslationResult> {
   const model = resolveLLMModel(config)
-  if (!model || !config.apiKey) throw new Error('Missing LLM model or API key')
+  const apiKey = config.apiKey?.trim()
+  if (!model || (!apiKey && !config.apiUrl)) throw new Error('Missing LLM model or API key')
 
   const reasoning = config.reasoning && getLLMReasoningLevels(model).includes(config.reasoning)
     ? config.reasoning
@@ -73,7 +65,11 @@ export async function requestLLMTranslation(
     : model
 
   const options = {
-    apiKey: config.apiKey,
+    // pi-ai requires a non-empty key for OpenAI-compatible clients. For a custom
+    // endpoint with no configured key, pass an internal placeholder and suppress
+    // the Authorization header so local unauthenticated servers receive no auth.
+    apiKey: apiKey || 'unused',
+    ...(!apiKey && config.apiUrl ? { headers: { authorization: null } } : {}),
     reasoning: reasoning === 'off' ? undefined : reasoning,
     maxTokens: Math.min(model.maxTokens, 8192),
     maxRetries: 0,
@@ -94,38 +90,18 @@ export async function requestLLMTranslation(
     return { translations: readTextTranslations(response, segments.length), mode: 'text' as const }
   }
 
-  if (config.toolCallingUnsupported === true) return requestText()
+  if (config.toolCallingEnabled === false) return requestText()
 
-  let status: number | undefined
   const response = await llmModels.completeSimple(requestModel, {
     systemPrompt: `${systemPrompt} Call ${translationTool.name} with one translation per input segment, in order.`,
     messages,
     tools: [translationTool],
-  }, {
-    ...options,
-    onResponse: response => { status = response.status },
-  })
-
-  if (response.stopReason === 'error' && rejectsTools(response.errorMessage ?? '', status)) {
-    const result = await requestText()
-    if (config.id) {
-      await updateLLMConfigs(configs => {
-        const index = configs.findIndex(current => sameLLMConnection(current, config))
-        if (index === -1 || configs[index].toolCallingUnsupported) return configs
-        return configs.map((current, i) => i === index ? { ...current, toolCallingUnsupported: true } : current)
-      }).catch(() => {
-        // A storage error must not discard a successful translation.
-      })
-    }
-    return { ...result, toolCallingUnsupported: true }
-  }
+  }, options)
   if (response.stopReason !== 'stop' && response.stopReason !== 'toolUse') {
     throw new Error('The model did not complete the translation')
   }
 
   const calls = response.content.filter(block => block.type === 'toolCall')
-  if (calls.length === 0 && response.stopReason === 'stop' && responseText(response)) return requestText()
-
   const call = calls[0]
   const translations: unknown = call?.arguments?.translations
   if (calls.length !== 1 || call.name !== translationTool.name || call.argumentsError ||

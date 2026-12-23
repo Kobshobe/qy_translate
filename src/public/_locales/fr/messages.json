@@ -228,6 +228,12 @@
     "__apiKeyPlaceholder__": {
         "message": "Entrez la clé API"
     },
+    "__apiKeyOptional__": {
+        "message": "Clé API (facultative)"
+    },
+    "__apiKeyOptionalPlaceholder__": {
+        "message": "Laissez vide pour les services locaux sans authentification"
+    },
     "__modelPlaceholder__": {
         "message": "ex. deepseek-chat, gpt-4o"
     },
@@ -466,6 +472,9 @@
     },
     "__llmConnectionOK__": {
         "message": "Connexion et outil de traduction vérifiés."
+    },
+    "__llmToolCalling__": {
+        "message": "Appels d’outils"
     },
     "__llmConnectionTextOK__": {
         "message": "Connexion vérifiée en mode de traduction directe."

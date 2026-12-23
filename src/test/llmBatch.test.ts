@@ -116,6 +116,12 @@ describe('LLM translation tool', () => {
     expect(fetch).toHaveBeenCalledTimes(1)
   })
 
+  it('still requires an API key for catalog providers', async () => {
+    const model = getCatalogModels('openai')[0]
+    await expect(requestLLMTranslation({ ...savedConfig, apiUrl: undefined, model: model.id, apiKey: '' }, ['Hello'], 'English', 'French'))
+      .rejects.toThrow('Missing LLM model or API key')
+  })
+
   it.each([
     ['wrong tool', toolCall(['Bonjour'], 'other')],
     ['wrong count', toolCall(['Bonjour', 'Au revoir'])],
@@ -133,60 +139,8 @@ describe('LLM translation tool', () => {
       .rejects.toThrow('did not complete')
   })
 
-  it.each([
-    [400, 'This model does not support tools'],
-    [500, 'tools param requires --jinja flag'],
-  ])('retries a tool rejection with HTTP %s and remembers it for the same configuration', async (status, message) => {
-    const config = { ...savedConfig, id: `without_tools_${status}` }
-    await chrome.storage.sync.set({ llmConfigs: [config, savedConfig] })
-    const fetch = vi.fn<typeof globalThis.fetch>()
-      .mockResolvedValueOnce(new Response(JSON.stringify({ error: { message } }), {
-        status,
-        headers: { 'Content-Type': 'application/json' },
-      }))
-      .mockResolvedValueOnce(completionResponse({ content: '<think>Reasoning</think>["Bonjour"]' }, 'stop'))
-      .mockResolvedValueOnce(completionResponse({ content: '["Au revoir"]' }, 'stop'))
-      .mockResolvedValueOnce(completionResponse(toolCall(['Bonjour'])))
-    vi.stubGlobal('fetch', fetch)
-
-    await expect(requestLLMTranslation(config, ['Hello'], 'English', 'French'))
-      .resolves.toEqual({ translations: ['Bonjour'], mode: 'text', toolCallingUnsupported: true })
-    const { llmConfigs } = await chrome.storage.sync.get('llmConfigs')
-    expect(llmConfigs).toEqual([{ ...config, toolCallingUnsupported: true }, savedConfig])
-
-    // The background reads this saved configuration again after a restart.
-    await expect(requestLLMTranslation(llmConfigs[0], ['Goodbye'], 'English', 'French'))
-      .resolves.toEqual({ translations: ['Au revoir'], mode: 'text' })
-    await expect(requestLLMTranslation({ ...config, model: 'another-model' }, ['Hello'], 'English', 'French'))
-      .resolves.toEqual({ translations: ['Bonjour'], mode: 'tool' })
-    const bodies = fetch.mock.calls.map(([, request]) => JSON.parse(request?.body as string))
-    expect(bodies.map(body => Boolean(body.tools))).toEqual([true, false, false, true])
-    expect(bodies[1].messages[0].content).toContain(config.customPrompt)
-    expect(JSON.parse(bodies[1].messages[1].content)).toEqual(['Hello'])
-  })
-
-  it('leaves an edited connection unchanged when an earlier request finishes', async () => {
-    const config = { ...savedConfig, id: 'editing_connection' }
-    const edited = { ...config, apiKey: 'new-test-key' }
-    await chrome.storage.sync.set({ llmConfigs: [config] })
-    const fetch = vi.fn<typeof globalThis.fetch>()
-      .mockResolvedValueOnce(new Response(JSON.stringify({ error: { message: 'This model does not support tools' } }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' },
-      }))
-      .mockImplementationOnce(async () => {
-        await chrome.storage.sync.set({ llmConfigs: [edited] })
-        return completionResponse({ content: '["Bonjour"]' }, 'stop')
-      })
-    vi.stubGlobal('fetch', fetch)
-
-    await expect(requestLLMTranslation(config, ['Hello'], 'English', 'French'))
-      .resolves.toEqual({ translations: ['Bonjour'], mode: 'text', toolCallingUnsupported: true })
-    expect((await chrome.storage.sync.get('llmConfigs')).llmConfigs).toEqual([edited])
-  })
-
-  it('uses the same text prompt and array format for one or more segments', async () => {
-    const config = { ...savedConfig, toolCallingUnsupported: true as const }
+  it('skips tool calls when the saved switch is off', async () => {
+    const config = { ...savedConfig, toolCallingEnabled: false }
     const fetch = vi.fn<typeof globalThis.fetch>()
       .mockResolvedValueOnce(completionResponse({ content: '["Bonjour"]' }, 'stop'))
       .mockResolvedValueOnce(completionResponse({ content: '["Bonjour","Au revoir"]' }, 'stop'))
@@ -198,19 +152,18 @@ describe('LLM translation tool', () => {
       .resolves.toEqual({ translations: ['Bonjour', 'Au revoir'], mode: 'text' })
 
     const [single, batch] = fetch.mock.calls.map(([, request]) => JSON.parse(request?.body as string))
+    expect(fetch).toHaveBeenCalledTimes(2)
+    expect(single.tools).toBeUndefined()
+    expect(batch.tools).toBeUndefined()
     expect(single.messages[0].content).toBe(batch.messages[0].content)
     expect(JSON.parse(single.messages[1].content)).toEqual(['Hello'])
     expect(JSON.parse(batch.messages[1].content)).toEqual(['Hello', 'Goodbye'])
   })
 
-  it.each([
-    [401, 'Tools are not supported'],
-    [429, 'Tools are not supported'],
-    [500, 'The provider is temporarily unavailable'],
-  ])('does not retry unrelated HTTP %s errors without tools', async (status, message) => {
+  it('does not retry tool-call errors when the switch is on', async () => {
     const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(
-      new Response(JSON.stringify({ error: { message } }), {
-        status,
+      new Response(JSON.stringify({ error: { message: 'This model does not support tools' } }), {
+        status: 400,
         headers: { 'Content-Type': 'application/json' },
       })
     )
@@ -218,28 +171,16 @@ describe('LLM translation tool', () => {
 
     await expect(requestLLMTranslation(savedConfig, ['Hello'], 'English', 'French')).rejects.toThrow('did not complete')
     expect(fetch).toHaveBeenCalledTimes(1)
+    expect(JSON.parse(fetch.mock.calls[0][1]?.body as string).tools).toBeDefined()
   })
 
-  it.each([
-    ['["Bonjour","Au revoir"]', ['Bonjour', 'Au revoir']],
-    ['["Bonjour"]', null],
-  ] as const)('validates batch text fallback %s when the model skips the tool call', async (text, expected) => {
-    const fetch = vi.fn<typeof globalThis.fetch>()
-      .mockResolvedValueOnce(completionResponse({ content: 'I can translate this.' }, 'stop'))
-      .mockResolvedValueOnce(completionResponse({ content: text }, 'stop'))
-    vi.stubGlobal('fetch', fetch)
-    const segments = ['Hello', 'Goodbye']
-    const result = requestLLMTranslation(savedConfig, segments, 'English', 'French')
-    if (expected) {
-      await expect(result).resolves.toEqual({ translations: expected, mode: 'text' })
-    } else {
-      await expect(result).rejects.toThrow('invalid text translation')
-    }
-    expect(fetch).toHaveBeenCalledTimes(2)
-    const body = JSON.parse(fetch.mock.calls[1][1]?.body as string)
-    expect(body.tools).toBeUndefined()
-    expect(JSON.parse(body.messages[1].content)).toEqual(segments)
+  it('requires a tool call when the switch is on', async () => {
+    const fetch = mockCompletion({ content: '["Bonjour"]' }, 'stop')
+    await expect(requestLLMTranslation(savedConfig, ['Hello'], 'English', 'French'))
+      .rejects.toThrow('invalid translation tool call')
+    expect(fetch).toHaveBeenCalledTimes(1)
   })
+
 })
 
 describe('background LLM page translation', () => {

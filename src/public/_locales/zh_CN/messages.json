@@ -228,6 +228,12 @@
     "__apiKeyPlaceholder__": {
         "message": "请输入 API Key"
     },
+    "__apiKeyOptional__": {
+        "message": "API Key（可选）"
+    },
+    "__apiKeyOptionalPlaceholder__": {
+        "message": "本地免鉴权接口可留空"
+    },
     "__modelPlaceholder__": {
         "message": "例如：deepseek-chat、gpt-4o"
     },
@@ -466,6 +472,9 @@
     },
     "__llmConnectionOK__": {
         "message": "连接成功，翻译工具调用验证通过。"
+    },
+    "__llmToolCalling__": {
+        "message": "工具调用"
     },
     "__llmConnectionTextOK__": {
         "message": "连接成功，普通文本翻译验证通过。"

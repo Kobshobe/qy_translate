@@ -5,12 +5,6 @@ export async function readLLMConfigs(): Promise<ILLMConfig[]> {
   return Array.isArray(llmConfigs) ? llmConfigs : []
 }
 
-export function sameLLMConnection(a: ILLMConfig, b: ILLMConfig): boolean {
-  return a.id === b.id && a.model === b.model && a.apiUrl === b.apiUrl &&
-    (Boolean(a.apiUrl) || a.provider === b.provider) && a.apiKey === b.apiKey &&
-    a.reasoning === b.reasoning
-}
-
 export function updateLLMConfigs(update: (configs: ILLMConfig[]) => ILLMConfig[]): Promise<ILLMConfig[]> {
   const save = async () => {
     const current = await readLLMConfigs()

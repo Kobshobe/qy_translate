@@ -228,6 +228,12 @@
     "__apiKeyPlaceholder__": {
         "message": "請輸入 API Key"
     },
+    "__apiKeyOptional__": {
+        "message": "API Key（選填）"
+    },
+    "__apiKeyOptionalPlaceholder__": {
+        "message": "本機免驗證介面可留空"
+    },
     "__modelPlaceholder__": {
         "message": "例如：deepseek-chat、gpt-4o"
     },
@@ -466,6 +472,9 @@
     },
     "__llmConnectionOK__": {
         "message": "連線成功，翻譯工具呼叫驗證通過。"
+    },
+    "__llmToolCalling__": {
+        "message": "工具呼叫"
     },
     "__llmConnectionTextOK__": {
         "message": "連線成功，一般文字翻譯驗證通過。"

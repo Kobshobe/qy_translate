@@ -68,7 +68,7 @@
             </div>
             <div class="llm-card__detail">
               <span class="llm-card__label">API Key</span>
-              <span class="llm-card__value llm-card__value--mono">{{ maskApiKey(item.apiKey) }}</span>
+              <span class="llm-card__value llm-card__value--mono">{{ item.apiKey ? maskApiKey(item.apiKey) : '—' }}</span>
             </div>
           </div>
         </div>
@@ -135,8 +135,18 @@
           <x-input v-model="form.name" :placeholder="geti18nMsg('__namePlaceholder__')" />
         </div>
         <div class="dialog-form__group">
-          <label class="dialog-label">API Key</label>
-          <x-input v-model="form.apiKey" type="password" :placeholder="geti18nMsg('__apiKeyPlaceholder__')" />
+          <label class="dialog-label">{{ isCustom ? geti18nMsg('__apiKeyOptional__') : 'API Key' }}</label>
+          <x-input
+            v-model="form.apiKey"
+            type="password"
+            :placeholder="geti18nMsg(isCustom ? '__apiKeyOptionalPlaceholder__' : '__apiKeyPlaceholder__')"
+          />
+        </div>
+        <div v-if="form.provider" class="dialog-form__group">
+          <div class="dialog-tool-calling">
+            <label class="dialog-label">{{ geti18nMsg('__llmToolCalling__') }}</label>
+            <x-switch v-model="form.toolCallingEnabled" />
+          </div>
         </div>
         <div class="dialog-form__group">
           <label class="dialog-label">{{ geti18nMsg('__customPrompt__') }}</label>
@@ -170,7 +180,7 @@ import { XMessage } from '@/xxui/index'
 import { geti18nMsg } from '@/utils/share'
 import { eventToGoogle } from '@/utils/analytics'
 import { defaultTransEngine } from '@/config'
-import { readLLMConfigs, sameLLMConnection, updateLLMConfigs } from '@/translator/llmConfigs'
+import { readLLMConfigs, updateLLMConfigs } from '@/translator/llmConfigs'
 import { CUSTOM_LLM_PROVIDER, getCatalogModels, getLLMReasoningLevels, llmProviders, resolveLLMModel } from '@/translator/llmProviders'
 import { getLLMIcon } from '@/translator/llmIcons'
 import type { LLMTranslationResult } from '@/translator/llmTool'
@@ -180,8 +190,7 @@ const llmList = ref<ILLMConfig[]>([])
 const dialogVisible = ref(false)
 const activeTest = ref<symbol>()
 const testing = computed(() => activeTest.value !== undefined)
-const form = ref<ILLMConfig>({ id: '', name: '', apiKey: '', model: '' })
-let testedUnsupportedConfig: ILLMConfig | undefined
+const form = ref<ILLMConfig>({ id: '', name: '', apiKey: '', model: '', toolCallingEnabled: true })
 const isEditing = computed(() => Boolean(form.value.id))
 const isCustom = computed(() => form.value.provider === CUSTOM_LLM_PROVIDER)
 const currentModels = computed(() => getCatalogModels(form.value.provider ?? ''))
@@ -225,14 +234,16 @@ function changeProvider(provider: string) {
 }
 
 function showAddDialog() {
-  testedUnsupportedConfig = undefined
-  form.value = { id: '', name: '', apiKey: '', model: '' }
+  form.value = { id: '', name: '', apiKey: '', model: '', toolCallingEnabled: true }
   dialogVisible.value = true
 }
 
 function editItem(item: ILLMConfig) {
-  testedUnsupportedConfig = undefined
-  form.value = { ...item, provider: item.apiUrl ? CUSTOM_LLM_PROVIDER : item.provider }
+  form.value = {
+    ...item,
+    provider: item.apiUrl ? CUSTOM_LLM_PROVIDER : item.provider,
+    toolCallingEnabled: item.toolCallingEnabled !== false,
+  }
   dialogVisible.value = true
 }
 
@@ -251,7 +262,7 @@ function getFormConfig(requireName: boolean): ILLMConfig | undefined {
   let warning = ''
   if (requireName && !name.trim()) {
     warning = '__llmNameRequired__'
-  } else if (!provider || !model.trim() || !apiKey.trim() || (!isCustom.value && missingSavedModel.value)) {
+  } else if (!provider || !model.trim() || (!isCustom.value && !apiKey.trim()) || (!isCustom.value && missingSavedModel.value)) {
     warning = '__llmConnectionRequired__'
   } else if (isCustom.value && !isApiUrl(apiUrl)) {
     warning = '__llmUrlRequired__'
@@ -266,12 +277,10 @@ function getFormConfig(requireName: boolean): ILLMConfig | undefined {
     name: name.trim(),
     apiKey: apiKey.trim(),
     model: model.trim(),
+    toolCallingEnabled: form.value.toolCallingEnabled !== false,
     ...(isCustom.value && apiUrl ? { apiUrl: apiUrl.trim() } : {}),
     ...(selectedReasoning.value ? { reasoning: selectedReasoning.value } : {}),
     ...(customPrompt?.trim() ? { customPrompt: customPrompt.trim() } : {}),
-  }
-  if (testedUnsupportedConfig && sameLLMConnection(testedUnsupportedConfig, config)) {
-    config.toolCallingUnsupported = true
   }
   return config
 }
@@ -303,13 +312,7 @@ async function saveItem() {
   try {
     llmList.value = await updateLLMConfigs(configs => {
       if (!editing) return [config, ...configs]
-      return configs.map(current => {
-        if (current.id !== config.id) return current
-        if (current.toolCallingUnsupported && sameLLMConnection(current, config)) {
-          config.toolCallingUnsupported = true
-        }
-        return config
-      })
+      return configs.map(current => current.id === config.id ? config : current)
     })
     dialogVisible.value = false
     XMessage({ message: geti18nMsg('__llmSaved__'), type: 'success' })
@@ -330,15 +333,9 @@ async function testConnection() {
   const test = Symbol()
   activeTest.value = test
   try {
-    if (config.id) {
-      const current = (await readLLMConfigs()).find(item => sameLLMConnection(item, config))
-      if (current?.toolCallingUnsupported) config.toolCallingUnsupported = true
-    }
-    if (activeTest.value !== test) return
-    const result: Pick<LLMTranslationResult, 'mode' | 'toolCallingUnsupported'> | null =
+    const result: Pick<LLMTranslationResult, 'mode'> | null =
       await chrome.runtime.sendMessage({ type: 'testLLMConnection', config })
     if (activeTest.value !== test) return
-    if (result?.toolCallingUnsupported) testedUnsupportedConfig = config
     const mode = result?.mode
     const messages = {
       tool: '__llmConnectionOK__',
@@ -634,6 +631,16 @@ onMounted(async () => {
   font-size: 13px;
   font-weight: 500;
   color: var(--xx-text-color-regular);
+}
+
+.dialog-tool-calling {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .dialog-label {
+    margin-bottom: 0;
+  }
 }
 
 .dialog-textarea {

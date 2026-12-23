@@ -228,6 +228,12 @@
     "__apiKeyPlaceholder__": {
         "message": "APIキーを入力"
     },
+    "__apiKeyOptional__": {
+        "message": "API Key（任意）"
+    },
+    "__apiKeyOptionalPlaceholder__": {
+        "message": "認証不要のローカル接続では空欄のままにしてください"
+    },
     "__modelPlaceholder__": {
         "message": "例：deepseek-chat、gpt-4o"
     },
@@ -466,6 +472,9 @@
     },
     "__llmConnectionOK__": {
         "message": "接続と翻訳ツールの呼び出しを確認しました。"
+    },
+    "__llmToolCalling__": {
+        "message": "ツール呼び出し"
     },
     "__llmConnectionTextOK__": {
         "message": "接続に成功し、通常のテキスト翻訳を確認しました。"

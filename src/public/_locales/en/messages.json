@@ -228,6 +228,12 @@
     "__apiKeyPlaceholder__": {
         "message": "Enter API Key"
     },
+    "__apiKeyOptional__": {
+        "message": "API Key (optional)"
+    },
+    "__apiKeyOptionalPlaceholder__": {
+        "message": "Leave blank for local endpoints without authentication"
+    },
     "__modelPlaceholder__": {
         "message": "e.g. deepseek-chat, gpt-4o"
     },
@@ -466,6 +472,9 @@
     },
     "__llmConnectionOK__": {
         "message": "Connection and translation tool verified."
+    },
+    "__llmToolCalling__": {
+        "message": "Tool calling"
     },
     "__llmConnectionTextOK__": {
         "message": "Connection verified using direct text translation."

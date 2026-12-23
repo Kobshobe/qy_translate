@@ -52,22 +52,22 @@ Language detection is a separate path from translation dispatch: Bing, Google an
 LLM all call `wrapTranslator.baidu.detectTextLang`, which does not go through the
 engine switch.
 
+Custom LLM endpoints may leave `apiKey` blank for local servers without
+authentication. The request adapter suppresses the authorization header in that
+case. Catalog providers still require an API key.
+
 ## Long text and batching
 
 Google rejects over-length text through `BaseTrans.checkTextLen`; Bing splits it
 with `splitLongText`. Machine translation joins page paragraphs with `BATCH_SEP`
 and splits the result. A count mismatch falls back to per-paragraph requests.
-LLM translation first requests the `submit_translation` tool call. If the API
-explicitly rejects tools or the model returns text without a call, the request
-is retried without tools. An explicit rejection followed by a successful
-translation saves direct text on that model configuration. A new configuration
-tested before saving carries this result into the saved entry. Changes to the
-model, endpoint, credentials, or reasoning setting prompt a fresh check.
-Both modes send the source segments as a JSON array, including single-segment
-requests. Direct requests read the translated array from the response text,
-and tool requests read it from the tool arguments. Both validate that the
-array contains one translation per input segment so the page translator can
-retry incomplete batches.
+LLM translation uses the per-model tool-calling switch, which defaults to on
+for new and previously saved configurations. When enabled, requests use the
+`submit_translation` tool and require a valid tool response. When disabled,
+requests ask for a JSON translation array directly. Both modes send the source
+segments as a JSON array, including single-segment requests, and validate that
+the result contains one translation per input segment so the page translator
+can retry incomplete batches.
 
 ## Changing the engine set
 

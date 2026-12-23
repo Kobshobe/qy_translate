@@ -134,13 +134,14 @@ export interface ILLMConfig {
     name: string
     /** Custom and legacy endpoints. Catalog configurations use the SDK's endpoint. */
     apiUrl?: string
+    /** May be blank for custom endpoints without authentication. */
     apiKey: string
     model: string
     customPrompt?: string
     reasoning?: ModelThinkingLevel
     provider?: string
-    /** The endpoint rejected tool calls and direct text translation succeeded. */
-    toolCallingUnsupported?: true
+    /** Defaults to enabled for existing saved configurations. */
+    toolCallingEnabled?: boolean
 }
 
 export interface IAllStorage {
