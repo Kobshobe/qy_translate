@@ -29,7 +29,7 @@ export const store = platform === 'chrome' ?
  *  @param params 额外参数（版本号 cv、使用时长 usage 等） */
 export function getUninstallUrl(params: Record<string, string> = {}) {
     const qs = new URLSearchParams({ platform, ...params }).toString()
-    return `https://algoten.com/qy_trans/uninstall.html?${qs}`
+    return `https://rolemate.vip/qy_translate/uninstall.html?${qs}`
 }
 
 export const googleAnalytic = {

@@ -129,17 +129,19 @@ function updateUninstallUrl() {
 }
 
 export function onInstall(details: any) {
-    if (details.reason === 'install') {
+    const isNewInstall = details.reason === 'install'
+    if (isNewInstall) {
         chrome.tabs.create({ url: "https://github.com/Kobshobe/qy_translate/blob/main/docs/Instructions/Instructions(English).md" })
         chrome.storage.sync.set({ installTime: new Date().valueOf() })
         // 用户卸载扩展时跳转到重定向页面（发送 GA 事件后转问卷）
         updateUninstallUrl()
     }
     eventToGoogle({
-        name: 'onInstall',
+        name: isNewInstall ? 'newInstall' : 'onInstall',
         params: {
             previousVersion: details.previousVersion,
             reason: details?.reason,
+            ...(isNewInstall ? { version: clientVersion } : {}),
         }
     })
 

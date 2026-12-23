@@ -22,6 +22,7 @@
       <x-checkbox
         v-model="baseHook.T.fail.persist"
         :label="persistMsg"
+        class="fail-persist-checkbox"
       />
     </div>
   </div>
@@ -47,6 +48,17 @@ const engineGroups = ref<EngineGroup[]>([])
 const currentEngine = computed(() => baseHook.C.transEngine ?? '')
 
 function pick(code: string) {
+  if (code !== '__add_more__') {
+    baseHook.eventToAnalytic({
+      name: 'engine_picker_select',
+      params: {
+        originalEngine: baseHook.C.transEngine ?? '',
+        selectedEngine: code,
+        setAsDefault: baseHook.T.fail.persist,
+        scene: baseHook.mode,
+      },
+    })
+  }
   baseHook.T.fail.engine = code as typeof baseHook.T.fail.engine;
   baseHook.T.fail.choose();
 }
@@ -147,6 +159,9 @@ watch(
         color: var(--xx-c-primary);
         font-weight: 500;
       }
+    }
+    :deep(.fail-persist-checkbox) {
+      margin-top: 8px;
     }
   }
 }

@@ -16,7 +16,7 @@ const {isChecked} = useCheckbox(props, emit)
 </script>
 
 <template>
-    <div class="xx-checkbox__wrapper">
+    <label class="xx-checkbox__wrapper">
         <input
             type="checkbox"
             v-model="isChecked"
@@ -25,7 +25,7 @@ const {isChecked} = useCheckbox(props, emit)
         <span class="xx-checkbox__label" @keydown.stop>
             <slot>{{ props.label }}</slot>
         </span>
-    </div>
+    </label>
 </template>
 
 <style lang="scss" scoped>

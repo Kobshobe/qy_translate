@@ -142,6 +142,13 @@ function openEnginePicker() {
   baseHook.T.fail.mode = 'picker'
   baseHook.T.fail.engine = (baseHook.C.transEngine ?? '') as typeof baseHook.T.fail.engine
   baseHook.T.fail.show = true
+  baseHook.eventToAnalytic({
+    name: 'engine_picker_open',
+    params: {
+      currentEngine: baseHook.C.transEngine ?? '',
+      scene: baseHook.mode,
+    },
+  })
 }
 
 onMounted(() => {
