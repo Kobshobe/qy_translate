@@ -32,6 +32,7 @@
 .xx-qy-style-light {
     @include common();
 
+    color-scheme: light;
     --xx-common-text-color: var(--xx-c-commont-text-light);
     --xx-background-color: var(--xx-c-white);
     --xx-text-color-regular: var(--xx-c-light-text-regular);
@@ -53,6 +54,7 @@
 .xx-qy-style-dark {
     @include common();
 
+    color-scheme: dark;
     --xx-common-text-color: var(--xx-c-commont-text-dark);
     --xx-background-color: var(--xx-c-black);
     --xx-text-color-regular: var(--xx-c-dark-text-regular);
