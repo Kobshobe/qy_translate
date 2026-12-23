@@ -9,7 +9,9 @@
 
 After completing a task, always:
 
-1. **Build** — run `pnpm build` to ensure the project compiles without errors.
+1. **Build** — run `pnpm build:dev` during development to ensure the project
+   compiles without errors. Run `pnpm build` for release checks or when a change
+   specifically needs production-build verification.
 2. **Unit tests** — run `pnpm test`; the transFlow regression suite guards the
    failure/retry invariants.
 3. **Test** — if the change affects the extension's UI or behavior, verify it on

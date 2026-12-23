@@ -475,11 +475,13 @@ onMounted(async () => {
     display: flex;
     align-items: center;
     justify-content: center;
+    font-family: inherit;
     font-size: 15px;
-    font-weight: 700;
-    color: #fff;
+    font-weight: 600;
+    color: var(--xx-text-color-regular);
     flex-shrink: 0;
-    background: var(--xx-c-primary);
+    background: var(--xx-background-color);
+    border: 1px solid var(--xx-border-color);
 
     &--provider {
       background: transparent;

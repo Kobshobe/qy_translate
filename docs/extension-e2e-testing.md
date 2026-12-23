@@ -1,7 +1,9 @@
 # Extension E2E Testing
 
 Use the [project ego-browser skill](../.agents/skills/ego-browser/SKILL.md) for
-browser checks. Run `pnpm test` and `pnpm build` as separate checks.
+browser checks. For routine development, run `pnpm test` and `pnpm build:dev`
+as separate checks. Use `pnpm build` for release checks or when production-build
+behavior specifically needs verification.
 
 ## Choose the test environment
 
