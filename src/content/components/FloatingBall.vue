@@ -28,6 +28,7 @@
       draggable="false"
       class="qyt-fb-finish"
     />
+    <span class="qyt-fb-hover-bridge" aria-hidden="true" />
     <span class="qyt-fb-tip">{{ titleText }}</span>
     <button
       class="qyt-fb-settings"
@@ -492,11 +493,25 @@ function snapToSide(): void {
   flex-grow: 0;
   line-height: 1;
   font-family: inherit;
+  z-index: 1;
 
   &:hover {
     background: var(--xx-c-primary);
     color: #fff;
   }
+}
+
+/* Keep the hover target continuous through the gaps between action buttons. */
+.qyt-fb-hover-bridge {
+  all: initial;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 84px;
+  background: transparent;
+  pointer-events: auto;
+  z-index: 0;
 }
 
 /* Settings: 6px below the ball; Feedback: 6px below settings; Review: 6px below feedback */
