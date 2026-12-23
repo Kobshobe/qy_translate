@@ -1,13 +1,11 @@
 import { type IAnalyticEvent } from '@/interface/trans'
-import { googleAnalytic, client, Mode } from '@/config'
+import { googleAnalytic, client } from '@/config'
 import { getClientId } from '@/utils/chromeApi'
 
 
 export async function eventToGoogle(event: IAnalyticEvent) {
-    if(Mode !== 'public') {
-        console.log(event)
-        return
-    }
+    if (import.meta.env.MODE !== 'production') return
+
     const id = await getClientId()
     Object.assign(event.params, {uid: id}, client)
     fetch(

@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "wxt",
+    "dev:manual": "node --input-type=module -e \"import {createServer} from 'wxt'; const server = await createServer({webExt:{disabled:true}}); await server.start()\"",
     "build": "wxt build",
+    "build:dev": "wxt build --browser chrome --mv3 --mode development",
     "build:chrome": "export VUE_APP_STORE=chrome && wxt build && node scripts/zip-dist.js",
     "build:edge": "export VUE_APP_STORE=edge && wxt build -b edge && node scripts/zip-dist.js",
     "zip": "pnpm build:chrome && pnpm build:edge",

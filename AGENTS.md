@@ -12,7 +12,12 @@ After completing a task, always:
 1. **Build** — run `pnpm build` to ensure the project compiles without errors.
 2. **Unit tests** — run `pnpm test`; the transFlow regression suite guards the
    failure/retry invariants.
-3. **Test** — if the change affects the extension's UI or behavior, verify it in the browser with ego-browser. See [docs/extension-e2e-testing.md](docs/extension-e2e-testing.md).
+3. **Test** — if the change affects the extension's UI or behavior, verify it on
+   the installed extension with ego-browser. Report any blocker and describe
+   mocked preview coverage separately. See [docs/extension-e2e-testing.md](docs/extension-e2e-testing.md).
+4. **Screenshots** — for UI changes, capture the key states in the installed
+   extension after verification. Save them under `tmp/ui-review/` and link
+   them in the handoff. See the E2E guide for screenshot details.
 
 ## Docs
 
@@ -23,7 +28,7 @@ After completing a task, always:
 
 Use the project skill at `.agents/skills/ego-browser/` for all browser work.
 
-Open `chrome://extensions/` and locate the extension by name: **"轻氧翻译" (QY
-Translate)**. If it is not loaded, prompt the user to load it manually.
-
-Keep the preview browser open after your actions for manual visual review.
+Use the installed dev build of **"轻氧翻译" (QY Translate)** for routine checks.
+Use `pnpm build:dev` and reload the installed copy for a one-off check.
+Follow the E2E guide for watch mode and leave the extension page open for visual
+review.
