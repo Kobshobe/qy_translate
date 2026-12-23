@@ -17,8 +17,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       sender.url?.split(/[?#]/, 1)[0] !== chrome.runtime.getURL('options.html')) return
 
   requestLLMTranslation(message.config, ['Hello.'], 'English', 'Spanish').then(
-    () => sendResponse(true),
-    () => sendResponse(false),
+    ({ mode, toolCallingUnsupported }) => sendResponse({ mode, toolCallingUnsupported }),
+    () => sendResponse(null),
   )
   return true
 })

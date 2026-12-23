@@ -170,14 +170,17 @@ import { XMessage } from '@/xxui/index'
 import { geti18nMsg } from '@/utils/share'
 import { eventToGoogle } from '@/utils/analytics'
 import { defaultTransEngine } from '@/config'
+import { readLLMConfigs, sameLLMConnection, updateLLMConfigs } from '@/translator/llmConfigs'
 import { CUSTOM_LLM_PROVIDER, getCatalogModels, getLLMReasoningLevels, llmProviders, resolveLLMModel } from '@/translator/llmProviders'
 import { getLLMIcon } from '@/translator/llmIcons'
+import type { LLMTranslationResult } from '@/translator/llmTool'
 import SvgIcon from '@/components/base/SvgIcon.vue'
 
 const llmList = ref<ILLMConfig[]>([])
 const dialogVisible = ref(false)
 const testing = ref(false)
 const form = ref<ILLMConfig>({ id: '', name: '', apiKey: '', model: '' })
+let testedUnsupportedConfig: ILLMConfig | undefined
 const isEditing = computed(() => Boolean(form.value.id))
 const isCustom = computed(() => form.value.provider === CUSTOM_LLM_PROVIDER)
 const currentModels = computed(() => getCatalogModels(form.value.provider ?? ''))
@@ -217,11 +220,13 @@ function changeProvider(provider: string) {
 }
 
 function showAddDialog() {
+  testedUnsupportedConfig = undefined
   form.value = { id: '', name: '', apiKey: '', model: '' }
   dialogVisible.value = true
 }
 
 function editItem(item: ILLMConfig) {
+  testedUnsupportedConfig = undefined
   form.value = { ...item, provider: item.apiUrl ? CUSTOM_LLM_PROVIDER : item.provider }
   dialogVisible.value = true
 }
@@ -250,7 +255,7 @@ function getFormConfig(requireName: boolean): ILLMConfig | undefined {
     XMessage({ message: geti18nMsg(warning), type: 'warning' })
     return
   }
-  return {
+  const config: ILLMConfig = {
     id,
     provider,
     name: name.trim(),
@@ -260,13 +265,15 @@ function getFormConfig(requireName: boolean): ILLMConfig | undefined {
     ...(selectedReasoning.value ? { reasoning: selectedReasoning.value } : {}),
     ...(customPrompt?.trim() ? { customPrompt: customPrompt.trim() } : {}),
   }
+  if (testedUnsupportedConfig && sameLLMConnection(testedUnsupportedConfig, config)) {
+    config.toolCallingUnsupported = true
+  }
+  return config
 }
 
 async function deleteItem(item: ILLMConfig) {
-  const list = llmList.value.filter(config => config.id !== item.id)
   try {
-    await chrome.storage.sync.set({ llmConfigs: list.map(config => ({ ...config })) })
-    llmList.value = list
+    llmList.value = await updateLLMConfigs(configs => configs.filter(config => config.id !== item.id))
     const { transEngine } = await chrome.storage.sync.get('transEngine')
     if (transEngine === 'llm__' + item.id) {
       await chrome.storage.sync.set({ transEngine: defaultTransEngine })
@@ -288,12 +295,17 @@ async function saveItem() {
 
   const editing = Boolean(config.id)
   if (!editing) config.id = `${config.provider}_${uuidv4()}`
-  const list = editing
-    ? llmList.value.map(item => item.id === config.id ? config : item)
-    : [config, ...llmList.value]
   try {
-    await chrome.storage.sync.set({ llmConfigs: list.map(item => ({ ...item })) })
-    llmList.value = list
+    llmList.value = await updateLLMConfigs(configs => {
+      if (!editing) return [config, ...configs]
+      return configs.map(current => {
+        if (current.id !== config.id) return current
+        if (current.toolCallingUnsupported && sameLLMConnection(current, config)) {
+          config.toolCallingUnsupported = true
+        }
+        return config
+      })
+    })
     dialogVisible.value = false
     XMessage({ message: geti18nMsg('__llmSaved__'), type: 'success' })
     eventToGoogle({
@@ -311,10 +323,22 @@ async function testConnection() {
 
   testing.value = true
   try {
-    const ok = await chrome.runtime.sendMessage({ type: 'testLLMConnection', config })
+    if (config.id) {
+      const current = (await readLLMConfigs()).find(item => sameLLMConnection(item, config))
+      if (current?.toolCallingUnsupported) config.toolCallingUnsupported = true
+    }
+    const result: Pick<LLMTranslationResult, 'mode' | 'toolCallingUnsupported'> | null =
+      await chrome.runtime.sendMessage({ type: 'testLLMConnection', config })
+    if (result?.toolCallingUnsupported) testedUnsupportedConfig = config
+    const mode = result?.mode
+    const messages = {
+      tool: '__llmConnectionOK__',
+      text: '__llmConnectionTextOK__',
+    }
+    const successMessage = mode === 'tool' || mode === 'text' ? messages[mode] : undefined
     XMessage({
-      message: geti18nMsg(ok === true ? '__llmConnectionOK__' : '__llmConnectionFailed__'),
-      type: ok === true ? 'success' : 'error',
+      message: geti18nMsg(successMessage ?? '__llmConnectionFailed__'),
+      type: successMessage ? 'success' : 'error',
     })
   } catch {
     XMessage({ message: geti18nMsg('__llmConnectionFailed__'), type: 'error' })
@@ -329,8 +353,7 @@ function maskApiKey(key: string): string {
 }
 
 onMounted(async () => {
-  const { llmConfigs } = await chrome.storage.sync.get('llmConfigs')
-  llmList.value = Array.isArray(llmConfigs) ? llmConfigs : []
+  llmList.value = await readLLMConfigs()
 })
 </script>
 

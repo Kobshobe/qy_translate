@@ -467,8 +467,11 @@
     "__llmConnectionOK__": {
         "message": "连接成功，翻译工具调用验证通过。"
     },
+    "__llmConnectionTextOK__": {
+        "message": "连接成功，普通文本翻译验证通过。"
+    },
     "__llmConnectionFailed__": {
-        "message": "翻译测试失败。请检查 API Key、端点以及模型是否支持工具调用。"
+        "message": "翻译测试失败。请检查 API Key、端点和模型 ID。"
     },
     "__apiKeyLocalOnly__": {
         "message": "API Key 保存在浏览器扩展存储中，并发送给你选择的模型厂商。"

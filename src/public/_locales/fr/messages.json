@@ -467,8 +467,11 @@
     "__llmConnectionOK__": {
         "message": "Connexion et outil de traduction vérifiés."
     },
+    "__llmConnectionTextOK__": {
+        "message": "Connexion vérifiée en mode de traduction directe."
+    },
     "__llmConnectionFailed__": {
-        "message": "Échec du test de traduction. Vérifiez la clé API, le point de terminaison et la prise en charge des outils par le modèle."
+        "message": "Échec du test de traduction. Vérifiez la clé API, le point de terminaison et l’identifiant du modèle."
     },
     "__apiKeyLocalOnly__": {
         "message": "Votre clé API est conservée dans le stockage de l’extension et transmise au fournisseur sélectionné."

@@ -1,7 +1,8 @@
 import {BaseTrans} from '@/translator/share';
-import {type ITransResult, type IWrapTransInfo, type ILLMConfig} from '@/interface/trans';
+import {type ITransResult, type IWrapTransInfo} from '@/interface/trans';
 import { Context } from '@/api/context';
 import { SToGoogle, languages } from '@/translator/trans_base';
+import { readLLMConfigs } from './llmConfigs';
 import { requestLLMTranslation } from './llmTool';
 import { wrapTranslator } from '@/translator/transWrap';
 
@@ -22,8 +23,7 @@ export class LLMTrans extends BaseTrans {
   async CTrans(c: Context): Promise<Context> {
     const info: IWrapTransInfo = c.req
     const engineId = info.engine?.replace('llm__', '')
-    const { llmConfigs } = await chrome.storage.sync.get('llmConfigs')
-    const configs: ILLMConfig[] = Array.isArray(llmConfigs) ? llmConfigs : []
+    const configs = await readLLMConfigs()
     const config = configs.find(cfg => cfg.id === engineId)
     if (!config) {
       c.err = '__transReqErr__'
@@ -37,7 +37,7 @@ export class LLMTrans extends BaseTrans {
 
     try {
       const start = Date.now()
-      const translations = await requestLLMTranslation(
+      const { translations } = await requestLLMTranslation(
         config,
         info.segments ?? [info.text],
         this.getLangName(info.from!),

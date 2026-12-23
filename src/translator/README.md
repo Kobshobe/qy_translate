@@ -19,7 +19,7 @@ map and the invariants that live inside this directory.
 | `llmTrans.ts` | `LLMTrans` — `llm__<id>`. Loads the matching config from `llmConfigs`, identity language mapping, 16k char budget. |
 | `baiduTrans.ts` | Retired translation engine. `CTrans()` is a fail-fast guard. Still supplies `detectTextLang()` and `getTTSSrc()`. |
 | `llmProviders.ts` | pi-ai provider and chat model catalog, plus adapters for saved custom endpoints. |
-| `llmTool.ts` | Submits translation requests through pi-ai and validates the translation tool call. |
+| `llmTool.ts` | Requests and validates tool-call and direct-text translations through pi-ai. |
 | `llmIcons.ts` | Provider artwork and icon lookup for legacy configurations. |
 | `batch.ts` | `BATCH_SEP` + `splitBatchResult()` for page-translation batching. |
 | `splitLongText.ts` | Default-export splitter used by Bing chunking. |
@@ -57,9 +57,17 @@ engine switch.
 Google rejects over-length text through `BaseTrans.checkTextLen`; Bing splits it
 with `splitLongText`. Machine translation joins page paragraphs with `BATCH_SEP`
 and splits the result. A count mismatch falls back to per-paragraph requests.
-LLM translation passes the paragraphs as an array and reads the translated array
-from the `submit_translation` tool call. An invalid call fails the batch so the
-page translator can retry it.
+LLM translation first requests the `submit_translation` tool call. If the API
+explicitly rejects tools or the model returns text without a call, the request
+is retried without tools. An explicit rejection followed by a successful
+translation saves direct text on that model configuration. A new configuration
+tested before saving carries this result into the saved entry. Changes to the
+model, endpoint, credentials, or reasoning setting prompt a fresh check.
+Both modes send the source segments as a JSON array, including single-segment
+requests. Direct requests read the translated array from the response text,
+and tool requests read it from the tool arguments. Both validate that the
+array contains one translation per input segment so the page translator can
+retry incomplete batches.
 
 ## Changing the engine set
 

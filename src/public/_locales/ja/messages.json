@@ -467,8 +467,11 @@
     "__llmConnectionOK__": {
         "message": "接続と翻訳ツールの呼び出しを確認しました。"
     },
+    "__llmConnectionTextOK__": {
+        "message": "接続に成功し、通常のテキスト翻訳を確認しました。"
+    },
     "__llmConnectionFailed__": {
-        "message": "翻訳テストに失敗しました。API キー、エンドポイント、モデルのツール対応を確認してください。"
+        "message": "翻訳テストに失敗しました。API キー、エンドポイント、モデル ID を確認してください。"
     },
     "__apiKeyLocalOnly__": {
         "message": "API キーはブラウザー拡張機能のストレージに保存され、選択したプロバイダーに送信されます。"

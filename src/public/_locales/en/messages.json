@@ -467,8 +467,11 @@
     "__llmConnectionOK__": {
         "message": "Connection and translation tool verified."
     },
+    "__llmConnectionTextOK__": {
+        "message": "Connection verified using direct text translation."
+    },
     "__llmConnectionFailed__": {
-        "message": "Translation test failed. Check the API key, endpoint, and model tool support."
+        "message": "Translation test failed. Check the API key, endpoint, and model ID."
     },
     "__apiKeyLocalOnly__": {
         "message": "Your API key is stored in browser extension storage and sent to your selected provider."

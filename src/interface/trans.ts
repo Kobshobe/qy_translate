@@ -139,6 +139,8 @@ export interface ILLMConfig {
     customPrompt?: string
     reasoning?: ModelThinkingLevel
     provider?: string
+    /** The endpoint rejected tool calls and direct text translation succeeded. */
+    toolCallingUnsupported?: true
 }
 
 export interface IAllStorage {
