@@ -163,7 +163,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import type { ILLMConfig } from '@/interface/trans'
 import { v4 as uuidv4 } from 'uuid'
 import { XMessage } from '@/xxui/index'
@@ -178,7 +178,8 @@ import SvgIcon from '@/components/base/SvgIcon.vue'
 
 const llmList = ref<ILLMConfig[]>([])
 const dialogVisible = ref(false)
-const testing = ref(false)
+const activeTest = ref<symbol>()
+const testing = computed(() => activeTest.value !== undefined)
 const form = ref<ILLMConfig>({ id: '', name: '', apiKey: '', model: '' })
 let testedUnsupportedConfig: ILLMConfig | undefined
 const isEditing = computed(() => Boolean(form.value.id))
@@ -187,6 +188,10 @@ const currentModels = computed(() => getCatalogModels(form.value.provider ?? '')
 const missingSavedModel = computed(() =>
   Boolean(form.value.model && !currentModels.value.some(model => model.id === form.value.model))
 )
+
+watch(dialogVisible, visible => {
+  if (!visible) activeTest.value = undefined
+}, { flush: 'sync' })
 
 const reasoningLevels = computed(() => getLLMReasoningLevels(resolveLLMModel({
   ...form.value,
@@ -318,17 +323,21 @@ async function saveItem() {
 }
 
 async function testConnection() {
+  if (testing.value) return
   const config = getFormConfig(false)
   if (!config) return
 
-  testing.value = true
+  const test = Symbol()
+  activeTest.value = test
   try {
     if (config.id) {
       const current = (await readLLMConfigs()).find(item => sameLLMConnection(item, config))
       if (current?.toolCallingUnsupported) config.toolCallingUnsupported = true
     }
+    if (activeTest.value !== test) return
     const result: Pick<LLMTranslationResult, 'mode' | 'toolCallingUnsupported'> | null =
       await chrome.runtime.sendMessage({ type: 'testLLMConnection', config })
+    if (activeTest.value !== test) return
     if (result?.toolCallingUnsupported) testedUnsupportedConfig = config
     const mode = result?.mode
     const messages = {
@@ -341,9 +350,11 @@ async function testConnection() {
       type: successMessage ? 'success' : 'error',
     })
   } catch {
-    XMessage({ message: geti18nMsg('__llmConnectionFailed__'), type: 'error' })
+    if (activeTest.value === test) {
+      XMessage({ message: geti18nMsg('__llmConnectionFailed__'), type: 'error' })
+    }
   } finally {
-    testing.value = false
+    if (activeTest.value === test) activeTest.value = undefined
   }
 }
 
