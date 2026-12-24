@@ -63,11 +63,12 @@ with `splitLongText`. Machine translation joins page paragraphs with `BATCH_SEP`
 and splits the result. A count mismatch falls back to per-paragraph requests.
 LLM translation uses the per-model tool-calling switch, which defaults to on
 for new and previously saved configurations. When enabled, requests use the
-`submit_translation` tool and require a valid tool response. When disabled,
-requests ask for a JSON translation array directly. Both modes send the source
-segments as a JSON array, including single-segment requests, and validate that
-the result contains one translation per input segment so the page translator
-can retry incomplete batches.
+`submit_translation` tool and require one translation per input segment.
+With tools off, single paragraphs are sent and returned as plain text. Page
+batches use the same separator as machine translation. If the source contains
+that marker or a completed translation loses segment boundaries or leaves a
+segment blank, the paragraphs are translated individually. Failed, truncated,
+or entirely empty responses still go through the normal error and retry path.
 
 ## Changing the engine set
 

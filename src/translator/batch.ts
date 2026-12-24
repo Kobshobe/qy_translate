@@ -7,7 +7,7 @@
  * translation verbatim — Google / Bing / Baidu pass it through unchanged — so
  * the result can be split back 1:1 per paragraph.
  *
- * LLM engines pass segments in and out as arrays.
+ * Text-only LLM batches use the same separator. Tool calls use arrays instead.
  */
 
 /** Separator joining paragraphs inside a batch request. Unique enough that it
