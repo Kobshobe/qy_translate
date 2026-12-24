@@ -96,6 +96,26 @@ export class BingTrans extends BaseTrans {
             method: "post",
             headers: this.HEADERS,
         })
+        const responseData = resp.data && typeof resp.data === 'object'
+            ? resp.data
+            : undefined
+        c.resp = {
+            code: resp.statusCode,
+            statusText: resp.httpResp?.statusText || '',
+            msg: resp.err || '',
+            contentType: resp.httpResp?.headers?.get('content-type') || '',
+            dataType: resp.dataType || '',
+            bodyLen: typeof resp.data === 'string'
+                ? resp.data.length
+                : resp.data == null ? 0 : JSON.stringify(resp.data).length,
+            detail: responseData ? JSON.stringify({
+                code: responseData.code,
+                errno: responseData.errno,
+                msg: responseData.msg,
+                errmsg: responseData.errmsg,
+                message: responseData.message,
+            }) : ''
+        } as any
         if (resp.err) {
             c.err = '__transReqErr__'
             c.dialogMsg = {

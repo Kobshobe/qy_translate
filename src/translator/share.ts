@@ -174,6 +174,22 @@ export class BaseTrans {
   
     c.resp = detected.data
 
+    // Keep this event useful for diagnosing provider errors without sending the
+    // full request URL (which may contain the user's text) or arbitrary body.
+    const responseData = detected.data && typeof detected.data === 'object'
+      ? detected.data
+      : undefined
+    const responseUrl = typeof detected.httpResp?.url === 'string'
+      ? detected.httpResp.url
+      : ''
+    let requestHost = ''
+    try {
+      requestHost = responseUrl ? new URL(responseUrl).host : ''
+    } catch {
+      requestHost = ''
+    }
+    const responseMessage = responseData?.errmsg ?? responseData?.msg ?? responseData?.message
+
     eventToGoogle({
       name: 'detectLangReqErr',
       params: {
@@ -184,13 +200,25 @@ export class BaseTrans {
         to: c.req.to,
         fromCp: c.req.fromCp,
         toCp: c.req.toCp,
-        errMsg: `${detected.err || ''}_${detected.statusCode || ''}`
+        errMsg: `${detected.err || ''}_${detected.statusCode || ''}`,
+        httpStatus: detected.statusCode || 0,
+        httpStatusText: detected.httpResp?.statusText || '',
+        contentType: detected.httpResp?.headers?.get('content-type') || '',
+        responseType: detected.dataType || '',
+        responseBodyLen: typeof detected.data === 'string'
+          ? detected.data.length
+          : detected.data == null ? 0 : JSON.stringify(detected.data).length,
+        requestHost,
+        providerErrno: responseData?.errno == null ? '' : String(responseData.errno).slice(0, 100),
+        providerMsg: responseMessage == null ? '' : String(responseMessage).slice(0, 200),
+        providerLang: responseData?.lan == null ? '' : String(responseData.lan).slice(0, 40)
       }
     })
   }
 
   transErrToAnalytic(c: Context, apiCtx: Context, other: any = {}) {
     const info: IWrapTransInfo = c.req
+    const responseInfo = apiCtx.resp as any
     if (info.type === 'pageTrans') return
     const params = {
       from: info.from,
@@ -202,6 +230,13 @@ export class BaseTrans {
       transMode: info.mode,
       engine: info.engine,
       respErr: apiCtx.err,
+      httpStatus: responseInfo?.code || responseInfo?.statusCode || 0,
+      httpStatusText: String(responseInfo?.statusText || '').slice(0, 100),
+      contentType: String(responseInfo?.contentType || '').slice(0, 100),
+      responseType: String(responseInfo?.dataType || '').slice(0, 40),
+      responseBodyLen: responseInfo?.bodyLen || 0,
+      providerMsg: String(responseInfo?.msg || '').slice(0, 200),
+      providerDetail: String(responseInfo?.detail || '').slice(0, 500),
     }
     other && (Object.assign(params, other))
     eventToGoogle({
