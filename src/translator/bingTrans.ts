@@ -55,6 +55,7 @@ export class BingTrans extends BaseTrans {
                 message: '__transReqErr__',
                 type: 'i18n'
             }
+            this.transErrToAnalytic(c, c)
             return c
         }
         const isRetry = await this.trans(c, false)
@@ -115,7 +116,7 @@ export class BingTrans extends BaseTrans {
                 errmsg: responseData.errmsg,
                 message: responseData.message,
             }) : ''
-        } as any
+        }
         if (resp.err) {
             c.err = '__transReqErr__'
             c.dialogMsg = {

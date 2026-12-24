@@ -4,6 +4,10 @@ export class SrvApiResp {
     msg?:string
     detail?:string
     data?:any
+    statusText?:string
+    contentType?:string
+    dataType?:string
+    bodyLen?:number
 }
 
 export interface IToastMsg {

@@ -28,12 +28,16 @@ export class LLMTrans extends BaseTrans {
     if (!config) {
       c.err = '__transReqErr__'
       c.dialogMsg = { message: '__transReqErr__', type: 'i18n' }
+      this.transErrToAnalytic(c, c)
       return c
     }
 
     // Use Baidu's language detection (same as Google Translate)
     await this.detectLang(c)
-    if (c.err) return c
+    if (c.err) {
+      this.transErrToAnalytic(c, c)
+      return c
+    }
 
     try {
       const start = Date.now()
@@ -56,6 +60,7 @@ export class LLMTrans extends BaseTrans {
     } catch {
       c.err = '__transReqErr__'
       c.dialogMsg = { message: '__transReqErr__', type: 'i18n' }
+      this.transErrToAnalytic(c, c)
     }
     return c
   }

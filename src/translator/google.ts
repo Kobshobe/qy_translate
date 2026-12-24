@@ -89,6 +89,24 @@ export class GoogleTrans extends BaseTrans {
     const start = new Date().getTime()
 
     const resp = await this.oneTrans(info, realUrl, 30000)
+    const responseData = resp.data && typeof resp.data === 'object' ? resp.data : undefined
+    c.resp = {
+      code: resp.statusCode,
+      statusText: resp.httpResp?.statusText || '',
+      msg: resp.err || '',
+      contentType: resp.httpResp?.headers?.get('content-type') || '',
+      dataType: resp.dataType || '',
+      bodyLen: typeof resp.data === 'string'
+        ? resp.data.length
+        : resp.data == null ? 0 : JSON.stringify(resp.data).length,
+      detail: responseData ? JSON.stringify({
+        code: responseData.code,
+        errno: responseData.errno,
+        msg: responseData.msg,
+        errmsg: responseData.errmsg,
+        message: responseData.message,
+      }) : ''
+    }
     
     if(resp.statusCode !== 200) {
       c.err = "__reqErr__"
@@ -97,7 +115,7 @@ export class GoogleTrans extends BaseTrans {
         message: '__transReqErr__'
       }
       this.tkTool.next()
-      // this.transErrToAnalytic(c, resp) todo
+      this.transErrToAnalytic(c, c)
       return c
     }
 
