@@ -139,25 +139,55 @@ describe('LLM translation tool', () => {
       .rejects.toThrow('did not complete')
   })
 
-  it('skips tool calls when the saved switch is off', async () => {
-    const config = { ...savedConfig, toolCallingEnabled: false }
-    const fetch = vi.fn<typeof globalThis.fetch>()
-      .mockResolvedValueOnce(completionResponse({ content: '["Bonjour"]' }, 'stop'))
-      .mockResolvedValueOnce(completionResponse({ content: '["Bonjour","Au revoir"]' }, 'stop'))
-    vi.stubGlobal('fetch', fetch)
+  const textConfig = { ...savedConfig, toolCallingEnabled: false }
 
-    await expect(requestLLMTranslation(config, ['Hello'], 'English', 'French'))
-      .resolves.toEqual({ translations: ['Bonjour'], mode: 'text' })
-    await expect(requestLLMTranslation(config, ['Hello', 'Goodbye'], 'English', 'French'))
+  it('sends a single paragraph verbatim and preserves curly quotes and line breaks', async () => {
+    const source = 'She said hello.\nHe replied.'
+    const translation = '她说：“你好。”\n他回答了。'
+    const fetch = mockCompletion({ content: `<think>Reasoning</think>${translation}` }, 'stop')
+    await expect(requestLLMTranslation(textConfig, [source], 'English', 'Chinese'))
+      .resolves.toEqual({ translations: [translation], mode: 'text' })
+
+    const body = JSON.parse(fetch.mock.calls[0][1]?.body as string)
+    expect(body.tools).toBeUndefined()
+    expect(body.messages[0].content).toContain(textConfig.customPrompt)
+    expect(body.messages[0].content).not.toMatch(/JSON|@QY_SEP@/)
+    expect(body.messages[1].content).toBe(source)
+  })
+
+  it('translates a well-formed text batch in one request without tools', async () => {
+    const fetch = mockCompletion({ content: `Bonjour${BATCH_SEP}Au revoir` }, 'stop')
+    await expect(requestLLMTranslation(textConfig, ['Hello', 'Goodbye'], 'English', 'French'))
       .resolves.toEqual({ translations: ['Bonjour', 'Au revoir'], mode: 'text' })
 
-    const [single, batch] = fetch.mock.calls.map(([, request]) => JSON.parse(request?.body as string))
-    expect(fetch).toHaveBeenCalledTimes(2)
-    expect(single.tools).toBeUndefined()
-    expect(batch.tools).toBeUndefined()
-    expect(single.messages[0].content).toBe(batch.messages[0].content)
-    expect(JSON.parse(single.messages[1].content)).toEqual(['Hello'])
-    expect(JSON.parse(batch.messages[1].content)).toEqual(['Hello', 'Goodbye'])
+    expect(fetch).toHaveBeenCalledTimes(1)
+    const body = JSON.parse(fetch.mock.calls[0][1]?.body as string)
+    expect(body.tools).toBeUndefined()
+    expect(body.messages[0].content).toContain(BATCH_SEP)
+    expect(body.messages[1].content).toBe(`Hello${BATCH_SEP}Goodbye`)
+  })
+
+  it('does not split a literal separator inside a source paragraph', async () => {
+    const segments = [`Hello${BATCH_SEP}there`, 'Goodbye']
+    const translations = [`Bonjour${BATCH_SEP}à tous`, 'Au revoir']
+    const fetch = vi.fn<typeof globalThis.fetch>()
+      .mockResolvedValueOnce(completionResponse({ content: translations[0] }, 'stop'))
+      .mockResolvedValueOnce(completionResponse({ content: translations[1] }, 'stop'))
+    vi.stubGlobal('fetch', fetch)
+    await expect(requestLLMTranslation(textConfig, segments, 'English', 'French'))
+      .resolves.toEqual({ translations, mode: 'text' })
+    expect(fetch.mock.calls.map(([, request]) => JSON.parse(request?.body as string).messages[1].content))
+      .toEqual(segments)
+  })
+
+  it.each([
+    ['length', 'Bonjour'],
+    ['stop', '   '],
+  ])('rejects incomplete or empty text without splitting the batch (%s)', async (reason, content) => {
+    const fetch = mockCompletion({ content }, reason)
+    await expect(requestLLMTranslation(textConfig, ['Hello', 'Goodbye'], 'English', 'French'))
+      .rejects.toThrow(/did not complete|empty translation/)
+    expect(fetch).toHaveBeenCalledTimes(1)
   })
 
   it('does not retry tool-call errors when the switch is on', async () => {
@@ -202,7 +232,37 @@ describe('background LLM page translation', () => {
     expect(port.postMessage).toHaveBeenCalledWith({ id: 7, texts: ['Bonjour', 'Au revoir'], error: null })
   })
 
-  it('rejects the whole group when the model drops a segment', async () => {
+  it.each([
+    ['missing separator', 'Bonjour merci au revoir'],
+    ['blank translation', `Bonjour${BATCH_SEP} ${BATCH_SEP}Au revoir`],
+    ['duplicate marker', `Bonjour${BATCH_SEP}@QY_SEP@\nMerci${BATCH_SEP}Au revoir`],
+  ])('recovers a malformed text batch in order: %s', async (_, content) => {
+    await chrome.storage.sync.set({ llmConfigs: [{ ...savedConfig, toolCallingEnabled: false }] })
+    const texts = ['Hello', 'Thanks', 'Goodbye']
+    const translations = ['Bonjour', 'Merci', 'Au revoir']
+    const fetch = vi.fn<typeof globalThis.fetch>()
+    for (const reply of [content, ...translations]) {
+      fetch.mockResolvedValueOnce(completionResponse({ content: reply }, 'stop'))
+    }
+    vi.stubGlobal('fetch', fetch)
+    const port = { postMessage: vi.fn() }
+    await apiWrap.pageTrans({ ...request, texts, engine }, port)
+    expect(fetch.mock.calls.map(([, init]) => JSON.parse(init?.body as string).messages[1].content))
+      .toEqual([texts.join(BATCH_SEP), ...texts])
+    expect(port.postMessage).toHaveBeenCalledWith({ id: 7, texts: translations, error: null })
+  })
+
+  it('propagates a failed text request without retrying every paragraph', async () => {
+    await chrome.storage.sync.set({ llmConfigs: [{ ...savedConfig, toolCallingEnabled: false }] })
+    const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(new Response('{}', { status: 401 }))
+    vi.stubGlobal('fetch', fetch)
+    const port = { postMessage: vi.fn() }
+    await apiWrap.pageTrans({ ...request, engine }, port)
+    expect(fetch).toHaveBeenCalledTimes(1)
+    expect(port.postMessage).toHaveBeenCalledWith({ id: 7, texts: [], error: '__transReqErr__' })
+  })
+
+  it('rejects the whole group when a tool call drops a segment', async () => {
     await chrome.storage.sync.set({ llmConfigs: [savedConfig] })
     mockCompletion(toolCall(['Bonjour']))
     const port = { postMessage: vi.fn() }
